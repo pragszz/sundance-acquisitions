@@ -1,0 +1,842 @@
+film_id,fest_year,section,in_core,title,wiki_director,wiki_page,also_listed_in,section_raw
+2014_usdoc_01,2014,US Documentary,True,Alive Inside: A Story of Music and Memory,Michael Rossato-Bennett,Alive Inside: A Story of Music and Memory,,U.S. Documentary
+2014_usdoc_02,2014,US Documentary,True,All the Beautiful Things,John Harkrider,All the Beautiful Things,,U.S. Documentary
+2014_usdoc_03,2014,US Documentary,True,Captivated: The Trials of Pamela Smart,Jeremiah Zagar,Captivated: The Trials of Pamela Smart,,U.S. Documentary
+2014_usdoc_04,2014,US Documentary,True,The Case Against 8,Ben Cotner and Ryan White,The Case Against 8,,U.S. Documentary
+2014_usdoc_05,2014,US Documentary,True,Cesar's Last Fast,Richard Ray Perez and Lorena Parlee,Cesar's Last Fast,,U.S. Documentary
+2014_usdoc_06,2014,US Documentary,True,Dinosaur 13,Todd Miller,Dinosaur 13,,U.S. Documentary
+2014_usdoc_07,2014,US Documentary,True,E-Team,Katy Chevigny and Ross Kauffman,E-Team,,U.S. Documentary
+2014_usdoc_08,2014,US Documentary,True,Fed Up,Stephanie Soechtig,Fed Up (film),,U.S. Documentary
+2014_usdoc_09,2014,US Documentary,True,The Internet's Own Boy: The Story of Aaron Swartz,Brian Knappenberger,The Internet's Own Boy: The Story of Aaron Swartz,,U.S. Documentary
+2014_usdoc_10,2014,US Documentary,True,Ivory Tower,Andrew Rossi,Ivory Tower (2014 film),,U.S. Documentary
+2014_usdoc_11,2014,US Documentary,True,Marmato,Mark Grieco,Marmato,,U.S. Documentary
+2014_usdoc_12,2014,US Documentary,True,No No: A Dockumentary,Jeffrey Radice,No No: A Dockumentary,,U.S. Documentary
+2014_usdoc_13,2014,US Documentary,True,The Overnighters,Jesse Moss,The Overnighters,,U.S. Documentary
+2014_usdoc_14,2014,US Documentary,True,Private Violence,Cynthia Hill,Private Violence,,U.S. Documentary
+2014_usdoc_15,2014,US Documentary,True,Rich Hill,Andrew Droz Palermo and Tracy Droz Tragos,Rich Hill (film),,U.S. Documentary
+2014_usdoc_16,2014,US Documentary,True,Watchers of the Sky,Edet Belzberg,Watchers of the Sky,,U.S. Documentary
+2014_usdram_01,2014,US Dramatic,True,Camp X-Ray,Peter Sattler,Camp X-Ray (film),,U.S. Dramatic
+2014_usdram_02,2014,US Dramatic,True,Cold in July,Jim Mickle,Cold in July (film),,U.S. Dramatic
+2014_usdram_03,2014,US Dramatic,True,Dear White People,Justin Simien,Dear White People,,U.S. Dramatic
+2014_usdram_04,2014,US Dramatic,True,Fishing Without Nets,Cutter Hodierne,Fishing Without Nets (2014 film),,U.S. Dramatic
+2014_usdram_05,2014,US Dramatic,True,God's Pocket,John Slattery,God's Pocket (film),,U.S. Dramatic
+2014_usdram_06,2014,US Dramatic,True,Happy Christmas,Joe Swanberg,Happy Christmas (film),,U.S. Dramatic
+2014_usdram_07,2014,US Dramatic,True,Hellion,Kat Candler,Hellion (film),,U.S. Dramatic
+2014_usdram_08,2014,US Dramatic,True,Infinitely Polar Bear,Maya Forbes,Infinitely Polar Bear,,U.S. Dramatic
+2014_usdram_09,2014,US Dramatic,True,Jamie Marks Is Dead,Carter Smith,Jamie Marks Is Dead,,U.S. Dramatic
+2014_usdram_10,2014,US Dramatic,True,"Kumiko, the Treasure Hunter",David Zellner,"Kumiko, the Treasure Hunter",,U.S. Dramatic
+2014_usdram_11,2014,US Dramatic,True,Life After Beth,Jeff Baena,Life After Beth,,U.S. Dramatic
+2014_usdram_12,2014,US Dramatic,True,Low Down,Jeff Preiss,Low Down,,U.S. Dramatic
+2014_usdram_13,2014,US Dramatic,True,The Skeleton Twins,Craig Johnson,The Skeleton Twins,,U.S. Dramatic
+2014_usdram_14,2014,US Dramatic,True,The Sleepwalker,Mona Fastvold,The Sleepwalker (2014 film),,U.S. Dramatic
+2014_usdram_15,2014,US Dramatic,True,Song One,Kate Barker-Froyland,Song One,,U.S. Dramatic
+2014_usdram_16,2014,US Dramatic,True,Whiplash,Damien Chazelle,Whiplash (2014 film),,U.S. Dramatic
+2014_wdoc_01,2014,World Documentary,True,"20,000 Days on Earth",Iain Forsyth and Jane Pollard,"20,000 Days on Earth",,World Cinema Documentary
+2014_wdoc_02,2014,World Documentary,True,Concerning Violence,Göran Hugo Olsson,Concerning Violence,,World Cinema Documentary
+2014_wdoc_03,2014,World Documentary,True,The Green Prince,Nadav Schirman,,,World Cinema Documentary
+2014_wdoc_04,2014,World Documentary,True,Happiness,Thomas Balmès,Happiness (2014 film),,World Cinema Documentary
+2014_wdoc_05,2014,World Documentary,True,Love Child,Valerie Veatch,Love Child (2014 film),,World Cinema Documentary
+2014_wdoc_06,2014,World Documentary,True,Mr. Leos caraX,Tessa Louise-Salomé,Mr. Leos caraX,,World Cinema Documentary
+2014_wdoc_07,2014,World Documentary,True,My Prairie Home,Chelsea McMullan,My Prairie Home (film),,World Cinema Documentary
+2014_wdoc_08,2014,World Documentary,True,The Notorious Mr. Bout,Tony Gerber and Maxim Pozdorovkin,The Notorious Mr. Bout,,World Cinema Documentary
+2014_wdoc_09,2014,World Documentary,True,The Return to Homs,Talal Derki,The Return to Homs,,World Cinema Documentary
+2014_wdoc_10,2014,World Documentary,True,Sepideh – Reaching for the Stars,Berit Madsen,Sepideh (film),,World Cinema Documentary
+2014_wdoc_11,2014,World Documentary,True,We Come as Friends,Hubert Sauper,We Come as Friends,,World Cinema Documentary
+2014_wdoc_12,2014,World Documentary,True,Web Junkie,Shosh Shlam and Hilla Medalia,Web Junkie,,World Cinema Documentary
+2014_wdram_01,2014,World Dramatic,True,52 Tuesdays,Sophie Hyde,52 Tuesdays,,World Cinema Dramatic
+2014_wdram_02,2014,World Dramatic,True,Blind,Eskil Vogt,Blind (2014 film),,World Cinema Dramatic
+2014_wdram_03,2014,World Dramatic,True,Difret,Zeresenay Berhane Mehari,Difret,,World Cinema Dramatic
+2014_wdram_04,2014,World Dramatic,True,The Disobedient,Mina Djukic,The Disobedient,,World Cinema Dramatic
+2014_wdram_05,2014,World Dramatic,True,God Help the Girl,Stuart Murdoch,God Help the Girl (film),,World Cinema Dramatic
+2014_wdram_06,2014,World Dramatic,True,Liar's Dice,Geetu Mohandas,Liar's Dice (film),,World Cinema Dramatic
+2014_wdram_07,2014,World Dramatic,True,Lilting,Hong Khaou,Lilting (film),,World Cinema Dramatic
+2014_wdram_08,2014,World Dramatic,True,Lock Charmer,Natalia Smirnoff,Lock Charmer,,World Cinema Dramatic
+2014_wdram_09,2014,World Dramatic,True,To Kill a Man,Alejandro Fernández Almendras,To Kill a Man,,World Cinema Dramatic
+2014_wdram_10,2014,World Dramatic,True,Viktoria,Maya Vitkova,Viktoria (film),,World Cinema Dramatic
+2014_wdram_11,2014,World Dramatic,True,Wetlands,David Wnendt,Wetlands (2013 film),,World Cinema Dramatic
+2014_wdram_12,2014,World Dramatic,True,White Shadow,Noaz Deshe,White Shadow (film),,World Cinema Dramatic
+2014_prem_01,2014,Premieres,True,Boyhood,Richard Linklater,Boyhood (2014 film),,Premieres
+2014_prem_02,2014,Premieres,True,Calvary,John Michael McDonagh,Calvary (2014 film),,Premieres
+2014_prem_03,2014,Premieres,True,Frank,Lenny Abrahamson,Frank (film),,Premieres
+2014_prem_04,2014,Premieres,True,Hits,David Cross,Hits (film),,Premieres
+2014_prem_05,2014,Premieres,True,I Origins,Mike Cahill,I Origins,,Premieres
+2014_prem_06,2014,Premieres,True,Laggies,Lynn Shelton,Laggies,,Premieres
+2014_prem_07,2014,Premieres,True,Little Accidents,Sara Colangelo,Little Accidents,,Premieres
+2014_prem_08,2014,Premieres,True,Love Is Strange,Ira Sachs,Love Is Strange (film),,Premieres
+2014_prem_09,2014,Premieres,True,A Most Wanted Man,Anton Corbijn,A Most Wanted Man (film),,Premieres
+2014_prem_10,2014,Premieres,True,Nick Offerman: American Ham,Jordan Vogt-Roberts,Nick Offerman: American Ham,,Premieres
+2014_prem_11,2014,Premieres,True,The One I Love,Charlie McDowell,The One I Love (film),,Premieres
+2014_prem_12,2014,Premieres,True,The Raid 2: Berandal,Gareth Evans,Berandal,,Premieres
+2014_prem_13,2014,Premieres,True,Rudderless,William H. Macy,Rudderless,,Premieres
+2014_prem_14,2014,Premieres,True,They Came Together,David Wain,They Came Together,,Premieres
+2014_prem_15,2014,Premieres,True,The Trip to Italy,Michael Winterbottom,The Trip to Italy (film),,Premieres
+2014_prem_16,2014,Premieres,True,The Voices,Marjane Satrapi,The Voices (film),,Premieres
+2014_prem_17,2014,Premieres,True,White Bird in a Blizzard,Gregg Araki,White Bird in a Blizzard,,Premieres
+2014_prem_18,2014,Premieres,True,Wish I Was Here,Zach Braff,Wish I Was Here,,Premieres
+2014_prem_19,2014,Premieres,True,Young Ones,Jake Paltrow,Young Ones (film),,Premieres
+2014_dprem_01,2014,Doc Premieres,False,The Battered Bastards of Baseball,Chapman Way and Maclain Way,The Battered Bastards of Baseball,,Documentary Premieres
+2014_dprem_02,2014,Doc Premieres,False,Finding Fela,Alex Gibney,Finding Fela,,Documentary Premieres
+2014_dprem_03,2014,Doc Premieres,False,Freedom Summer,Stanley Nelson Jr,Freedom Summer (film),,Documentary Premieres
+2014_dprem_04,2014,Doc Premieres,False,Happy Valley,Amir Bar-Lev,Happy Valley (film),,Documentary Premieres
+2014_dprem_05,2014,Doc Premieres,False,Lambert & Stamp,James D. Cooper,Lambert & Stamp,,Documentary Premieres
+2014_dprem_06,2014,Doc Premieres,False,Last Days in Vietnam,Rory Kennedy,Last Days in Vietnam,,Documentary Premieres
+2014_dprem_07,2014,Doc Premieres,False,Life Itself,Steve James,Life Itself (2014 documentary film),,Documentary Premieres
+2014_dprem_08,2014,Doc Premieres,False,Mitt,Greg Whiteley,Mitt (film),,Documentary Premieres
+2014_dprem_09,2014,Doc Premieres,False,This May Be the Last Time,Sterlin Harjo,This May Be the Last Time,,Documentary Premieres
+2014_dprem_10,2014,Doc Premieres,False,To Be Takei,Jennifer M. Kroot,To Be Takei,,Documentary Premieres
+2014_dprem_11,2014,Doc Premieres,False,We Are the Giant,Greg Barker,We Are the Giant,,Documentary Premieres
+2014_dprem_12,2014,Doc Premieres,False,Whitey: United States of America v. James J. Bulger,Joe Berlinger,Whitey: United States of America v. James J. Bulger,,Documentary Premieres
+2014_next_01,2014,NEXT,False,Appropriate Behavior,Desiree Akhavan,Appropriate Behavior,,Next
+2014_next_02,2014,NEXT,False,Drunktown's Finest,Sydney Freeland,Drunktown's Finest,,Next
+2014_next_03,2014,NEXT,False,The Foxy Merkins,Madeleine Olnek,The Foxy Merkins,,Next
+2014_next_04,2014,NEXT,False,A Girl Walks Home Alone at Night,Ana Lily Amirpour,A Girl Walks Home Alone at Night,,Next
+2014_next_05,2014,NEXT,False,Imperial Dreams,Malik Vitthal,Imperial Dreams,,Next
+2014_next_06,2014,NEXT,False,Land Ho!,Martha Stephens and Aaron Katz,Land Ho!,,Next
+2014_next_07,2014,NEXT,False,Listen Up Philip,Alex Ross Perry,Listen Up Philip,,Next
+2014_next_08,2014,NEXT,False,Memphis,Tim Sutton,Memphis (2013 film),,Next
+2014_next_09,2014,NEXT,False,Obvious Child,Gillian Robespierre,Obvious Child,,Next
+2014_next_10,2014,NEXT,False,Ping Pong Summer,Michael Tully,Ping Pong Summer,,Next
+2014_next_11,2014,NEXT,False,War Story,Mark Jackson,War Story (2014 film),,Next
+2014_mid_01,2014,Midnight,True,The Babadook,Jennifer Kent,The Babadook,,Park City at Midnight
+2014_mid_02,2014,Midnight,True,Cooties,Jonathan Millott and Cary Murnion,Cooties (film),,Park City at Midnight
+2014_mid_03,2014,Midnight,True,Dead Snow 2: Red vs. Dead,Tommy Wirkola,Dead Snow 2: Red vs. Dead,,Park City at Midnight
+2014_mid_04,2014,Midnight,True,The Guest,Adam Wingard,The Guest (2014 American film),,Park City at Midnight
+2014_mid_05,2014,Midnight,True,Killers,The Mo Brothers,Killers (2014 film),,Park City at Midnight
+2014_mid_06,2014,Midnight,True,The Signal,William Eubank,The Signal (2014 film),,Park City at Midnight
+2014_mid_07,2014,Midnight,True,EDC 2013: Under the Electric Sky,Dan Cutforth and Jane Lipsitz,Under the Electric Sky,,Park City at Midnight
+2014_mid_08,2014,Midnight,True,What We Do in the Shadows,Taika Waititi and Jemaine Clement,What We Do in the Shadows,,Park City at Midnight
+2015_usdoc_01,2015,US Documentary,True,3½ MINUTES,Marc Silver,"3 1/2 Minutes, 10 Bullets",,U.S. Documentary
+2015_usdoc_02,2015,US Documentary,True,Being Evel,Daniel Junge,Being Evel,,U.S. Documentary
+2015_usdoc_03,2015,US Documentary,True,Best of Enemies,Morgan Neville and Robert Gordon,Best of Enemies (2015 film),,U.S. Documentary
+2015_usdoc_04,2015,US Documentary,True,Call Me Lucky,Bobcat Goldthwait,Call Me Lucky (film),,U.S. Documentary
+2015_usdoc_05,2015,US Documentary,True,Cartel Land,Matthew Heineman,Cartel Land,,U.S. Documentary
+2015_usdoc_06,2015,US Documentary,True,City of Gold,Laura Gabbert,City of Gold (2015 film),,U.S. Documentary
+2015_usdoc_07,2015,US Documentary,True,Finders Keepers,Bryan Carberry and Clay Tweel,Finders Keepers (2015 film),,U.S. Documentary
+2015_usdoc_08,2015,US Documentary,True,Hot Girls Wanted,Ronna Gradus and Jill Bauer,Hot Girls Wanted,,U.S. Documentary
+2015_usdoc_09,2015,US Documentary,True,How to Dance in Ohio,Alexandra Shiva,How to Dance in Ohio,,U.S. Documentary
+2015_usdoc_10,2015,US Documentary,True,Larry Kramer in Love and Anger,Jean Carlomusto,,,U.S. Documentary
+2015_usdoc_11,2015,US Documentary,True,Meru,Jimmy Chin and Elizabeth Chai Vasarhelyi,Meru (film),,U.S. Documentary
+2015_usdoc_12,2015,US Documentary,True,Racing Extinction,Louie Psihoyos,Racing Extinction,,U.S. Documentary
+2015_usdoc_13,2015,US Documentary,True,(T)ERROR,Lyric R. Cabral and David Felix Sutcliffe,(T)ERROR,,U.S. Documentary
+2015_usdoc_14,2015,US Documentary,True,The Wolfpack,Crystal Moselle,The Wolfpack,,U.S. Documentary
+2015_usdoc_15,2015,US Documentary,True,Welcome to Leith,Michael Beach Nichols and Christopher K. Walker,Welcome to Leith,,U.S. Documentary
+2015_usdoc_16,2015,US Documentary,True,Western,Bill Ross and Turner Ross,,,U.S. Documentary
+2015_usdram_01,2015,US Dramatic,True,Advantageous,Jennifer Phang,Advantageous,,U.S. Dramatic
+2015_usdram_02,2015,US Dramatic,True,The Bronze,Bryan Buckley,The Bronze (film),,U.S. Dramatic
+2015_usdram_03,2015,US Dramatic,True,The D Train,Andrew Mogel and Jarrad Paul,The D Train,,U.S. Dramatic
+2015_usdram_04,2015,US Dramatic,True,The Diary of a Teenage Girl,Marielle Heller,The Diary of a Teenage Girl,,U.S. Dramatic
+2015_usdram_05,2015,US Dramatic,True,Dope,Rick Famuyiwa,Dope (2015 film),,U.S. Dramatic
+2015_usdram_06,2015,US Dramatic,True,I Smile Back,Adam Salky,I Smile Back,,U.S. Dramatic
+2015_usdram_07,2015,US Dramatic,True,Me and Earl and the Dying Girl,Alfonso Gomez-Rejon,Me and Earl and the Dying Girl (film),,U.S. Dramatic
+2015_usdram_08,2015,US Dramatic,True,The Overnight,Patrick Brice,The Overnight,,U.S. Dramatic
+2015_usdram_09,2015,US Dramatic,True,People Places Things,James C. Strouse,People Places Things,,U.S. Dramatic
+2015_usdram_10,2015,US Dramatic,True,Results,Andrew Bujalski,Results (film),,U.S. Dramatic
+2015_usdram_11,2015,US Dramatic,True,Songs My Brothers Taught Me,Chloé Zhao,Songs My Brothers Taught Me,,U.S. Dramatic
+2015_usdram_12,2015,US Dramatic,True,The Stanford Prison Experiment,Kyle Patrick Alvarez,The Stanford Prison Experiment (film),,U.S. Dramatic
+2015_usdram_13,2015,US Dramatic,True,"Stockholm, Pennsylvania",Nikole Beckwith,"Stockholm, Pennsylvania",,U.S. Dramatic
+2015_usdram_14,2015,US Dramatic,True,Unexpected,Kris Williams,Unexpected (2015 film),,U.S. Dramatic
+2015_usdram_15,2015,US Dramatic,True,The Witch,Robert Eggers,The Witch (2015 film),,U.S. Dramatic
+2015_usdram_16,2015,US Dramatic,True,Z for Zachariah,Craig Zobel,Z for Zachariah (film),,U.S. Dramatic
+2015_wdoc_01,2015,World Documentary,True,The Amina Profile,Sophie Deraspe,The Amina Profile,,World Cinema Documentary
+2015_wdoc_02,2015,World Documentary,True,Censored Voices,Mor Loushy,,,World Cinema Documentary
+2015_wdoc_03,2015,World Documentary,True,The Chinese Mayor,Hao Zhou,The Chinese Mayor,,World Cinema Documentary
+2015_wdoc_04,2015,World Documentary,True,Chuck Norris vs Communism,Ilinca Calugareanu,Chuck Norris vs Communism,,World Cinema Documentary
+2015_wdoc_05,2015,World Documentary,True,Dark Horse,Louise Osmond,Dark Horse: The Incredible True Story of Dream Alliance,,World Cinema Documentary
+2015_wdoc_06,2015,World Documentary,True,Dreamcatcher,Kim Longinotto,Dreamcatcher_(2015_film),,World Cinema Documentary
+2015_wdoc_07,2015,World Documentary,True,How to Change the World,Jerry Rothwell,How to Change the World (film),,World Cinema Documentary
+2015_wdoc_08,2015,World Documentary,True,Listen to Me Marlon,Stevan Riley,Listen to Me Marlon,,World Cinema Documentary
+2015_wdoc_09,2015,World Documentary,True,Pervert Park,Frida Barkfors and Lasse Barkfors,Pervert Park,,World Cinema Documentary
+2015_wdoc_10,2015,World Documentary,True,The Russian Woodpecker,Chad Gracia,The Russian Woodpecker,,World Cinema Documentary
+2015_wdoc_11,2015,World Documentary,True,Sembene!,Samba Gadjigo and Jason Silverman,Sembene!,,World Cinema Documentary
+2015_wdoc_12,2015,World Documentary,True,The Visit,Michael Madsen,,,World Cinema Documentary
+2015_wdram_01,2015,World Dramatic,True,Chorus,François Delisle,Chorus (2015 film),,World Cinema Dramatic
+2015_wdram_02,2015,World Dramatic,True,Cloro,Lamberto Sanfelice,Chlorine (2015 film),,World Cinema Dramatic
+2015_wdram_03,2015,World Dramatic,True,Glassland,Gerard Barrett,Glassland,,World Cinema Dramatic
+2015_wdram_04,2015,World Dramatic,True,Homesick,Anne Sewitsky,Homesick (2015 film),,World Cinema Dramatic
+2015_wdram_05,2015,World Dramatic,True,Ivy,Tolga Karaçelik,Ivy (2015 film),,World Cinema Dramatic
+2015_wdram_06,2015,World Dramatic,True,Partisan,Ariel Kleiman,Partisan (film),,World Cinema Dramatic
+2015_wdram_07,2015,World Dramatic,True,Princess,Tali Shalom Ezer,Princess (2014 film),,World Cinema Dramatic
+2015_wdram_08,2015,World Dramatic,True,The Second Mother,Anna Muylaert,The Second Mother (2015 film),,World Cinema Dramatic
+2015_wdram_09,2015,World Dramatic,True,Slow West,John Maclean,Slow West,,World Cinema Dramatic
+2015_wdram_10,2015,World Dramatic,True,Strangerland,Kim Farrant,Strangerland,,World Cinema Dramatic
+2015_wdram_11,2015,World Dramatic,True,The Summer of Sangailé,Alantė Kavaitė,The Summer of Sangaile,,World Cinema Dramatic
+2015_wdram_12,2015,World Dramatic,True,Umrika,Prashant Nair,Umrika,,World Cinema Dramatic
+2015_next_01,2015,NEXT,False,Bob and the Trees,Diego Ongaro,Bob and the Trees,,Next
+2015_next_02,2015,NEXT,False,"Christmas, Again",Charles Poekel,"Christmas, Again",,Next
+2015_next_03,2015,NEXT,False,Cronies,Michael Larnell,,,Next
+2015_next_04,2015,NEXT,False,Entertainment,Rick Alverson,Entertainment (2015 film),,Next
+2015_next_05,2015,NEXT,False,H,Rania Attieh and Daniel Garcia,H. (2014 film),,Next
+2015_next_06,2015,NEXT,False,James White,Josh Mond,James White (film),,Next
+2015_next_07,2015,NEXT,False,Nasty Baby,Sebastián Silva,Nasty Baby,,Next
+2015_next_08,2015,NEXT,False,The Strongest Man,Kenny Riches,,,Next
+2015_next_09,2015,NEXT,False,Take Me to the River,Matt Sobel,Take Me to the River (film),,Next
+2015_next_10,2015,NEXT,False,Tangerine,Sean S. Baker,Tangerine (film),,Next
+2015_prem_01,2015,Premieres,True,A Walk in the Woods,Ken Kwapis,A Walk in the Woods (film),,Premieres
+2015_prem_02,2015,Premieres,True,Brooklyn,John Crowley,Brooklyn (film),,Premieres
+2015_prem_03,2015,Premieres,True,Digging for Fire,Joe Swanberg,Digging for Fire,,Premieres
+2015_prem_04,2015,Premieres,True,Don Verdean,Jared Hess,Don Verdean,,Premieres
+2015_prem_05,2015,Premieres,True,The End of the Tour,James Ponsoldt,The End of the Tour (2015 film),,Premieres
+2015_prem_06,2015,Premieres,True,Experimenter,Michael Almereyda,Experimenter (film),,Premieres
+2015_prem_07,2015,Premieres,True,Grandma,Paul Weitz,Grandma (2015 film),,Premieres
+2015_prem_08,2015,Premieres,True,I Am Michael,Justin Kelly,I Am Michael,,Premieres
+2015_prem_09,2015,Premieres,True,I'll See You in My Dreams,Brett Haley,I'll See You in My Dreams (2015 film),,Premieres
+2015_prem_10,2015,Premieres,True,Last Days in the Desert,Rodrigo García,Last Days in the Desert,,Premieres
+2015_prem_11,2015,Premieres,True,Lila & Eve,Charles Stone III,Lila & Eve,,Premieres
+2015_prem_12,2015,Premieres,True,Mississippi Grind,Anna Boden and Ryan Fleck,Mississippi Grind,,Premieres
+2015_prem_13,2015,Premieres,True,Mistress America,Noah Baumbach,Mistress America,,Premieres
+2015_prem_14,2015,Premieres,True,Seoul Searching,Benson Lee,,,Premieres
+2015_prem_15,2015,Premieres,True,Sleeping with Other People,Leslye Headland,Sleeping with Other People,,Premieres
+2015_prem_16,2015,Premieres,True,Ten Thousand Saints,Shari Springer Berman and Robert Pulcini,Ten Thousand Saints,,Premieres
+2015_prem_17,2015,Premieres,True,True Story,Rupert Goold,True Story (film),,Premieres
+2015_prem_18,2015,Premieres,True,Zipper,Mora Stephens,Zipper (film),,Premieres
+2015_dprem_01,2015,Doc Premieres,False,Beaver Trilogy Part IV,Brad Besser,,,Documentary premieres
+2015_dprem_02,2015,Doc Premieres,False,The Black Panthers: Vanguard of the Revolution,Stanley Nelson Jr,The Black Panthers: Vanguard of the Revolution,,Documentary premieres
+2015_dprem_03,2015,Doc Premieres,False,Drunk Stoned Brilliant Dead: The Story of the National Lampoon,Douglas Tirola,Drunk Stoned Brilliant Dead (film),,Documentary premieres
+2015_dprem_04,2015,Doc Premieres,False,Fresh Dressed,Sacha Jenkins,Fresh Dressed,,Documentary premieres
+2015_dprem_05,2015,Doc Premieres,False,Going Clear: Scientology and the Prison of Belief,Alex Gibney,Going Clear (film),,Documentary premieres
+2015_dprem_06,2015,Doc Premieres,False,The Hunting Ground,Kirby Dick,The Hunting Ground,,Documentary premieres
+2015_dprem_07,2015,Doc Premieres,False,In Football We Trust,Tony Vainuku and Erika Cohn,,,Documentary premieres
+2015_dprem_08,2015,Doc Premieres,False,Kurt Cobain: Montage of Heck,Brett Morgen,Kurt Cobain: Montage of Heck,,Documentary premieres
+2015_dprem_09,2015,Doc Premieres,False,The Mask You Live In,Jennifer Siebel Newsom,The Mask You Live In,,Documentary premieres
+2015_dprem_10,2015,Doc Premieres,False,Most Likely to Succeed,Greg Whiteley,Most Likely to Succeed (film),,Documentary premieres
+2015_dprem_11,2015,Doc Premieres,False,Prophet's Prey,Amy J. Berg,Prophet's Prey,,Documentary premieres
+2015_dprem_12,2015,Doc Premieres,False,Tig,Kristina Goolsby and Ashley York,Tig (film),,Documentary premieres
+2015_dprem_13,2015,Doc Premieres,False,"What Happened, Miss Simone?",Liz Garbus,"What Happened, Miss Simone?",,Documentary premieres
+2015_mid_01,2015,Midnight,True,Cop Car,Jon Watts,Cop Car (film),,Park City at Midnight
+2015_mid_02,2015,Midnight,True,The Hallow,Corin Hardy,The Hallow,,Park City at Midnight
+2015_mid_03,2015,Midnight,True,Hellions,Bruce McDonald,Hellions (film),,Park City at Midnight
+2015_mid_04,2015,Midnight,True,It Follows,David Robert Mitchell,It Follows,,Park City at Midnight
+2015_mid_05,2015,Midnight,True,Knock Knock,Eli Roth,Knock Knock (2015 film),,Park City at Midnight
+2015_mid_06,2015,Midnight,True,The Nightmare,Rodney Ascher,The Nightmare (2015 American film),,Park City at Midnight
+2015_mid_07,2015,Midnight,True,Reversal,José Manuel Cravioto,,,Park City at Midnight
+2015_mid_08,2015,Midnight,True,Turbo Kid,RKSS,Turbo Kid,,Park City at Midnight
+2016_usdram_01,2016,US Dramatic,True,As You Are,Miles Joris-Peyrafitte,As You Are (film),,U.S. Dramatic Competition
+2016_usdram_02,2016,US Dramatic,True,Christine,Antonio Campos,Christine (2016 film),,U.S. Dramatic Competition
+2016_usdram_03,2016,US Dramatic,True,Equity,Meera Menon,Equity (film),,U.S. Dramatic Competition
+2016_usdram_04,2016,US Dramatic,True,Goat,Andrew Neel,Goat (2016 film),,U.S. Dramatic Competition
+2016_usdram_05,2016,US Dramatic,True,Joshy,Jeff Baena,Joshy,,U.S. Dramatic Competition
+2016_usdram_06,2016,US Dramatic,True,Lovesong,So Yong Kim,Lovesong (film),,U.S. Dramatic Competition
+2016_usdram_07,2016,US Dramatic,True,Morris from America,Chad Hartigan,Morris from America,,U.S. Dramatic Competition
+2016_usdram_08,2016,US Dramatic,True,Other People,Chris Kelly,Other People (film),,U.S. Dramatic Competition
+2016_usdram_09,2016,US Dramatic,True,Southside With You,Richard Tanne,Southside with You,,U.S. Dramatic Competition
+2016_usdram_10,2016,US Dramatic,True,Spa Night,Andrew Ahn,Spa Night,,U.S. Dramatic Competition
+2016_usdram_11,2016,US Dramatic,True,Swiss Army Man,The Daniels,Swiss Army Man,,U.S. Dramatic Competition
+2016_usdram_12,2016,US Dramatic,True,Tallulah,Sian Heder,Tallulah (film),,U.S. Dramatic Competition
+2016_usdram_13,2016,US Dramatic,True,The Birth of a Nation,Nate Parker,The Birth of a Nation (2016 film),,U.S. Dramatic Competition
+2016_usdram_14,2016,US Dramatic,True,The Free World,Jason Lew,The Free World,,U.S. Dramatic Competition
+2016_usdram_15,2016,US Dramatic,True,The Intervention,Clea DuVall,The Intervention (film),,U.S. Dramatic Competition
+2016_usdram_16,2016,US Dramatic,True,White Girl,Elizabeth Wood,White Girl (2016 film),,U.S. Dramatic Competition
+2016_usdoc_01,2016,US Documentary,True,Audrie & Daisy,"Bonni Cohen, Jon Shenk",Audrie & Daisy,,U.S. Documentary Competition
+2016_usdoc_02,2016,US Documentary,True,Author: The JT LeRoy Story,Jeff Feuerzeig,Author: The JT LeRoy Story,,U.S. Documentary Competition
+2016_usdoc_03,2016,US Documentary,True,The Bad Kids,Keith Fulton & Lou Pepe,The Bad Kids,,U.S. Documentary Competition
+2016_usdoc_04,2016,US Documentary,True,Gleason,Clay Tweel,Gleason (2016 film),,U.S. Documentary Competition
+2016_usdoc_05,2016,US Documentary,True,Holy Hell,Will Allen,Holy Hell (2016 film),,U.S. Documentary Competition
+2016_usdoc_06,2016,US Documentary,True,How to Let Go of the World (and Love All the Things Climate Can’t Change),Josh Fox,How to Let Go of the World and Love All the Things Climate Can't Change,,U.S. Documentary Competition
+2016_usdoc_07,2016,US Documentary,True,Jim: The James Foley Story,Brian Oakes,Jim: The James Foley Story,,U.S. Documentary Competition
+2016_usdoc_08,2016,US Documentary,True,Kate Plays Christine,Robert Greene,Kate Plays Christine,,U.S. Documentary Competition
+2016_usdoc_09,2016,US Documentary,True,Kiki,Sara Jordenö,Kiki (2016 film),,U.S. Documentary Competition
+2016_usdoc_10,2016,US Documentary,True,"Life, Animated",Roger Ross Williams,"Life, Animated",,U.S. Documentary Competition
+2016_usdoc_11,2016,US Documentary,True,Newtown,Kim A. Snyder,Kim A. Snyder#Newtown,,U.S. Documentary Competition
+2016_usdoc_12,2016,US Documentary,True,NUTS!,Penny Lane,Nuts! (film),,U.S. Documentary Competition
+2016_usdoc_13,2016,US Documentary,True,Suited,Jason Benjamin,Suited (film),,U.S. Documentary Competition
+2016_usdoc_14,2016,US Documentary,True,Trapped,Dawn Porter,Trapped (2016 American film),,U.S. Documentary Competition
+2016_usdoc_15,2016,US Documentary,True,Uncle Howard,Aaron Brookner,Uncle Howard,,U.S. Documentary Competition
+2016_usdoc_16,2016,US Documentary,True,Weiner,Josh Kriegman & Elyse Steinberg,Weiner (film),,U.S. Documentary Competition
+2016_prem_01,2016,Premieres,True,Agnus Dei,Anne Fontaine,The Innocents (2016 film),,Premieres
+2016_prem_02,2016,Premieres,True,Ali and Nino,Asif Kapadia,Ali and Nino (film),,Premieres
+2016_prem_03,2016,Premieres,True,Captain Fantastic,Matt Ross,Captain Fantastic (film),,Premieres
+2016_prem_04,2016,Premieres,True,Certain Women,Kelly Reichardt,Certain Women (film),,Premieres
+2016_prem_05,2016,Premieres,True,Complete Unknown,Joshua Marston,Complete Unknown,,Premieres
+2016_prem_06,2016,Premieres,True,Frank & Lola,Matthew Ross,Frank & Lola,,Premieres
+2016_prem_07,2016,Premieres,True,Hunt for the Wilderpeople,Taika Waititi,Hunt for the Wilderpeople,,Premieres
+2016_prem_08,2016,Premieres,True,Indignation,James Schamus,,,Premieres
+2016_prem_09,2016,Premieres,True,Jacqueline Argentine,Bernardo Britto,Jacqueline Argentine,,Premieres
+2016_prem_10,2016,Premieres,True,Little Men,Ira Sachs,Little Men (2016 film),,Premieres
+2016_prem_11,2016,Premieres,True,Love and Friendship,Whit Stillman,,,Premieres
+2016_prem_12,2016,Premieres,True,Operation Avalanche,Matt Johnson,Operation Avalanche (film),,Premieres
+2016_prem_13,2016,Premieres,True,Manchester by the Sea,Kenneth Lonergan,,,Premieres
+2016_prem_14,2016,Premieres,True,Mr. Pig,Diego Luna,Mr. Pig,,Premieres
+2016_prem_15,2016,Premieres,True,Sing Street,John Carney,Sing Street,,Premieres
+2016_prem_16,2016,Premieres,True,Sophie and the Rising Sun,Maggie Greenwald,Sophie and the Rising Sun (film),,Premieres
+2016_prem_17,2016,Premieres,True,The Fundamentals of Caring,Rob Burnett,The Fundamentals of Caring,,Premieres
+2016_prem_18,2016,Premieres,True,The Hollars,John Krasinski,The Hollars,,Premieres
+2016_prem_19,2016,Premieres,True,Wiener-Dog,Todd Solondz,,,Premieres
+2016_mid_01,2016,Midnight,True,31,Rob Zombie,31 (film),,Midnight
+2016_mid_02,2016,Midnight,True,Antibirth,Danny Perez,Antibirth,,Midnight
+2016_mid_03,2016,Midnight,True,The Blackout Experiments,Rich Fox,The Blackout Experiments,,Midnight
+2016_mid_04,2016,Midnight,True,Carnage Park,Mickey Keating,Carnage Park,,Midnight
+2016_mid_05,2016,Midnight,True,The Greasy Strangler,Jim Hosking,The Greasy Strangler,,Midnight
+2016_mid_06,2016,Midnight,True,Outlaws and Angels,JT Mollner,Outlaws and Angels (film),,Midnight
+2016_mid_07,2016,Midnight,True,Trash Fire,"Richard Bates, Jr",Trash Fire,,Midnight
+2016_mid_08,2016,Midnight,True,Under the Shadow,Babak Anvari,Under the Shadow,,Midnight
+2016_mid_09,2016,Midnight,True,Yoga Hosers,Kevin Smith,Yoga Hosers,,Midnight
+2016_wdram_01,2016,World Dramatic,True,Belgica,Felix van Groeningen,Belgica (film),,World Cinema Dramatic Competition
+2016_wdram_02,2016,World Dramatic,True,Between Sea and Land,Manolo Cruz & Carlos del Castillo,Between Sea and Land,,World Cinema Dramatic Competition
+2016_wdram_03,2016,World Dramatic,True,Brahman Naman,Qaushiq Mukherjee,Brahman Naman,,World Cinema Dramatic Competition
+2016_wdram_04,2016,World Dramatic,True,A Good Wife,Mirjana Karanović,A Good Wife,,World Cinema Dramatic Competition
+2016_wdram_05,2016,World Dramatic,True,Halal Love (and Sex),Assad Fouladkar,Halal Love (and Sex),,World Cinema Dramatic Competition
+2016_wdram_06,2016,World Dramatic,True,The Lure,Agnieszka Smoczynska,The Lure (2015 film),,World Cinema Dramatic Competition
+2016_wdram_07,2016,World Dramatic,True,"Male Joy, Female Love",Yao Huang,"Male Joy, Female Love",,World Cinema Dramatic Competition
+2016_wdram_08,2016,World Dramatic,True,Mammal,Rebecca Daly,Mammal (film),,World Cinema Dramatic Competition
+2016_wdram_09,2016,World Dramatic,True,My Friend from the Park,Ana Katz,My Friend from the Park,,World Cinema Dramatic Competition
+2016_wdram_10,2016,World Dramatic,True,Much Ado About Nothing,Alejandro Fernández Almendras,Much Ado About Nothing (2016 film),,World Cinema Dramatic Competition
+2016_wdram_11,2016,World Dramatic,True,Sand Storm,Elite Zexer,Sand Storm (2016 film),,World Cinema Dramatic Competition
+2016_wdram_12,2016,World Dramatic,True,Wild,Nicolette Krebitz,Wild (2016 film),,World Cinema Dramatic Competition
+2016_wdoc_01,2016,World Documentary,True,All These Sleepless Nights,Michal Marczak,All These Sleepless Nights,,World Cinema Documentary Competition
+2016_wdoc_02,2016,World Documentary,True,A Flag Without a Country,Bahman Ghobadi,A Flag Without a Country,,World Cinema Documentary Competition
+2016_wdoc_03,2016,World Documentary,True,Hooligan Sparrow,Nanfu Wang,Hooligan Sparrow,,World Cinema Documentary Competition
+2016_wdoc_04,2016,World Documentary,True,The Land of the Enlightened,Pieter-Jan De Pue,The Land of the Enlightened,,World Cinema Documentary Competition
+2016_wdoc_05,2016,World Documentary,True,The Lovers and the Despot,Robert Cannan & Ross Adam,The Lovers and the Despot,,World Cinema Documentary Competition
+2016_wdoc_06,2016,World Documentary,True,Plaza de la Soledad,Maya Goded,Plaza de la Soledad,,World Cinema Documentary Competition
+2016_wdoc_07,2016,World Documentary,True,The Settlers,Shimon Dotan,The Settlers,,World Cinema Documentary Competition
+2016_wdoc_08,2016,World Documentary,True,Sky Ladder: The Art of Cai Guo-Qiang,Kevin Macdonald,Sky Ladder: The Art of Cai Guo-Qiang,,World Cinema Documentary Competition
+2016_wdoc_09,2016,World Documentary,True,Sonita,Rokhsareh Ghaemmaghami,Sonita (film),,World Cinema Documentary Competition
+2016_wdoc_10,2016,World Documentary,True,We Are X,Stephen Kijak,We Are X,,World Cinema Documentary Competition
+2016_wdoc_11,2016,World Documentary,True,When Two Worlds Collide,Heidi Brandenburg & Mathew Orzel,When Two Worlds Collide,,World Cinema Documentary Competition
+2017_usdram_01,2017,US Dramatic,True,Band Aid,Zoe Lister-Jones,Band Aid (film),,U.S. Dramatic Competition
+2017_usdram_02,2017,US Dramatic,True,Beach Rats,Eliza Hittman,Beach Rats,,U.S. Dramatic Competition
+2017_usdram_03,2017,US Dramatic,True,Brigsby Bear,Dave McCary,Brigsby Bear,,U.S. Dramatic Competition
+2017_usdram_04,2017,US Dramatic,True,Burning Sands,Gerard McMurray,Burning Sands (2017 film),,U.S. Dramatic Competition
+2017_usdram_05,2017,US Dramatic,True,Crown Heights,Matt Ruskin,Crown Heights (film),,U.S. Dramatic Competition
+2017_usdram_06,2017,US Dramatic,True,Golden Exits,Alex Ross Perry,Golden Exits,,U.S. Dramatic Competition
+2017_usdram_07,2017,US Dramatic,True,The Hero,Brett Haley,The Hero (2017 film),,U.S. Dramatic Competition
+2017_usdram_08,2017,US Dramatic,True,I Don't Feel at Home in This World Anymore,Macon Blair,I Don't Feel at Home in This World Anymore,,U.S. Dramatic Competition
+2017_usdram_09,2017,US Dramatic,True,Ingrid Goes West,Matt Spicer,Ingrid Goes West,,U.S. Dramatic Competition
+2017_usdram_10,2017,US Dramatic,True,Landline,Gillian Robespierre,Landline (film),,U.S. Dramatic Competition
+2017_usdram_11,2017,US Dramatic,True,Novitiate,Maggie Betts,Novitiate (film),,U.S. Dramatic Competition
+2017_usdram_12,2017,US Dramatic,True,Patti Cake$,Geremy Jasper,Patti Cake$,,U.S. Dramatic Competition
+2017_usdram_13,2017,US Dramatic,True,Roxanne Roxanne,Michael Larnell,Roxanne Roxanne,,U.S. Dramatic Competition
+2017_usdram_14,2017,US Dramatic,True,To the Bone,Marti Noxon,To the Bone (film),,U.S. Dramatic Competition
+2017_usdram_15,2017,US Dramatic,True,Walking Out,Alex & Andrew Smith,Walking Out,,U.S. Dramatic Competition
+2017_usdram_16,2017,US Dramatic,True,The Yellow Birds,Alexandre Moors,The Yellow Birds (film),,U.S. Dramatic Competition
+2017_usdoc_01,2017,US Documentary,True,Casting JonBenet,Kitty Green,Casting JonBenet,,U.S. Documentary Competition
+2017_usdoc_02,2017,US Documentary,True,Chasing Coral,Jeff Orlowski,Chasing Coral,,U.S. Documentary Competition
+2017_usdoc_03,2017,US Documentary,True,City of Ghosts,Matthew Heineman,City of Ghosts (2017 film),,U.S. Documentary Competition
+2017_usdoc_04,2017,US Documentary,True,Dina,Dan Sickles & Antonio Santini,Dina (film),,U.S. Documentary Competition
+2017_usdoc_05,2017,US Documentary,True,Dolores,Peter Bratt,,,U.S. Documentary Competition
+2017_usdoc_06,2017,US Documentary,True,The Force,Pete Nicks,The Force (film),,U.S. Documentary Competition
+2017_usdoc_07,2017,US Documentary,True,ICARUS,Bryan Fogel,Icarus (2017 film),,U.S. Documentary Competition
+2017_usdoc_08,2017,US Documentary,True,The New Radical,Adam Bhala Lough,The New Radical,,U.S. Documentary Competition
+2017_usdoc_09,2017,US Documentary,True,Nobody Speak: Trials of the Free Press,Brian Knappenberger,Nobody Speak: Trials of the Free Press,,U.S. Documentary Competition
+2017_usdoc_10,2017,US Documentary,True,Quest,Jonathan Olshefski,Quest (2017 film),,U.S. Documentary Competition
+2017_usdoc_11,2017,US Documentary,True,STEP,Amanda Lipitz,STEP (film),,U.S. Documentary Competition
+2017_usdoc_12,2017,US Documentary,True,Strong Island,Yance Ford,Strong Island (film),,U.S. Documentary Competition
+2017_usdoc_13,2017,US Documentary,True,Trophy,Shaul Schwarz & Christina Clusiau,Trophy (film),,U.S. Documentary Competition
+2017_usdoc_14,2017,US Documentary,True,Unrest,Jennifer Brea,Unrest (2017 film),,U.S. Documentary Competition
+2017_usdoc_15,2017,US Documentary,True,Water & Power: A California Heist,Marina Zenovich,Water & Power: A California Heist,,U.S. Documentary Competition
+2017_usdoc_16,2017,US Documentary,True,Whose Streets?,Sabaah Folayan & Damon Davis,Whose Streets?,,U.S. Documentary Competition
+2017_prem_01,2017,Premieres,True,Beatriz at Dinner,Miguel Arteta,Beatriz at Dinner,,Premieres
+2017_prem_02,2017,Premieres,True,Before I Fall,Ry Russo-Young,Before I Fall (film),,Premieres
+2017_prem_03,2017,Premieres,True,The Big Sick,Michael Showalter,The Big Sick,,Premieres
+2017_prem_04,2017,Premieres,True,Call Me by Your Name,Luca Guadagnino,Call Me by Your Name (film),,Premieres
+2017_prem_05,2017,Premieres,True,The Discovery,Charlie McDowell,The Discovery (film),,Premieres
+2017_prem_06,2017,Premieres,True,Fun Mom Dinner,Alethea Jones,Fun Mom Dinner,,Premieres
+2017_prem_07,2017,Premieres,True,Get Out,Jordan Peele,Get Out,,Premieres
+2017_prem_08,2017,Premieres,True,The Incredible Jessica James,Jim Strouse,The Incredible Jessica James,,Premieres
+2017_prem_09,2017,Premieres,True,The Last Word,Mark Pellington,The Last Word (2017 film),,Premieres
+2017_prem_10,2017,Premieres,True,Manifesto,Julian Rosefeldt,Manifesto (2015 film),,Premieres
+2017_prem_11,2017,Premieres,True,Marjorie Prime,Michael Almereyda,Marjorie Prime,,Premieres
+2017_prem_12,2017,Premieres,True,Mudbound,Dee Rees,Mudbound (film),,Premieres
+2017_prem_13,2017,Premieres,True,Newness,Drake Doremus,Newness,,Premieres
+2017_prem_14,2017,Premieres,True,The Polka King,Maya Forbes,The Polka King,,Premieres
+2017_prem_15,2017,Premieres,True,Rebel in the Rye,Danny Strong,Rebel in the Rye,,Premieres
+2017_prem_16,2017,Premieres,True,Rememory,Mark Palansky,Rememory,,Premieres
+2017_prem_17,2017,Premieres,True,The Vanishing of Sidney Hall,Shawn Christensen,The Vanishing of Sidney Hall,,Premieres
+2017_prem_18,2017,Premieres,True,Where Is Kyra?,Andrew Dosunmu,Where Is Kyra?,,Premieres
+2017_prem_19,2017,Premieres,True,Wilson,Craig Johnson,Wilson (2017 film),,Premieres
+2017_prem_20,2017,Premieres,True,Wind River,Taylor Sheridan,Wind River (film),,Premieres
+2017_next_01,2017,NEXT,False,Columbus,Kogonada,Columbus (2017 film),,Next
+2017_next_02,2017,NEXT,False,Dayveon,Amman Abbasi,Dayveon,,Next
+2017_next_03,2017,NEXT,False,A Ghost Story,David Lowery,A Ghost Story,,Next
+2017_next_04,2017,NEXT,False,Gook,Justin Chon,Gook (film),,Next
+2017_next_05,2017,NEXT,False,Lemon,Janicza Bravo,Lemon (2017 film),,Next
+2017_next_06,2017,NEXT,False,Menashe,Joshua Z Weinstein,Menashe (film),,Next
+2017_next_07,2017,NEXT,False,Person to Person,Dustin Guy Defa,Person to Person (film),,Next
+2017_next_08,2017,NEXT,False,Thoroughbreds,Cory Finley,Thoroughbreds (2017 film),,Next
+2017_mid_01,2017,Midnight,True,78/52,Alexandre O. Philippe,78/52,,Midnight
+2017_mid_02,2017,Midnight,True,Bad Day for the Cut,Chris Baugh,Bad Day for the Cut,,Midnight
+2017_mid_03,2017,Midnight,True,Bitch,Marianna Palka,Bitch (film),,Midnight
+2017_mid_04,2017,Midnight,True,Bushwick,Cary Murnion & Jonathan Milott,Bushwick (film),,Midnight
+2017_mid_05,2017,Midnight,True,Killing Ground,Damien Power,Killing Ground (film),,Midnight
+2017_mid_06,2017,Midnight,True,Kuso,Steve,Kuso (film),,Midnight
+2017_mid_07,2017,Midnight,True,The Little Hours,Jeff Baena,The Little Hours,,Midnight
+2017_mid_08,2017,Midnight,True,XX,"Annie Clark, Karyn Kusama, Roxanne Benjamin & Jordana Vuckovic",XX (film),,Midnight
+2017_wdram_01,2017,World Dramatic,True,Axolotl Overkill,Helene Hegemann,Axolotl Overkill,,World Cinema Dramatic Competition
+2017_wdram_02,2017,World Dramatic,True,Berlin Syndrome,Cate Shortland,Berlin Syndrome (film),,World Cinema Dramatic Competition
+2017_wdram_03,2017,World Dramatic,True,Carpinteros,José María Cabral,Woodpeckers (2017 film),,World Cinema Dramatic Competition
+2017_wdram_04,2017,World Dramatic,True,"Don't Swallow My Heart, Alligator Girl!",Felipe Bragança,"Don't Swallow My Heart, Alligator Girl!",,World Cinema Dramatic Competition
+2017_wdram_05,2017,World Dramatic,True,Family Life,Alicia Scherson & Cristián Jiménez,Family Life (2017 film),,World Cinema Dramatic Competition
+2017_wdram_06,2017,World Dramatic,True,Free and Easy,Geng Jun,Free and Easy (2016 film),,World Cinema Dramatic Competition
+2017_wdram_07,2017,World Dramatic,True,My Happy Family,Nana Ekvtimishvili & Simon Gross,My Happy Family,,World Cinema Dramatic Competition
+2017_wdram_08,2017,World Dramatic,True,God's Own Country,Francis Lee,God's Own Country (2017 film),,World Cinema Dramatic Competition
+2017_wdram_09,2017,World Dramatic,True,The Nile Hilton Incident,Tarik Saleh,The Nile Hilton Incident,,World Cinema Dramatic Competition
+2017_wdram_10,2017,World Dramatic,True,Pop Aye,Kirsten Tan,Pop Aye,,World Cinema Dramatic Competition
+2017_wdram_11,2017,World Dramatic,True,I Dream in Another Language,Ernesto Contreras,I Dream in Another Language,,World Cinema Dramatic Competition
+2017_wdram_12,2017,World Dramatic,True,The Wound,John Trengove,The Wound (2017 film),,World Cinema Dramatic Competition
+2017_wdoc_01,2017,World Documentary,True,The Good Postman,Tonislav Hristov,The Good Postman,,World Cinema Documentary Competition
+2017_wdoc_02,2017,World Documentary,True,In Loco Parentis,Neasa Ní Chianáin & David Rane,School Life (2016 film),,World Cinema Documentary Competition
+2017_wdoc_03,2017,World Documentary,True,It's Not Yet Dark,Frankie Fenton,It's Not Yet Dark,,World Cinema Documentary Competition
+2017_wdoc_04,2017,World Documentary,True,Joshua: Teenager vs. Superpower,Joe Piscatella,Joshua: Teenager vs. Superpower,,World Cinema Documentary Competition
+2017_wdoc_05,2017,World Documentary,True,Last Men in Aleppo,Feras Fayyad,Last Men in Aleppo,,World Cinema Documentary Competition
+2017_wdoc_06,2017,World Documentary,True,Machines,Rahul Jain,Machines (film),,World Cinema Documentary Competition
+2017_wdoc_07,2017,World Documentary,True,Motherland,Ramona Diaz,Motherland (2017 film),,World Cinema Documentary Competition
+2017_wdoc_08,2017,World Documentary,True,Plastic China,Jiu-liang Wang,Plastic China,,World Cinema Documentary Competition
+2017_wdoc_09,2017,World Documentary,True,RUMBLE: The Indians Who Rocked the World,Catherine Bainbridge,RUMBLE: The Indians Who Rocked the World,,World Cinema Documentary Competition
+2017_wdoc_10,2017,World Documentary,True,Tokyo Idols,Kyoko Miyake,Tokyo Idols,,World Cinema Documentary Competition
+2017_wdoc_11,2017,World Documentary,True,WINNIE,Pascale Lamche,Winnie (2017 film),,World Cinema Documentary Competition
+2017_wdoc_12,2017,World Documentary,True,The Workers Cup,Adam Sobel,The Workers Cup,,World Cinema Documentary Competition
+2018_usdram_01,2018,US Dramatic,True,American Animals,Bart Layton,American Animals,,U.S. Dramatic Competition
+2018_usdram_02,2018,US Dramatic,True,Blaze,Ethan Hawke,Blaze (2018 film),,U.S. Dramatic Competition
+2018_usdram_03,2018,US Dramatic,True,Blindspotting,Carlos López Estrada,Blindspotting,,U.S. Dramatic Competition
+2018_usdram_04,2018,US Dramatic,True,Burden,Andrew Heckler,Burden (2018 film),,U.S. Dramatic Competition
+2018_usdram_05,2018,US Dramatic,True,Eighth Grade,Bo Burnham,Eighth Grade (film),,U.S. Dramatic Competition
+2018_usdram_06,2018,US Dramatic,True,I Think We're Alone Now,Reed Morano,I Think We're Alone Now (film),,U.S. Dramatic Competition
+2018_usdram_07,2018,US Dramatic,True,The Kindergarten Teacher,Sara Colangelo,The Kindergarten Teacher (2018 film),,U.S. Dramatic Competition
+2018_usdram_08,2018,US Dramatic,True,Lizzie,Craig William Macneill,Lizzie (2018 film),,U.S. Dramatic Competition
+2018_usdram_09,2018,US Dramatic,True,The Miseducation of Cameron Post,Desiree Akhavan,The Miseducation of Cameron Post (film),,U.S. Dramatic Competition
+2018_usdram_10,2018,US Dramatic,True,Monster,Anthony Mandler,Monster (2018 film),,U.S. Dramatic Competition
+2018_usdram_11,2018,US Dramatic,True,Monsters and Men,Reinaldo Marcus Green,Monsters and Men,,U.S. Dramatic Competition
+2018_usdram_12,2018,US Dramatic,True,Nancy,Christina Choe,Nancy (film),,U.S. Dramatic Competition
+2018_usdram_13,2018,US Dramatic,True,Sorry to Bother You,Boots Riley,Sorry to Bother You (film),,U.S. Dramatic Competition
+2018_usdram_14,2018,US Dramatic,True,The Tale,Jennifer Fox,The Tale,,U.S. Dramatic Competition
+2018_usdram_15,2018,US Dramatic,True,Tyrel,Sebastián Silva,Tyrel (film),,U.S. Dramatic Competition
+2018_usdram_16,2018,US Dramatic,True,Wildlife,Paul Dano,Wildlife (film),,U.S. Dramatic Competition
+2018_usdoc_01,2018,US Documentary,True,Bisbee '17,Robert Greene,Bisbee '17,,U.S. Documentary Competition
+2018_usdoc_02,2018,US Documentary,True,Crime + Punishment,Stephen Maing,Crime + Punishment,,U.S. Documentary Competition
+2018_usdoc_03,2018,US Documentary,True,Dark Money,Kimberly Reed,Dark Money (film),,U.S. Documentary Competition
+2018_usdoc_04,2018,US Documentary,True,The Devil We Know,Stephanie Soechtig,The Devil We Know (film),,U.S. Documentary Competition
+2018_usdoc_05,2018,US Documentary,True,Hal,Amy Scott,Hal (2018 film),,U.S. Documentary Competition
+2018_usdoc_06,2018,US Documentary,True,"Hale County This Morning, This Evening",RaMell Ross,"Hale County This Morning, This Evening",,U.S. Documentary Competition
+2018_usdoc_07,2018,US Documentary,True,Inventing Tomorrow,Laura Nix,Inventing Tomorrow,,U.S. Documentary Competition
+2018_usdoc_08,2018,US Documentary,True,Kailash,Derek Doneen,The Price of Free,,U.S. Documentary Competition
+2018_usdoc_09,2018,US Documentary,True,Kusama: Infinity,Heather Lenz,Kusama: Infinity,,U.S. Documentary Competition
+2018_usdoc_10,2018,US Documentary,True,The Last Race,Michael Dweck,The Last Race (2018 film),,U.S. Documentary Competition
+2018_usdoc_11,2018,US Documentary,True,Minding the Gap,Bing Liu,Minding the Gap,,U.S. Documentary Competition
+2018_usdoc_12,2018,US Documentary,True,On Her Shoulders,Alexandria Bombach,On Her Shoulders,,U.S. Documentary Competition
+2018_usdoc_13,2018,US Documentary,True,The Price of Everything,Nathaniel Kahn,The Price of Everything,,U.S. Documentary Competition
+2018_usdoc_14,2018,US Documentary,True,Seeing Allred,Sophie Sartain and Roberta Grossman,Seeing Allred,,U.S. Documentary Competition
+2018_usdoc_15,2018,US Documentary,True,The Sentence,Rudy Valdez,The Sentence (2018 film),,U.S. Documentary Competition
+2018_usdoc_16,2018,US Documentary,True,Three Identical Strangers,Tim Wardle |},Three Identical Strangers,,U.S. Documentary Competition
+2018_prem_01,2018,Premieres,True,Beirut,Brad Anderson,Beirut (film),,Premieres
+2018_prem_02,2018,Premieres,True,The Catcher Was a Spy,Ben Lewin,The Catcher Was a Spy (film),,Premieres
+2018_prem_03,2018,Premieres,True,Colette,Wash Westmoreland,Colette (2018 film),,Premieres
+2018_prem_04,2018,Premieres,True,Come Sunday,Joshua Marston,Come Sunday (film),,Premieres
+2018_prem_05,2018,Premieres,True,Damsel,David Zellner,Damsel (2018 film),,Premieres
+2018_prem_06,2018,Premieres,True,"Don't Worry, He Won't Get Far on Foot",Gus Van Sant,"Don't Worry, He Won't Get Far on Foot",,Premieres
+2018_prem_07,2018,Premieres,True,A Futile and Stupid Gesture,David Wain,A Futile and Stupid Gesture (film),,Premieres
+2018_prem_08,2018,Premieres,True,The Happy Prince,Rupert Everett,The Happy Prince (2018 film),,Premieres
+2018_prem_09,2018,Premieres,True,Hearts Beat Loud,Brett Haley,Hearts Beat Loud,,Premieres
+2018_prem_10,2018,Premieres,True,"Juliet, Naked",Jesse Peretz,"Juliet, Naked (film)",,Premieres
+2018_prem_11,2018,Premieres,True,A Kid Like Jake,Silas Howard,A Kid Like Jake,,Premieres
+2018_prem_12,2018,Premieres,True,Leave No Trace,Debra Granik,Leave No Trace (film),,Premieres
+2018_prem_13,2018,Premieres,True,The Long Dumb Road,Hannah Fidell,The Long Dumb Road,,Premieres
+2018_prem_14,2018,Premieres,True,Ophelia,Claire McCarthy,Ophelia (2018 film),,Premieres
+2018_prem_15,2018,Premieres,True,Private Life,Tamara Jenkins,Private Life (2018 film),,Premieres
+2018_prem_16,2018,Premieres,True,Puzzle,Marc Turtletaub,Puzzle (2018 film),,Premieres
+2018_prem_17,2018,Premieres,True,Tully,Jason Reitman,Tully (2018 film),,Premieres
+2018_prem_18,2018,Premieres,True,What They Had,Elizabeth Chomko,What They Had,,Premieres
+2018_dprem_01,2018,Doc Premieres,False,Akicita: The Battle of Standing Rock,Cody Lucich,Akicita: The Battle of Standing Rock,,Documentary Premieres
+2018_dprem_02,2018,Doc Premieres,False,Bad Reputation,Kevin Kerslake,Bad Reputation (2018 film),,Documentary Premieres
+2018_dprem_03,2018,Doc Premieres,False,Believer,Don Argott,Believer (2018 American film),,Documentary Premieres
+2018_dprem_04,2018,Doc Premieres,False,Chef Flynn,Cameron Yates,Chef Flynn,,Documentary Premieres
+2018_dprem_05,2018,Doc Premieres,False,The Game Changers,Louie Psihoyos,The Game Changers,,Documentary Premieres
+2018_dprem_06,2018,Doc Premieres,False,Generation Wealth,Lauren Greenfield,Generation Wealth,,Documentary Premieres
+2018_dprem_07,2018,Doc Premieres,False,Half the Picture,Amy Adrion,Half the Picture,,Documentary Premieres
+2018_dprem_08,2018,Doc Premieres,False,Jane Fonda in Five Acts,Susan Lacy,Jane Fonda in Five Acts,,Documentary Premieres
+2018_dprem_09,2018,Doc Premieres,False,King in the Wilderness,Peter Kunhardt,King in the Wilderness,,Documentary Premieres
+2018_dprem_10,2018,Doc Premieres,False,Quiet Heroes,Jenny Mackenzie,Quiet Heroes,,Documentary Premieres
+2018_dprem_11,2018,Doc Premieres,False,RBG,Betsy West and Julie Cohen,RBG (film),,Documentary Premieres
+2018_dprem_12,2018,Doc Premieres,False,Robin Williams: Come Inside My Mind,Marina Zenovich,Robin Williams: Come Inside My Mind,,Documentary Premieres
+2018_dprem_13,2018,Doc Premieres,False,Studio 54,Matt Tyrnauer,Studio 54 (film),,Documentary Premieres
+2018_dprem_14,2018,Doc Premieres,False,Won't You Be My Neighbor?,Morgan Neville,Won't You Be My Neighbor? (film),,Documentary Premieres
+2018_mid_01,2018,Midnight,True,Arizona,Jonathan Watson,Arizona (2018 film),,Midnight
+2018_mid_02,2018,Midnight,True,Assassination Nation,Sam Levinson,Assassination Nation,,Midnight
+2018_mid_03,2018,Midnight,True,Hereditary,Ari Aster,Hereditary (film),,Midnight
+2018_mid_04,2018,Midnight,True,Lords of Chaos,Jonas Åkerlund,Lords of Chaos (film),,Midnight
+2018_mid_05,2018,Midnight,True,Mandy,Panos Cosmatos,Mandy (2018 film),,Midnight
+2018_mid_06,2018,Midnight,True,Never Goin' Back,Augustine Frizzell,Never Goin' Back,,Midnight
+2018_mid_07,2018,Midnight,True,Piercing,Nicolas Pesce,Piercing (film),,Midnight
+2018_mid_08,2018,Midnight,True,Revenge,Coralie Fargeat,Revenge (2017 film),,Midnight
+2018_mid_09,2018,Midnight,True,Summer of 84,RKSS,Summer of 84,,Midnight
+2018_wdram_01,2018,World Dramatic,True,And Breathe Normally,Ísold Uggadóttir,And Breathe Normally,,World Cinema Dramatic Competition
+2018_wdram_02,2018,World Dramatic,True,Butterflies,Tolga Karaçelik,Butterflies (2018 film),,World Cinema Dramatic Competition
+2018_wdram_03,2018,World Dramatic,True,Dead Pigs,Cathy Yan,Dead Pigs,,World Cinema Dramatic Competition
+2018_wdram_04,2018,World Dramatic,True,The Guilty,Gustav Möller,The Guilty (2018 film),,World Cinema Dramatic Competition
+2018_wdram_05,2018,World Dramatic,True,Holiday,Isabella Eklöf,Holiday (2018 film),,World Cinema Dramatic Competition
+2018_wdram_06,2018,World Dramatic,True,Loveling,Gustavo Pizzi,Loveling,,World Cinema Dramatic Competition
+2018_wdram_07,2018,World Dramatic,True,Pity,Babis Makridis,Pity (film),,World Cinema Dramatic Competition
+2018_wdram_08,2018,World Dramatic,True,The Queen of Fear,Valeria Bertuccelli and Fabiana Tiscornia,The Queen of Fear,,World Cinema Dramatic Competition
+2018_wdram_09,2018,World Dramatic,True,Rust,Aly Muritiba,Rust (2018 film),,World Cinema Dramatic Competition
+2018_wdram_10,2018,World Dramatic,True,Time Share (Tiempo Compartido),Sebastián Hofmann,Time Share (2018 film),,World Cinema Dramatic Competition
+2018_wdram_11,2018,World Dramatic,True,Un Traductor,Rodrigo Barriuso and Sebastián Barriuso,Un Traductor,,World Cinema Dramatic Competition
+2018_wdram_12,2018,World Dramatic,True,Yardie,Idris Elba,Yardie (film),,World Cinema Dramatic Competition
+2018_wdoc_01,2018,World Documentary,True,Anote's Ark,Matthieu Rytz,Anote's Ark,,World Cinema Documentary Competition
+2018_wdoc_02,2018,World Documentary,True,The Cleaners,Moritz Riesewieck and Hans Block,The Cleaners (2018 documentary film),,World Cinema Documentary Competition
+2018_wdoc_03,2018,World Documentary,True,Genesis 2.0,Christian Frei and Maxim Arbugaev,Genesis 2.0,,World Cinema Documentary Competition
+2018_wdoc_04,2018,World Documentary,True,Matangi/Maya/M.I.A,Stephen Loveridge,Matangi/Maya/M.I.A.,,World Cinema Documentary Competition
+2018_wdoc_05,2018,World Documentary,True,Of Fathers and Sons,Talal Derki,Of Fathers and Sons,,World Cinema Documentary Competition
+2018_wdoc_06,2018,World Documentary,True,The Oslo Diaries,Mor Loushy and Daniel Sivan,The Oslo Diaries,,World Cinema Documentary Competition
+2018_wdoc_07,2018,World Documentary,True,Our New President,Maxim Pozdorovkin,Our New President,,World Cinema Documentary Competition
+2018_wdoc_08,2018,World Documentary,True,A Polar Year,Samuel Collardey,A Polar Year,,World Cinema Documentary Competition
+2018_wdoc_09,2018,World Documentary,True,Shirkers,Sandi Tan,Shirkers,,World Cinema Documentary Competition
+2018_wdoc_10,2018,World Documentary,True,This Is Home,Alexandra Shiva,This Is Home,,World Cinema Documentary Competition
+2018_wdoc_11,2018,World Documentary,True,"Westwood: Punk, Icon, Activist",Lorna Tucker,"Westwood: Punk, Icon, Activist",,World Cinema Documentary Competition
+2018_wdoc_12,2018,World Documentary,True,A Woman Captured,Bernadett Tuza-Ritter,A Woman Captured,,World Cinema Documentary Competition
+2019_usdram_01,2019,US Dramatic,True,Before You Know It,Hannah Pearl Utt,Before You Know It (2019 film),,U.S. Dramatic Competition
+2019_usdram_02,2019,US Dramatic,True,Big Time Adolescence,Jason Orley,Big Time Adolescence,,U.S. Dramatic Competition
+2019_usdram_03,2019,US Dramatic,True,Blush,Debra Eisenstadt,Blush (2019 film),,U.S. Dramatic Competition
+2019_usdram_04,2019,US Dramatic,True,Brittany Runs a Marathon,Paul Downs Colaizzo,Brittany Runs a Marathon,,U.S. Dramatic Competition
+2019_usdram_05,2019,US Dramatic,True,Clemency,Chinonye Chukwu,Clemency (film),,U.S. Dramatic Competition
+2019_usdram_06,2019,US Dramatic,True,The Farewell,Lulu Wang,The Farewell (2019 film),,U.S. Dramatic Competition
+2019_usdram_07,2019,US Dramatic,True,Hala,Minhal Baig,Hala (film),,U.S. Dramatic Competition
+2019_usdram_08,2019,US Dramatic,True,Honey Boy,Alma Har'el,Honey Boy (film),,U.S. Dramatic Competition
+2019_usdram_09,2019,US Dramatic,True,The Last Black Man in San Francisco,Joe Talbot,The Last Black Man in San Francisco,,U.S. Dramatic Competition
+2019_usdram_10,2019,US Dramatic,True,Luce,Julius Onah,Luce (film),,U.S. Dramatic Competition
+2019_usdram_11,2019,US Dramatic,True,Ms. Purple,Justin Chon,Ms. Purple,,U.S. Dramatic Competition
+2019_usdram_12,2019,US Dramatic,True,Native Son,Rashid Johnson,Native Son (2019 film),,U.S. Dramatic Competition
+2019_usdram_13,2019,US Dramatic,True,Share,Pippa Bianco,Share (2019 film),,U.S. Dramatic Competition
+2019_usdram_14,2019,US Dramatic,True,The Sound of Silence,Michael Tyburski,The Sound of Silence (2019 film),,U.S. Dramatic Competition
+2019_usdram_15,2019,US Dramatic,True,Them That Follow,Britt Poulton and Dan Savage,Them That Follow,,U.S. Dramatic Competition
+2019_usdram_16,2019,US Dramatic,True,To the Stars,Martha Stephens,To the Stars (film),,U.S. Dramatic Competition
+2019_usdoc_01,2019,US Documentary,True,Always in Season,Jacqueline Olive,,,U.S. Documentary Competition
+2019_usdoc_02,2019,US Documentary,True,American Factory,Steven Bognar and Julia Reichert,American Factory,,U.S. Documentary Competition
+2019_usdoc_03,2019,US Documentary,True,Apollo 11,Todd Douglas Miller,Apollo 11 (2019 film),,U.S. Documentary Competition
+2019_usdoc_04,2019,US Documentary,True,Bedlam,Kenneth Paul Rosenberg,Bedlam (2020 film),,U.S. Documentary Competition
+2019_usdoc_05,2019,US Documentary,True,David Crosby: Remember My Name,A.J. Eaton,David Crosby: Remember My Name,,U.S. Documentary Competition
+2019_usdoc_06,2019,US Documentary,True,Hail Satan?,Penny Lane,Hail Satan?,,U.S. Documentary Competition
+2019_usdoc_07,2019,US Documentary,True,Jawline,Liza Mandelup,Jawline (film),,U.S. Documentary Competition
+2019_usdoc_08,2019,US Documentary,True,Knock Down the House,Rachel Lears,Knock Down the House,,U.S. Documentary Competition
+2019_usdoc_09,2019,US Documentary,True,Midnight Family,Luke Lorentzen,Midnight Family,,U.S. Documentary Competition
+2019_usdoc_10,2019,US Documentary,True,Mike Wallace Is Here,Avi Belkin,Mike Wallace Is Here,,U.S. Documentary Competition
+2019_usdoc_11,2019,US Documentary,True,Moonlight Sonata: Deafness in Three Movements,Irene Taylor Brodsky,,,U.S. Documentary Competition
+2019_usdoc_12,2019,US Documentary,True,One Child Nation,Nanfu Wang and Jialing Zhang,One Child Nation,,U.S. Documentary Competition
+2019_usdoc_13,2019,US Documentary,True,Pahokee,Ivete Lucas and Patrick Bresnan,Pahokee (film),,U.S. Documentary Competition
+2019_usdoc_14,2019,US Documentary,True,TIGERLAND,Ross Kauffman,,,U.S. Documentary Competition
+2019_usdoc_15,2019,US Documentary,True,Untitled Amazing Johnathan Documentary,Ben Berman,,,U.S. Documentary Competition
+2019_usdoc_16,2019,US Documentary,True,Where’s My Roy Cohn?,Matt Tyrnauer,Where’s My Roy Cohn?,,U.S. Documentary Competition
+2019_wdram_01,2019,World Dramatic,True,Dirty God,Sacha Polak,Dirty God,,World Cinema Dramatic Competition
+2019_wdram_02,2019,World Dramatic,True,Divine Love,Gabriel Mascaro,Divine Love (film),,World Cinema Dramatic Competition
+2019_wdram_03,2019,World Dramatic,True,Dolce Fine Giornata,Jacek Borcuch,Dolce Fine Giornata,,World Cinema Dramatic Competition
+2019_wdram_04,2019,World Dramatic,True,Judy and Punch,Mirrah Foulkes,Judy and Punch,,World Cinema Dramatic Competition
+2019_wdram_05,2019,World Dramatic,True,Koko-di Koko-da,Johannes Nyholm,Koko-di Koko-da,,World Cinema Dramatic Competition
+2019_wdram_06,2019,World Dramatic,True,The Last Tree,Shola Amoo,The Last Tree (film),,World Cinema Dramatic Competition
+2019_wdram_07,2019,World Dramatic,True,Monos,Alejandro Landes,Monos (film),,World Cinema Dramatic Competition
+2019_wdram_08,2019,World Dramatic,True,Queen of Hearts,May el-Toukhy,Queen of Hearts (2019 film),,World Cinema Dramatic Competition
+2019_wdram_09,2019,World Dramatic,True,The Sharks,Lucía Garibaldi,The Sharks (film),,World Cinema Dramatic Competition
+2019_wdram_10,2019,World Dramatic,True,The Souvenir,Joanna Hogg,The Souvenir,,World Cinema Dramatic Competition
+2019_wdram_11,2019,World Dramatic,True,This is not Berlin,Hari Sama,This Is Not Berlin,,World Cinema Dramatic Competition
+2019_wdram_12,2019,World Dramatic,True,We Are Little Zombies,Makoto Nagahisa,We Are Little Zombies,,World Cinema Dramatic Competition
+2019_wdoc_01,2019,World Documentary,True,Advocate,Rachel Leah Jones and Philippe Bellaïche,Advocate (2019 film),,World Cinema Documentary Competition
+2019_wdoc_02,2019,World Documentary,True,Cold Case Hammarskjöld,Mads Brügger,Cold Case Hammarskjöld,,World Cinema Documentary Competition
+2019_wdoc_03,2019,World Documentary,True,The Edge of Democracy,Petra Costa,The Edge of Democracy,,World Cinema Documentary Competition
+2019_wdoc_04,2019,World Documentary,True,The Disappearance of My Mother,Beniamino Barrese,,,World Cinema Documentary Competition
+2019_wdoc_05,2019,World Documentary,True,Gaza,Garry Keane and Andrew McConnell,Gaza (film),,World Cinema Documentary Competition
+2019_wdoc_06,2019,World Documentary,True,Honeyland,Ljubomir Stefanov and Tamara Kotevska,Honeyland,,World Cinema Documentary Competition
+2019_wdoc_07,2019,World Documentary,True,Lapü,Juan Pablo Polanco and César Alejandro Jaimes,,,World Cinema Documentary Competition
+2019_wdoc_08,2019,World Documentary,True,The Magic Life of V,Tonislav Hristov,,,World Cinema Documentary Competition
+2019_wdoc_09,2019,World Documentary,True,Midnight Traveler,Hassan Fazili,Midnight Traveler,,World Cinema Documentary Competition
+2019_wdoc_10,2019,World Documentary,True,Sea of Shadows,Richard Ladkani,Sea of Shadows,,World Cinema Documentary Competition
+2019_wdoc_11,2019,World Documentary,True,Shooting the Mafia,Kim Longinotto,Shooting the Mafia,,World Cinema Documentary Competition
+2019_wdoc_12,2019,World Documentary,True,Stieg Larsson – The Man Who Played With Fire,Henrik Georgsson,,,World Cinema Documentary Competition
+2019_prem_01,2019,Premieres,True,After the Wedding,Bart Freundlich,After the Wedding (2019 film),,Premieres
+2019_prem_02,2019,Premieres,True,Animals,Sophie Hyde,Animals (2019 film),,Premieres
+2019_prem_03,2019,Premieres,True,Blinded by the Light,Gurinder Chadha,Blinded by the Light (2019 film),,Premieres
+2019_prem_04,2019,Premieres,True,"Extremely Wicked, Shockingly Evil and Vile",Joe Berlinger,"Extremely Wicked, Shockingly Evil and Vile",,Premieres
+2019_prem_05,2019,Premieres,True,Fighting with My Family,Stephen Merchant,Fighting with My Family,,Premieres
+2019_prem_06,2019,Premieres,True,I Am Mother,Grant Sputore,I Am Mother,,Premieres
+2019_prem_07,2019,Premieres,True,Late Night,Nisha Ganatra,Late Night (film),,Premieres
+2019_prem_08,2019,Premieres,True,Official Secrets,Gavin Hood,Official Secrets,,Premieres
+2019_prem_09,2019,Premieres,True,Paddleton,Alex Lehmann,Paddleton,,Premieres
+2019_prem_10,2019,Premieres,True,Photograph,Ritesh Batra,Photograph (film),,Premieres
+2019_prem_11,2019,Premieres,True,Relive,Jacob Aaron Estes,Relive,,Premieres
+2019_prem_12,2019,Premieres,True,Sonja - The White Swan,Anne Sewitsky,,,Premieres
+2019_prem_13,2019,Premieres,True,The Mustang,Laure de Clermont-Tonnerre,The Mustang,,Premieres
+2019_prem_14,2019,Premieres,True,The Boy Who Harnessed the Wind,Chiwetel Ejiofor,The Boy Who Harnessed the Wind,,Premieres
+2019_prem_15,2019,Premieres,True,The Report,Scott Z. Burns,The Report (2019 film),,Premieres
+2019_prem_16,2019,Premieres,True,The Sunlit Night,David Wnendt,The Sunlit Night,,Premieres
+2019_prem_17,2019,Premieres,True,The Tomorrow Man,Noble Jones,The Tomorrow Man (film),,Premieres
+2019_prem_18,2019,Premieres,True,Top End Wedding,Wayne Blair,Top End Wedding,,Premieres
+2019_prem_19,2019,Premieres,True,Troop Zero,Bert & Bertie,Troop Zero,,Premieres
+2019_prem_20,2019,Premieres,True,Velvet Buzzsaw,Dan Gilroy,Velvet Buzzsaw,,Premieres
+2019_mid_01,2019,Midnight,True,Greener Grass,Jocelyn DeBoer & Dawn Luebbe,Greener Grass,,Midnight
+2019_mid_02,2019,Midnight,True,Little Monsters,Abe Forsythe,Little Monsters (2019 film),,Midnight
+2019_mid_03,2019,Midnight,True,Memory: The Origins of Alien,Alexandre O. Philippe,Memory: The Origins of Alien,,Midnight
+2019_mid_04,2019,Midnight,True,Mope,Lucas Heyne,,Premieres,Midnight
+2019_mid_05,2019,Midnight,True,Sweetheart,J. D. Dillard,Sweetheart (2019 American film),,Midnight
+2019_mid_06,2019,Midnight,True,The Hole in the Ground,Lee Cronin,The Hole in the Ground (2019 film),,Midnight
+2019_mid_07,2019,Midnight,True,The Lodge,Veronika Franz and Severin Fiala,The Lodge (film),,Midnight
+2019_dprem_01,2019,Doc Premieres,False,Ask Dr. Ruth,Ryan White,Ask Dr. Ruth,,Documentary Premieres
+2019_dprem_02,2019,Doc Premieres,False,Halston,Frédéric Tcheng,Halston (film),,Documentary Premieres
+2019_dprem_03,2019,Doc Premieres,False,"Love, Antosha",Garret Price,"Love, Antosha",,Documentary Premieres
+2019_dprem_04,2019,Doc Premieres,False,Marianne & Leonard: Words of Love,Nick Broomfield,Marianne & Leonard: Words of Love,,Documentary Premieres
+2019_dprem_05,2019,Doc Premieres,False,MERATA: How Mum Decolonised The Screen,Heperi Mita,,,Documentary Premieres
+2019_dprem_06,2019,Doc Premieres,False,Miles Davis: Birth of the Cool,Stanley Nelson,Miles Davis: Birth of the Cool,,Documentary Premieres
+2019_dprem_07,2019,Doc Premieres,False,Raise Hell: The Life & Times of Molly Ivins,Janice Engel,,,Documentary Premieres
+2019_dprem_08,2019,Doc Premieres,False,The Brink,Alison Klayman,The Brink (2019 film),,Documentary Premieres
+2019_dprem_09,2019,Doc Premieres,False,The Great Hack,Karim Amer and Jehane Noujaim,The Great Hack,,Documentary Premieres
+2019_dprem_10,2019,Doc Premieres,False,The Inventor: Out for Blood in Silicon Valley,Alex Gibney,The Inventor: Out for Blood in Silicon Valley,,Documentary Premieres
+2019_dprem_11,2019,Doc Premieres,False,Toni Morrison: The Pieces I Am,Timothy Greenfield-Sanders,Toni Morrison: The Pieces I Am,,Documentary Premieres
+2019_dprem_12,2019,Doc Premieres,False,Untouchable,Ursula Macfarlane,Untouchable (2019 film),,Documentary Premieres
+2019_dprem_13,2019,Doc Premieres,False,Words from a Bear,Jeffrey Palmer,,,Documentary Premieres
+2019_next_01,2019,NEXT,False,Adam,Rhys Ernst,Adam (2019 American film),,Next
+2019_next_02,2019,NEXT,False,Give Me Liberty,Kirill Mikhanovsky,Give Me Liberty (2019 film),,Next
+2019_next_03,2019,NEXT,False,Light from Light,Paul Harrill,Light from Light,,Next
+2019_next_04,2019,NEXT,False,Paradise Hills,Alice Waddington,Paradise Hills (film),,Next
+2019_next_05,2019,NEXT,False,Premature,Rashaad Ernesto Green,Premature (2019 film),,Next
+2019_next_06,2019,NEXT,False,Selah and the Spades,Tayarisha Poe,Selah and the Spades,,Next
+2019_next_07,2019,NEXT,False,Sister Aimee,Samantha Buck and Marie Schlingmann,,,Next
+2019_next_08,2019,NEXT,False,The Death of Dick Long,Daniel Scheinert,The Death of Dick Long,,Next
+2019_next_09,2019,NEXT,False,The Infiltrators,"Alex Rivera, Cristina Ibarra",,,Next
+2019_next_10,2019,NEXT,False,The Wolf Hour,Alistair Banks Griffin,The Wolf Hour,,Next
+2020_usdram_01,2020,US Dramatic,True,The 40-Year-Old Version,Radha Blank,The 40-Year-Old Version,,U.S. Dramatic Competition
+2020_usdram_02,2020,US Dramatic,True,Blast Beat,Esteban Arango,Blast Beat (film),,U.S. Dramatic Competition
+2020_usdram_03,2020,US Dramatic,True,Charm City Kings,Ángel Manuel Soto,Charm City Kings,,U.S. Dramatic Competition
+2020_usdram_04,2020,US Dramatic,True,Dinner in America,Adam Carter Rehmeier,Dinner in America,,U.S. Dramatic Competition
+2020_usdram_05,2020,US Dramatic,True,The Evening Hour,Braden King,The Evening Hour (film),,U.S. Dramatic Competition
+2020_usdram_06,2020,US Dramatic,True,Farewell Amor,Ekwa Msangi,Farewell Amor,,U.S. Dramatic Competition
+2020_usdram_07,2020,US Dramatic,True,Minari,Lee Isaac Chung,Minari (film),,U.S. Dramatic Competition
+2020_usdram_08,2020,US Dramatic,True,Miss Juneteenth,Channing Godfrey Peoples,Miss Juneteenth,,U.S. Dramatic Competition
+2020_usdram_09,2020,US Dramatic,True,Never Rarely Sometimes Always,Eliza Hittman,Never Rarely Sometimes Always,,U.S. Dramatic Competition
+2020_usdram_10,2020,US Dramatic,True,Nine Days,Edson Oda,Nine Days (film),,U.S. Dramatic Competition
+2020_usdram_11,2020,US Dramatic,True,Palm Springs,Max Barbakow,Palm Springs (2020 film),,U.S. Dramatic Competition
+2020_usdram_12,2020,US Dramatic,True,Save Yourselves!,Alex Huston Fischer and Eleanor Wilson,Save Yourselves!,,U.S. Dramatic Competition
+2020_usdram_13,2020,US Dramatic,True,Shirley,Josephine Decker,Shirley (2020 film),,U.S. Dramatic Competition
+2020_usdram_14,2020,US Dramatic,True,Sylvie's Love,Eugene Ashe,Sylvie's Love,,U.S. Dramatic Competition
+2020_usdram_15,2020,US Dramatic,True,Wander Darkly,Tara Miele,Wander Darkly,,U.S. Dramatic Competition
+2020_usdram_16,2020,US Dramatic,True,Zola,Janicza Bravo,Zola (film),,U.S. Dramatic Competition
+2020_usdoc_01,2020,US Documentary,True,Be Water,Bao Nguyen,Be Water,,U.S. Documentary Competition
+2020_usdoc_02,2020,US Documentary,True,"Bloody Nose, Empty Pockets",Bill and Turner Ross,"Bloody Nose, Empty Pockets",,U.S. Documentary Competition
+2020_usdoc_03,2020,US Documentary,True,Boys State,Jesse Moss and Amanda McBaine,Boys State (film),,U.S. Documentary Competition
+2020_usdoc_04,2020,US Documentary,True,Coded Bias,Shalini Kantayya,Coded Bias,,U.S. Documentary Competition
+2020_usdoc_05,2020,US Documentary,True,The Cost of Silence,Mark Manning,The Cost of Silence,,U.S. Documentary Competition
+2020_usdoc_06,2020,US Documentary,True,Crip Camp,Jim LeBrecht and Nicole Newnham,Crip Camp,,U.S. Documentary Competition
+2020_usdoc_07,2020,US Documentary,True,Dick Johnson Is Dead,Kirsten Johnson,Dick Johnson Is Dead,,U.S. Documentary Competition
+2020_usdoc_08,2020,US Documentary,True,Feels Good Man,Arthur Jones,Feels Good Man (film),,U.S. Documentary Competition
+2020_usdoc_09,2020,US Documentary,True,The Fight,"Eli Despres, Josh Kriegman and Elyse Steinberg",The Fight (2020 film),,U.S. Documentary Competition
+2020_usdoc_10,2020,US Documentary,True,Mucho Mucho Amor,Cristina Costantini and Kareem Tabsch,Mucho Mucho Amor,,U.S. Documentary Competition
+2020_usdoc_11,2020,US Documentary,True,Spaceship Earth,Matt Wolf,Spaceship Earth (film),,U.S. Documentary Competition
+2020_usdoc_12,2020,US Documentary,True,A Thousand Cuts,Ramona S. Diaz,A Thousand Cuts (2020 film),,U.S. Documentary Competition
+2020_usdoc_13,2020,US Documentary,True,Time,Garrett Bradley,Time (2020 film),,U.S. Documentary Competition
+2020_usdoc_14,2020,US Documentary,True,Us Kids,Kim A. Snyder,Us Kids,,U.S. Documentary Competition
+2020_usdoc_15,2020,US Documentary,True,Welcome to Chechnya,David France,Welcome to Chechnya,,U.S. Documentary Competition
+2020_usdoc_16,2020,US Documentary,True,Whirlybird,Matt Yoka,Whirlybird (film),,U.S. Documentary Competition
+2020_prem_01,2020,Premieres,True,The Courier,Dominic Cooke,The Courier (2020 film),,Premieres
+2020_prem_02,2020,Premieres,True,Downhill,Nat Faxon and Jim Rash,Downhill (2020 film),,Premieres
+2020_prem_03,2020,Premieres,True,Dream Horse,Euros Lyn,Dream Horse (film),,Premieres
+2020_prem_04,2020,Premieres,True,Falling,Viggo Mortensen,Falling (2020 film),,Premieres
+2020_prem_05,2020,Premieres,True,The Father,Florian Zeller,The Father (2020 film),,Premieres
+2020_prem_06,2020,Premieres,True,Four Good Days,Rodrigo García,Four Good Days,,Premieres
+2020_prem_07,2020,Premieres,True,The Glorias,Julie Taymor,The Glorias,,Premieres
+2020_prem_08,2020,Premieres,True,Herself,Phyllida Lloyd,Herself (film),,Premieres
+2020_prem_09,2020,Premieres,True,Horse Girl,Jeff Baena,Horse Girl,,Premieres
+2020_prem_10,2020,Premieres,True,Kajillionaire,Miranda July,Kajillionaire,,Premieres
+2020_prem_11,2020,Premieres,True,The Last Shift,Andrew Cohn,The Last Shift,,Premieres
+2020_prem_12,2020,Premieres,True,The Last Thing He Wanted,Dee Rees,The Last Thing He Wanted (film),,Premieres
+2020_prem_13,2020,Premieres,True,Lost Girls,Liz Garbus,Lost Girls (film),,Premieres
+2020_prem_14,2020,Premieres,True,The Nest,Sean Durkin,The Nest (2020 film),,Premieres
+2020_prem_15,2020,Premieres,True,Promising Young Woman,Emerald Fennell,Promising Young Woman,,Premieres
+2020_prem_16,2020,Premieres,True,Sergio,Greg Barker,Sergio (2020 film),,Premieres
+2020_prem_17,2020,Premieres,True,Tesla,Michael Almereyda,Tesla (2020 film),,Premieres
+2020_prem_18,2020,Premieres,True,Uncle Frank,Alan Ball,Uncle Frank (film),,Premieres
+2020_prem_19,2020,Premieres,True,Untitled Pizza Movie,David Shapiro,Untitled Pizza Movie,,Premieres
+2020_prem_20,2020,Premieres,True,Wendy,Benh Zeitlin,Wendy (film),,Premieres
+2020_prem_21,2020,Premieres,True,Worth,Sara Colangelo,Worth (film),,Premieres
+2020_dprem_01,2020,Doc Premieres,False,Aggie,Catherine Gund,Aggie (film),,Documentary Premieres
+2020_dprem_02,2020,Doc Premieres,False,Assassins,Ryan White,Assassins (2020 film),,Documentary Premieres
+2020_dprem_03,2020,Doc Premieres,False,Disclosure: Trans Lives on Screen,Sam Feder,Disclosure: Trans Lives on Screen,,Documentary Premieres
+2020_dprem_04,2020,Doc Premieres,False,The Dissident,Bryan Fogel,The Dissident,,Documentary Premieres
+2020_dprem_05,2020,Doc Premieres,False,Giving Voice,James D. Stern,Giving Voice,,Documentary Premieres
+2020_dprem_06,2020,Doc Premieres,False,The Go-Go's,Alison Ellwood,The Go-Go's (film),,Documentary Premieres
+2020_dprem_07,2020,Doc Premieres,False,Happy Happy Joy Joy: The Ren and Stimpy Story,Ron Cicero and Kimo Easterwood,Happy Happy Joy Joy: The Ren and Stimpy Story,,Documentary Premieres
+2020_dprem_08,2020,Doc Premieres,False,Natalie Wood: What Remains Behind,Laurent Bouzereau,Natalie Wood: What Remains Behind,,Documentary Premieres
+2020_dprem_09,2020,Doc Premieres,False,Okavango: River of Dreams (Director's Cut),Dereck Joubert and Beverly Joubert,,,Documentary Premieres
+2020_dprem_10,2020,Doc Premieres,False,Rebuilding Paradise,Ron Howard,Rebuilding Paradise,,Documentary Premieres
+2020_dprem_11,2020,Doc Premieres,False,Miss Americana,Lana Wilson,Miss Americana,,Documentary Premieres
+2020_dprem_12,2020,Doc Premieres,False,On the Record,Kirby Dick and Amy Ziering,On the Record (documentary),,Documentary Premieres
+2020_dprem_13,2020,Doc Premieres,False,The Social Dilemma,Jeff Orlowski,The Social Dilemma,,Documentary Premieres
+2020_dprem_14,2020,Doc Premieres,False,Vivos,Ai Weiwei,Vivos (2020),,Documentary Premieres
+2020_wdram_01,2020,World Dramatic,True,Charter,Amanda Kernell,Charter (film),,World Cinema Dramatic Competition
+2020_wdram_02,2020,World Dramatic,True,Cuties,Maïmouna Doucouré,Cuties,,World Cinema Dramatic Competition
+2020_wdram_03,2020,World Dramatic,True,Exile,Visar Morina,Exile (2020 film),,World Cinema Dramatic Competition
+2020_wdram_04,2020,World Dramatic,True,High Tide,Verónica Chen,High Tide (2020 film),,World Cinema Dramatic Competition
+2020_wdram_05,2020,World Dramatic,True,Identifying Features,Fernanda Valadez,Identifying Features,,World Cinema Dramatic Competition
+2020_wdram_06,2020,World Dramatic,True,Jumbo,Zoé Wittock,Jumbo (2020 film),,World Cinema Dramatic Competition
+2020_wdram_07,2020,World Dramatic,True,Luxor,Zeina Durra,Luxor (film),,World Cinema Dramatic Competition
+2020_wdram_08,2020,World Dramatic,True,Possessor,Brandon Cronenberg,Possessor (film),,World Cinema Dramatic Competition
+2020_wdram_09,2020,World Dramatic,True,Summer White,Rodrigo Ruiz Patterson,Summer White,,World Cinema Dramatic Competition
+2020_wdram_10,2020,World Dramatic,True,Surge,Aneil Karia,Surge (2020 British film),,World Cinema Dramatic Competition
+2020_wdram_11,2020,World Dramatic,True,"This Is Not a Burial, It's a Resurrection",Lemohang Jeremiah Mosese,"This Is Not a Burial, It's a Resurrection",,World Cinema Dramatic Competition
+2020_wdram_12,2020,World Dramatic,True,"Yalda, a Night for Forgiveness",Massoud Bakhshi,"Yalda, a Night for Forgiveness",,World Cinema Dramatic Competition
+2020_wdoc_01,2020,World Documentary,True,"Acasă, My Home",Radu Ciorniciuc,"Acasă, My Home",,World Cinema Documentary Competition
+2020_wdoc_02,2020,World Documentary,True,The Earth Is Blue as an Orange,Iryna Tsilyk,The Earth Is Blue as an Orange,,World Cinema Documentary Competition
+2020_wdoc_03,2020,World Documentary,True,Epicentro,Hubert Sauper,Epicentro,,World Cinema Documentary Competition
+2020_wdoc_04,2020,World Documentary,True,Influence,Diana Neille and Richard Poplak,Influence (film),,World Cinema Documentary Competition
+2020_wdoc_05,2020,World Documentary,True,Into the Deep,Emma Sullivan,Into the Deep (2020 film),,World Cinema Documentary Competition
+2020_wdoc_06,2020,World Documentary,True,The Mole Agent,Maite Alberdi,The Mole Agent,,World Cinema Documentary Competition
+2020_wdoc_07,2020,World Documentary,True,Once Upon a Time in Venezuela,Anabel Rodríguez Ríos,Once Upon a Time in Venezuela,,World Cinema Documentary Competition
+2020_wdoc_08,2020,World Documentary,True,The Painter and the Thief,Benjamin Ree,The Painter and the Thief,,World Cinema Documentary Competition
+2020_wdoc_09,2020,World Documentary,True,The Reason I Jump,Jerry Rothwell,The Reason I Jump,,World Cinema Documentary Competition
+2020_wdoc_10,2020,World Documentary,True,Saudi Runaway,Susanne Regina Meures,Saudi Runaway,,World Cinema Documentary Competition
+2020_wdoc_11,2020,World Documentary,True,Softie,Sam Soko,Softie (2020 film),,World Cinema Documentary Competition
+2020_wdoc_12,2020,World Documentary,True,The Truffle Hunters,Michael Dweck and Gregory Kershaw,The Truffle Hunters,,World Cinema Documentary Competition
+2020_next_01,2020,NEXT,False,Beast Beast,Danny Madden,Beast Beast,,NEXT
+2020_next_02,2020,NEXT,False,Black Bear,Lawrence Michael Levine,Black Bear (film),,NEXT
+2020_next_03,2020,NEXT,False,I Carry You With Me,Heidi Ewing,I Carry You With Me,,NEXT
+2020_next_04,2020,NEXT,False,The Killing of Two Lovers,Robert Machoian,The Killing of Two Lovers,,NEXT
+2020_next_05,2020,NEXT,False,La Leyenda Negra,Patricia Vidal Delgado,La Leyenda Negra (film),,NEXT
+2020_next_06,2020,NEXT,False,The Mountains Are a Dream That Call to Me,Cedric Cheung-Lau,The Mountains Are a Dream That Call to Me,,NEXT
+2020_next_07,2020,NEXT,False,Omniboat: A Fast Boat Fantasia,"The Daniels, Hannah Fidell, Alexa Lim Haas, Lucas Leyva, Olivia Lloyd, Jillian Mayer, The Meza Brothers, Terence Nance, Brett Potter, Dylan Redford, Xander Robin, Julian Yuri Rodriguez, Celia Rowlson-Hall",Omniboat: A Fast Boat Fantasia,,NEXT
+2020_next_08,2020,NEXT,False,Some Kind of Heaven,Lance Oppenheim,Some Kind of Heaven,,NEXT
+2020_next_09,2020,NEXT,False,Spree,Eugene Kotlyarenko,Spree (2020 film),,NEXT
+2020_next_10,2020,NEXT,False,Summertime,Carlos López Estrada,Summertime (2020 film),,NEXT
+2020_mid_01,2020,Midnight,True,Amulet,Romola Garai,Amulet (film),,Midnight
+2020_mid_02,2020,Midnight,True,Bad Hair,Justin Simien,Bad Hair (2020 film),,Midnight
+2020_mid_03,2020,Midnight,True,His House,Remi Weekes,His House,,Midnight
+2020_mid_04,2020,Midnight,True,Impetigore,Joko Anwar,Impetigore,,Midnight
+2020_mid_05,2020,Midnight,True,Relic,Natalie Erika James,Relic (2020 film),,Midnight
+2020_mid_06,2020,Midnight,True,Run Sweetheart Run,Shana Feste,Run Sweetheart Run,,Midnight
+2020_mid_07,2020,Midnight,True,Scare Me,Josh Ruben,Scare Me,,Midnight
+2020_mid_08,2020,Midnight,True,The Night House,David Bruckner,The Night House (2020 film),,Midnight
+2020_mid_09,2020,Midnight,True,The Nowhere Inn,Bill Benz,The Nowhere Inn,,Midnight
+2021_usdram_01,2021,US Dramatic,True,CODA,Siân Heder,CODA (2021 film),,U.S. Dramatic Competition
+2021_usdram_02,2021,US Dramatic,True,I Was a Simple Man,Christopher Makoto Yogi,I Was a Simple Man,,U.S. Dramatic Competition
+2021_usdram_03,2021,US Dramatic,True,Jockey,Clint Bentley,Jockey (2021 film),,U.S. Dramatic Competition
+2021_usdram_04,2021,US Dramatic,True,John and the Hole,Pascual Sisto,John and the Hole,,U.S. Dramatic Competition
+2021_usdram_05,2021,US Dramatic,True,Mayday,Karen Cinorre,Mayday (2021 film),,U.S. Dramatic Competition
+2021_usdram_06,2021,US Dramatic,True,On the Count of Three,Jerrod Carmichael,On the Count of Three,,U.S. Dramatic Competition
+2021_usdram_07,2021,US Dramatic,True,Passing,Rebecca Hall,Passing (film),,U.S. Dramatic Competition
+2021_usdram_08,2021,US Dramatic,True,Superior,Erin Vassilopoulos,Superior (film),,U.S. Dramatic Competition
+2021_usdram_09,2021,US Dramatic,True,Together Together,Nikole Beckwith,Together Together,,U.S. Dramatic Competition
+2021_usdram_10,2021,US Dramatic,True,Wild Indian,Lyle Mitchell Corbine Jr,Wild Indian,,U.S. Dramatic Competition
+2021_usdoc_01,2021,US Documentary,True,Ailey,Jamila Wignot,Ailey (film),,U.S. Documentary Competition
+2021_usdoc_02,2021,US Documentary,True,"All Light, Everywhere",Theo Anthony,"All Light, Everywhere",,U.S. Documentary Competition
+2021_usdoc_03,2021,US Documentary,True,At the Ready,Maisie Crow,,,U.S. Documentary Competition
+2021_usdoc_04,2021,US Documentary,True,Cusp,Parker Hill and Isabel Bethencourt,Cusp (film),,U.S. Documentary Competition
+2021_usdoc_05,2021,US Documentary,True,Homeroom,Peter Nicks,Homeroom (2021 film),,U.S. Documentary Competition
+2021_usdoc_06,2021,US Documentary,True,Rebel Hearts,Pedro Kos,Rebel Hearts (film),,U.S. Documentary Competition
+2021_usdoc_07,2021,US Documentary,True,Rita Moreno: Just a Girl Who Decided to Go for It,Mariem Pérez Riera,Rita Moreno: Just a Girl Who Decided to Go for It,,U.S. Documentary Competition
+2021_usdoc_08,2021,US Documentary,True,Summer of Soul,Questlove,Summer of Soul,,U.S. Documentary Competition
+2021_usdoc_09,2021,US Documentary,True,Try Harder!,Debbie Lum,Try Harder!,,U.S. Documentary Competition
+2021_usdoc_10,2021,US Documentary,True,Users,Natalia Almada,,,U.S. Documentary Competition
+2021_prem_01,2021,Premieres,True,Amy Tan: Unintended Memoir,James Redford,,,Premieres
+2021_prem_02,2021,Premieres,True,Bring Your Own Brigade,Lucy Walker,Bring Your Own Brigade,,Premieres
+2021_prem_03,2021,Premieres,True,The Cursed,Sean Ellis,The Cursed (2021 film),,Premieres
+2021_prem_04,2021,Premieres,True,How It Ends,Daryl Wein and Zoe Lister-Jones,How It Ends (2021 film),,Premieres
+2021_prem_05,2021,Premieres,True,In the Earth,Ben Wheatley,In the Earth,,Premieres
+2021_prem_06,2021,Premieres,True,In the Same Breath,Nanfu Wang,In the Same Breath,,Premieres
+2021_prem_07,2021,Premieres,True,Judas and the Black Messiah,Shaka King,Judas and the Black Messiah,,Premieres
+2021_prem_08,2021,Premieres,True,Land,Robin Wright,Land (2021 film),,Premieres
+2021_prem_09,2021,Premieres,True,Marvelous and the Black Hole,Kate Tsang,Marvelous and the Black Hole,,Premieres
+2021_prem_10,2021,Premieres,True,Mass,Fran Kranz,Mass (2021 film),,Premieres
+2021_prem_11,2021,Premieres,True,My Name Is Pauli Murray,Betsy West and Julie Cohen,My Name Is Pauli Murray,,Premieres
+2021_prem_12,2021,Premieres,True,Philly D.A,"Ted Passon, Yoni Brook and Nicole Salazard",,,Premieres
+2021_prem_13,2021,Premieres,True,Prisoners of the Ghostland,Sion Sono,Prisoners of the Ghostland,,Premieres
+2021_prem_14,2021,Premieres,True,The Sparks Brothers,Edgar Wright,The Sparks Brothers,,Premieres
+2021_prem_15,2021,Premieres,True,Street Gang: How We Got to Sesame Street,Marilyn Agrelo,Street Gang: How We Got to Sesame Street,,Premieres
+2021_wdram_01,2021,World Dramatic,True,The Dog Who Wouldn't Be Quiet,Ana Katz,The Dog Who Wouldn't Be Quiet,,World Cinema Dramatic Competition
+2021_wdram_02,2021,World Dramatic,True,El Planeta,Amalia Ulman,El Planeta (film),,World Cinema Dramatic Competition
+2021_wdram_03,2021,World Dramatic,True,Fire in the Mountains,Ajitpal Singh,Fire in the Mountains,,World Cinema Dramatic Competition
+2021_wdram_04,2021,World Dramatic,True,Hive,Blerta Basholli,Hive (2021 film),,World Cinema Dramatic Competition
+2021_wdram_05,2021,World Dramatic,True,Human Factors,Ronny Trocker,Human Factors (film),,World Cinema Dramatic Competition
+2021_wdram_06,2021,World Dramatic,True,Luzzu,Alex Camilleri,Luzzu (film),,World Cinema Dramatic Competition
+2021_wdram_07,2021,World Dramatic,True,One for the Road,Nattawut Poonpiriya,One for the Road (2021 film),,World Cinema Dramatic Competition
+2021_wdram_08,2021,World Dramatic,True,The Pink Cloud,Iuli Gerbase,The Pink Cloud,,World Cinema Dramatic Competition
+2021_wdram_09,2021,World Dramatic,True,Pleasure,Ninja Thyberg,Pleasure (2021 film),,World Cinema Dramatic Competition
+2021_wdram_10,2021,World Dramatic,True,Prime Time,Jakub Piątek,Prime Time (2021 film),,World Cinema Dramatic Competition
+2021_wdoc_01,2021,World Documentary,True,Faya Dayi,Jessica Beshir,Faya Dayi,,World Cinema Documentary Competition
+2021_wdoc_02,2021,World Documentary,True,Flee,Jonas Poher Rasmussen,Flee (film),,World Cinema Documentary Competition
+2021_wdoc_03,2021,World Documentary,True,Misha and the Wolves,Sam Hobkinson,Misha and the Wolves,,World Cinema Documentary Competition
+2021_wdoc_04,2021,World Documentary,True,The Most Beautiful Boy in the World,Kristina Lindström and Kristian Petri,The Most Beautiful Boy in the World,Premieres,World Cinema Documentary Competition
+2021_wdoc_05,2021,World Documentary,True,Playing with Sharks,Sally Aitken,Playing with Sharks,,World Cinema Documentary Competition
+2021_wdoc_06,2021,World Documentary,True,President,Camilla Nielsson,,,World Cinema Documentary Competition
+2021_wdoc_07,2021,World Documentary,True,Sabaya,Hogir Hirori,Sabaya (film),,World Cinema Documentary Competition
+2021_wdoc_08,2021,World Documentary,True,Taming the Garden,Salomé Jashi,,,World Cinema Documentary Competition
+2021_wdoc_09,2021,World Documentary,True,Writing with Fire,Rintu Thomas and Sushmit Ghosh,Writing with Fire,,World Cinema Documentary Competition
+2021_mid_01,2021,Midnight,True,Censor,Prano Bailey-Bond,Censor (2021 film),,Midnight
+2021_mid_02,2021,Midnight,True,Knocking,Frida Kempff,Knocking (2021 film),,Midnight
+2021_mid_03,2021,Midnight,True,A Glitch in the Matrix,Rodney Ascher,A Glitch in the Matrix,,Midnight
+2021_mid_04,2021,Midnight,True,Coming Home in the Dark,James Ashcroft,Coming Home in the Dark,,Midnight
+2021_mid_05,2021,Midnight,True,Mother Schmuckers,Lenny Guit and Harpo Guit,Mother Schmuckers,,Midnight
+2021_mid_06,2021,Midnight,True,Violation,Madeleine Sims-Fewer and Dusty Mancinelli,Violation (film),,Midnight
+2021_next_01,2021,NEXT,False,The Blazing World,Carlson Young,The Blazing World (film),,Next
+2021_next_02,2021,NEXT,False,Cryptozoo,Dash Shaw,Cryptozoo,,Next
+2021_next_03,2021,NEXT,False,First Date,Manuel Crosby and Darren Knapp,First Date (film),,Next
+2021_next_04,2021,NEXT,False,"Ma Belle, My Beauty",Marion Hill,,,Next
+2021_next_05,2021,NEXT,False,R#J,Carey Williams,R and J,,Next
+2021_next_06,2021,NEXT,False,Searchers,Pacho Velez,,,Next
+2021_next_07,2021,NEXT,False,Son of Monarchs,Alexis Gambis,Son of Monarchs,,Next
+2021_next_08,2021,NEXT,False,Strawberry Mansion,Albert Birney and Kentucker Audley,Strawberry Mansion (film),,Next
+2021_next_09,2021,NEXT,False,We're All Going to the World's Fair,Jane Schoenbrun,We're All Going to the World's Fair,,Next
+2022_usdram_01,2022,US Dramatic,True,Alice,Krystin Ver Linden,Alice (2022 film),,U.S. Dramatic Competition
+2022_usdram_02,2022,US Dramatic,True,Breaking,Abi Damaris Corbin,Breaking (film),,U.S. Dramatic Competition
+2022_usdram_03,2022,US Dramatic,True,Cha Cha Real Smooth,Cooper Raiff,Cha Cha Real Smooth,,U.S. Dramatic Competition
+2022_usdram_04,2022,US Dramatic,True,Dual,Riley Stearns,Dual (2022 film),,U.S. Dramatic Competition
+2022_usdram_05,2022,US Dramatic,True,Emergency,Carey Williams,Emergency (2022 film),,U.S. Dramatic Competition
+2022_usdram_06,2022,US Dramatic,True,I'll Be Your Mirror,Bradley Rust Gray,,,U.S. Dramatic Competition
+2022_usdram_07,2022,US Dramatic,True,Master,Mariama Diallo,Master (2022 film),,U.S. Dramatic Competition
+2022_usdram_08,2022,US Dramatic,True,Nanny,Nikyatu Jusu,Nanny (film),,U.S. Dramatic Competition
+2022_usdram_09,2022,US Dramatic,True,Palm Trees and Power Lines,Jamie Dack,Palm Trees and Power Lines (film),,U.S. Dramatic Competition
+2022_usdram_10,2022,US Dramatic,True,Watcher,Chloe Okuno,Watcher (film),,U.S. Dramatic Competition
+2022_usdoc_01,2022,US Documentary,True,Aftershock,Paula Eiselt and Tonya Lewis Lee,Aftershock (2022 film),,U.S. Documentary Competition
+2022_usdoc_02,2022,US Documentary,True,Descendant,Margaret Brown,Descendant (2022 film),,U.S. Documentary Competition
+2022_usdoc_03,2022,US Documentary,True,The Exiles,Ben Klein and Violet Columbus,,,U.S. Documentary Competition
+2022_usdoc_04,2022,US Documentary,True,Fire of Love,Sara Dosa,Fire of Love (2022 film),,U.S. Documentary Competition
+2022_usdoc_05,2022,US Documentary,True,Free Chol Soo Lee,Julie Ha and Eugene Yi,,,U.S. Documentary Competition
+2022_usdoc_06,2022,US Documentary,True,I Didn't See You There,Reid Davenport,I Didn't See You There,,U.S. Documentary Competition
+2022_usdoc_07,2022,US Documentary,True,The Janes,Tia Lessin and Emma Pildes,The Janes,,U.S. Documentary Competition
+2022_usdoc_08,2022,US Documentary,True,Jihad Rehab,Meg Smaker,Jihad Rehab,,U.S. Documentary Competition
+2022_usdoc_09,2022,US Documentary,True,Navalny,Daniel Roher,Navalny (film),,U.S. Documentary Competition
+2022_usdoc_10,2022,US Documentary,True,"TikTok, Boom",Shalini Kantayya,"TikTok, Boom.",,U.S. Documentary Competition
+2022_prem_01,2022,Premieres,True,2nd Chance,Ramin Bahrani,,,Premieres
+2022_prem_02,2022,Premieres,True,Am I OK?,Stephanie Allynne and Tig Notaro,Am I OK?,,Premieres
+2022_prem_03,2022,Premieres,True,Brainwashed: Sex-Camera-Power,Nina Menkes,,,Premieres
+2022_prem_04,2022,Premieres,True,Call Jane,Phyllis Nagy,Call Jane,,Premieres
+2022_prem_05,2022,Premieres,True,Downfall: The Case Against Boeing,Rory Kennedy,Downfall: The Case Against Boeing,,Premieres
+2022_prem_06,2022,Premieres,True,Emily the Criminal,John Patton Ford,Emily the Criminal,,Premieres
+2022_prem_07,2022,Premieres,True,God's Country,Julian Higgins,God's Country (2022 film),,Premieres
+2022_prem_08,2022,Premieres,True,"Good Luck to You, Leo Grande",Sophie Hyde,"Good Luck to You, Leo Grande",,Premieres
+2022_prem_09,2022,Premieres,True,Honk for Jesus. Save Your Soul,Adamma Ebo,Honk for Jesus. Save Your Soul.,,Premieres
+2022_prem_10,2022,Premieres,True,jeen-yuhs: A Kanye Trilogy,"Clarence ""Coodie"" Simmons and Chike Ozah",Jeen-Yuhs,,Premieres
+2022_prem_11,2022,Premieres,True,La Guerra Civil,Eva Longoria Bastón,La Guerra Civil,,Premieres
+2022_prem_12,2022,Premieres,True,Living,Oliver Hermanus,Living (2022 film),,Premieres
+2022_prem_13,2022,Premieres,True,Lucy and Desi,Amy Poehler,Lucy and Desi,,Premieres
+2022_prem_14,2022,Premieres,True,My Old School,Jono McLeod,My Old School (2022 film),,Premieres
+2022_prem_15,2022,Premieres,True,The Princess,Ed Perkins,,,Premieres
+2022_prem_16,2022,Premieres,True,Resurrection,Andrew Semans,Resurrection (2022 film),,Premieres
+2022_prem_17,2022,Premieres,True,Sharp Stick,Lena Dunham,Sharp Stick,,Premieres
+2022_prem_18,2022,Premieres,True,To the End,Rachel Lears,To the End (2022 film),,Premieres
+2022_prem_19,2022,Premieres,True,We Need to Talk About Cosby,W. Kamau Bell,We Need to Talk About Cosby,,Premieres
+2022_prem_20,2022,Premieres,True,When You Finish Saving the World,Jesse Eisenberg,When You Finish Saving the World (film),,Premieres
+2022_wdram_01,2022,World Dramatic,True,Brian and Charles,Jim Archer,Brian and Charles,,World Cinema Dramatic Competition
+2022_wdram_02,2022,World Dramatic,True,The Cow Who Sang a Song Into The Future,Francisca Alegría,,,World Cinema Dramatic Competition
+2022_wdram_03,2022,World Dramatic,True,Dos Estaciones,Juan Pablo González,,,World Cinema Dramatic Competition
+2022_wdram_04,2022,World Dramatic,True,Gentle,Anna Eszter Nemes and László Csuja,,,World Cinema Dramatic Competition
+2022_wdram_05,2022,World Dramatic,True,Girl Picture,Alli Haapasalo,Girl Picture,,World Cinema Dramatic Competition
+2022_wdram_06,2022,World Dramatic,True,Klondike,Maryna Er Gorbach,Klondike (2022 film),,World Cinema Dramatic Competition
+2022_wdram_07,2022,World Dramatic,True,Leonor Will Never Die,Martika Ramirez Escobar,Leonor Will Never Die,,World Cinema Dramatic Competition
+2022_wdram_08,2022,World Dramatic,True,Mars One,Gabriel Martins,Mars One (film),,World Cinema Dramatic Competition
+2022_wdram_09,2022,World Dramatic,True,Utama,Alejandro Loayza Grisi,Utama,,World Cinema Dramatic Competition
+2022_wdram_10,2022,World Dramatic,True,You Won't Be Alone,Goran Stolevski,You Won't Be Alone,,World Cinema Dramatic Competition
+2022_wdoc_01,2022,World Documentary,True,All That Breathes,Shaunak Sen,All That Breathes,,World Cinema Documentary Competition
+2022_wdoc_02,2022,World Documentary,True,Calendar Girls,Maria Loohufvud and Love Martinsen,,,World Cinema Documentary Competition
+2022_wdoc_03,2022,World Documentary,True,A House Made of Splinters,Simon Lereng Wilmont,A House Made of Splinters,,World Cinema Documentary Competition
+2022_wdoc_04,2022,World Documentary,True,Midwives,Snow Hnin Ei Hlaing,,,World Cinema Documentary Competition
+2022_wdoc_05,2022,World Documentary,True,The Mission,Tania Anderson,,,World Cinema Documentary Competition
+2022_wdoc_06,2022,World Documentary,True,Nothing Compares,Kathryn Ferguson,Nothing Compares (film),,World Cinema Documentary Competition
+2022_wdoc_07,2022,World Documentary,True,Sirens,Rita Baghdadi,,,World Cinema Documentary Competition
+2022_wdoc_08,2022,World Documentary,True,Tantura,Alon Schwarz,,,World Cinema Documentary Competition
+2022_wdoc_09,2022,World Documentary,True,The Territory,Alex Pritz,The Territory (2022 film),,World Cinema Documentary Competition
+2022_wdoc_10,2022,World Documentary,True,We Met in Virtual Reality,Joe Hunting,We Met in Virtual Reality,,World Cinema Documentary Competition
+2022_mid_01,2022,Midnight,True,Babysitter,Monia Chokri,Babysitter (2022 film),,Midnight
+2022_mid_02,2022,Midnight,True,Fresh,Mimi Cave,Fresh (2022 film),,Midnight
+2022_mid_03,2022,Midnight,True,Hatching,Hanna Bergholm,Hatching (film),,Midnight
+2022_mid_04,2022,Midnight,True,Meet Me in the Bathroom,Dylan Southern and Will Lovelace,Meet Me in the Bathroom (film),,Midnight
+2022_mid_05,2022,Midnight,True,Piggy,Carlota Pereda,Piggy (2022 film),,Midnight
+2022_mid_06,2022,Midnight,True,Speak No Evil,Christian Tafdrup,Speak No Evil (2022 film),,Midnight
+2022_next_01,2022,NEXT,False,The Cathedral,Ricky D'Ambrose,The Cathedral (2021 film),,Next
+2022_next_02,2022,NEXT,False,Every Day in Kaimukī,Alika Tengan,,,Next
+2022_next_03,2022,NEXT,False,Framing Agnes,Chase Joynt,Framing Agnes,,Next
+2022_next_04,2022,NEXT,False,A Love Song,Max Walker-Silverman,A Love Song (film),,Next
+2022_next_05,2022,NEXT,False,Mija,Isabel Castro,,,Next
+2022_next_06,2022,NEXT,False,"Riotsville, U.S.A",Sierra Pettengill,"Riotsville, U.S.A.",,Next
+2022_next_07,2022,NEXT,False,Something in the Dirt,Justin Benson and Aaron Moorhead,Something in the Dirt,,Next

@@ -1,0 +1,13 @@
+# Raw IMDb dumps are ~1.1 GB; re-create with: python scripts/download_imdb.py
+data/raw/imdb/*.tsv.gz
+data/raw/imdb/*.part
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+.DS_Store
