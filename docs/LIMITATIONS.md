@@ -21,6 +21,13 @@ revisit when `results/predictions.csv` is in. The slide version is slide 5 of th
   best-by-quality closes 0.58 of the popularity gap (mean of 6 years).
 - So some apparent trade-off "agreement" is built into the metric. R3 (m = 250, 4,000) tests it.
 
+## Fiction and documentary
+- Pooled over the 706 core films, log votes and IMDb rating look unrelated (r = 0.01). Within
+  fiction r = 0.38, within documentaries r = 0.23. Documentaries rate higher (7.1 vs. 6.4 on
+  average) but draw far fewer votes (median 1,130 vs. 9,698), which hides the link when pooled.
+- So part of the difference between A and B may simply be fiction vs. documentary. Check the
+  share of documentaries in each list when the results are in.
+
 ## Time
 - **Today's votes for earlier films.** A director's earlier film may have gained votes because
   of this Sundance film, which flatters director and cast fame. Training labels are also today's
