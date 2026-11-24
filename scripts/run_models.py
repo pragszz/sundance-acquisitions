@@ -210,6 +210,11 @@ def main():
                                    with_rules=False)
             check_predictions(p, df)
             rob.append(p.assign(variant=f"R3_{m}"))
+        # one file per variant, same columns as predictions.csv (names evaluate.py expects)
+        names = {"R2_all_sections": "predictions_r2.csv",
+                 "R3_m250": "predictions_r3_m250.csv", "R3_m4000": "predictions_r3_m4000.csv"}
+        for p in rob:
+            p.drop(columns="variant").to_csv(out / names[p.variant.iloc[0]], index=False)
         rob = pd.concat(rob, ignore_index=True)
         rob.to_csv(out / "predictions_robustness.csv", index=False)
         print(f"robustness: {len(rob)} rows, variants = {sorted(rob.variant.unique())}")
