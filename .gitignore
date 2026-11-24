@@ -11,3 +11,14 @@ venv/
 
 # OS
 .DS_Store
+
+# Fake predictions used to develop evaluate.py (python tests/fake_predictions.py)
+results_fake/
+.pytest_cache/
+
+# Local Claude Code files (skills, settings)
+.claude/
+
+# Dashi PPT preview server state (names the local machine)
+deck/ppt/.preview-server.json
+deck/ppt/.image-slots.state.json
