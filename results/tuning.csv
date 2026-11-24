@@ -1,0 +1,25 @@
+test_year,approach,chosen_params,val_mse
+2017,A_ridge,"{""alpha"": 3}",0.5060861261074185
+2017,B_ridge,"{""alpha"": 30}",0.2605120734929449
+2017,A_gbm,"{""learning_rate"": 0.1, ""max_depth"": 3, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.4446931486592607
+2017,B_gbm,"{""learning_rate"": 0.1, ""max_depth"": 3, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.30665955756981383
+2018,A_ridge,"{""alpha"": 10}",0.36849294743799926
+2018,B_ridge,"{""alpha"": 10}",0.25160076938287607
+2018,A_gbm,"{""learning_rate"": 0.1, ""max_depth"": 2, ""max_iter"": 100, ""min_samples_leaf"": 20}",0.39380501137136104
+2018,B_gbm,"{""learning_rate"": 0.03, ""max_depth"": 3, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.20515708895610837
+2019,A_ridge,"{""alpha"": 30}",0.4292999683758963
+2019,B_ridge,"{""alpha"": 100}",0.15782807499479942
+2019,A_gbm,"{""learning_rate"": 0.1, ""max_depth"": 2, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.4448406680818468
+2019,B_gbm,"{""learning_rate"": 0.03, ""max_depth"": 2, ""max_iter"": 100, ""min_samples_leaf"": 20}",0.15682980533598975
+2020,A_ridge,"{""alpha"": 300}",0.6264686562083236
+2020,B_ridge,"{""alpha"": 300}",0.16565048220562364
+2020,A_gbm,"{""learning_rate"": 0.03, ""max_depth"": 3, ""max_iter"": 100, ""min_samples_leaf"": 20}",0.630198169801367
+2020,B_gbm,"{""learning_rate"": 0.03, ""max_depth"": 2, ""max_iter"": 100, ""min_samples_leaf"": 20}",0.19483297452097426
+2021,A_ridge,"{""alpha"": 300}",0.6167375178635042
+2021,B_ridge,"{""alpha"": 0.1}",0.38106533209279003
+2021,A_gbm,"{""learning_rate"": 0.1, ""max_depth"": 3, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.5955116472456689
+2021,B_gbm,"{""learning_rate"": 0.03, ""max_depth"": 2, ""max_iter"": 100, ""min_samples_leaf"": 20}",0.4160946690467795
+2022,A_ridge,"{""alpha"": 0.1}",0.6074164217908514
+2022,B_ridge,"{""alpha"": 100}",0.2666928034865142
+2022,A_gbm,"{""learning_rate"": 0.03, ""max_depth"": 3, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.6508994539006986
+2022,B_gbm,"{""learning_rate"": 0.1, ""max_depth"": 2, ""max_iter"": 300, ""min_samples_leaf"": 20}",0.284252261838233
