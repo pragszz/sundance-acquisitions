@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>83 films, ten bids</title>
+<style>
+@font-face{font-family:Marcellus;src:url(data:font/woff2;base64,%%MARCELLUS%%) format("woff2")}
+@font-face{font-family:Hanken;font-weight:400 600;src:url(data:font/woff2;base64,%%HANKEN%%) format("woff2")}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:#DDE8F0;overflow:hidden;font:20px/1.45 Hanken,system-ui,sans-serif}
+#stage{height:100%;display:flex;align-items:center;justify-content:center;cursor:default}
+#stage svg{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh}
+#notes{position:fixed;left:0;right:0;bottom:0;background:#2A2450;color:#fff;padding:16px 28px;max-height:34vh;overflow:auto}
+#notes[hidden]{display:none}
+body.print{overflow:visible;background:#fff}body.print #stage{display:block;height:auto}
+body.print svg{display:block;width:100vw!important;height:56.25vw!important;max-height:none!important;max-width:none!important;page-break-after:always}
+@page{size:1600px 900px;margin:0}
+</style></head><body><div id="stage"></div><div id="notes" hidden></div>
+<script>
+const D=/*DATA*/;
+const P={top:'#DDE8F0',bot:'#E7DDEC',ink:'#2A2450',soft:'#66648C',dot:'#9DA2C6',mid:'#C3C5DE',snow:'#F7F7FB',hot:'#C97F00',hott:'#8A5200',two:'#4D4A9C'};
+const F='Marcellus, Georgia, serif',G='Hanken, system-ui, sans-serif',W=1600,H=900;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||G}" font-size="${o.z||30}" font-weight="${o.w||400}" fill="${o.c||P.ink}" text-anchor="${o.a||'start'}"${o.op!==undefined?` opacity="${o.op.toFixed(2)}"`:''}>${esc(s)}</text>`;
+const TT=(x,y,s,o={})=>T(x,y,s,{f:F,z:60,...o});
+const C=(x,y,r,c,o='')=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" ${o}/>`;
+const L=(x1,y1,x2,y2,c,w=2,o='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${o}/>`;
+const PA=(d,fill,o='')=>`<path d="${d}" fill="${fill}" ${o}/>`;
+const poly=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const grp=(s,op)=>op<=0?'':`<g opacity="${Math.min(1,op).toFixed(3)}">${s}</g>`;
+const fmt=n=>n.toLocaleString('en-US'),pc=v=>Math.round(v*100)+'%';
+const lerp=(a,b,t)=>a+(b-a)*t;
+let uid=0;
+const svg=(s,label)=>{const u='g'+(++uid);return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.top}"/><stop offset="1" stop-color="${P.bot}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${u})"/>${s}</svg>`};
+const flag=(x,y,h,c=P.hot)=>L(x,y,x,y-h,c,2)+PA(`M${x} ${y-h}l30 12l-30 12z`,c);
+const words=(x,y,lines,o={})=>lines.map((s,i)=>T(x,y+i*(o.lh||42),s,o)).join('');
+
+/* ---- the 2018 films ---- */
+const Y=D.y18,her=Y.find(d=>d.t==='Hereditary'),don=Y.find(d=>d.f===1),N=Y.length;
+const neutral=(()=>{const r=Y.filter(d=>d!==her&&d!==don).sort((a,b)=>a.s.localeCompare(b.s)||a.t.localeCompare(b.t));return[...r.slice(0,20),don,...r.slice(20,60),her,...r.slice(60)]})();
+const peaked=v=>{const s=[...v].sort((a,b)=>(b.v??b)-(a.v??a)),l=[],r=[];s.forEach((d,i)=>i&&(i%2?r:l).push(d));return[...l.reverse(),s[0],...r]};
+const summit=peaked(Y),X=i=>130+i*1340/(N-1);
+/* states of the mountain: x slot of each film, and how tall votes are drawn */
+const ST=[neutral,summit,[...Y]].map(o=>Object.fromEntries(o.map((d,i)=>[d.t,X(i)])));
+function ridge(sa,sb,t,ha,hb){const base=770,k=lerp(ha,hb,t)*540/her.v;
+ return Y.map(d=>({d,x:lerp(ST[sa][d.t],ST[sb][d.t],t),y:base-d.v*k})).sort((a,b)=>a.x-b.x)}
+function land(r,hl){const pts=r.map(p=>[p.x,p.y]);
+ return PA(poly([[0,790],[X(0)-30,770],...pts,[X(N-1)+30,770],[W,790],[W,H],[0,H]])+'Z',P.snow)+`<path d="${poly(pts)}" fill="none" stroke="${P.two}" stroke-width="2.5" stroke-linejoin="round"/>`+r.map(p=>p.d===her||p.d===don?'':C(p.x,p.y,5,hl&&hl(p.d)?P.hot:P.two,hl&&hl(p.d)?'':'fill-opacity=".55"')).join('')}
+const at=(r,d)=>r.find(p=>p.d===d);
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* Each slide: steps (clicks), draw(step, t) with t = 0..1 progress into that step, notes. */
+const baseHits=Y.filter(d=>d.f<=10&&d.vr<=10).length;
+const S=[
+{n:'Title. Every ridge behind the title is one festival: its films’ votes, arranged into a mountain (square-root scale, for looks only).',steps:1,draw(){
+ let o='';Object.keys(D.years).map(Number).forEach((y,i)=>{const v=peaked(D.years[y].v),m=Math.sqrt(1194170),base=640+i*28,sh=[-560,310,-60,420,-400,120,-180,360,20][i],w=1500;
+  const p=v.map((q,k)=>[50+sh+k*w/(v.length-1),base-Math.sqrt(q)/m*430]);o+=PA(poly([[-400,base],...p,[2000,base],[2000,H],[-400,H]])+'Z',P.two,`fill-opacity="${(.05+i*.022).toFixed(3)}"`)});
+ return svg(o+TT(800,250,'83 films, ten bids',{z:118,a:'middle'})+T(800,326,'Choosing what to acquire at Sundance',{z:38,a:'middle'})+T(800,852,'Pragya, Archit and Neeti',{z:32,a:'middle',c:'#FFFFFF'}),'Title over layered ridges')}},
+
+{n:'Ask for hands: film 1 or film 2? Twenty seconds, no hints. Both are real films from the same festival. Vote counts of earlier films are today’s, the closest we have to January 2018.',steps:1,draw(s,t){
+ const r=ridge(0,0,0,0,0),a=at(r,don),b=at(r,her);
+ const f=(p,n,l)=>flag(p.x,770,300)+C(p.x,770,12,P.hot)+TT(p.x,270,'Film '+n,{a:'middle',z:58})+words(p.x,322,l,{a:'middle',z:32});
+ return svg(TT(800,120,'It is January. You can bid on one film',{a:'middle'})+land(r)+f(a,1,['20 earlier features by the director,','the best known with 1.26M votes','Cast’s best-known film: 1.90M'])+f(b,2,['The director’s first feature,','so no earlier votes at all','Cast’s best-known film: 1.26M'])+T(800,850,'Sundance 2018: 83 films in the core sections, and no one has seen them yet',{a:'middle',c:P.soft,z:30}),'Flat snow with two flags')}},
+
+{n:'Let the mountain rise, then say it plainly: one pair that we picked for contrast proves nothing. The films are arranged so the tallest is in the middle; the heights are real votes.',steps:1,anim:1600,draw(s,t){
+ const e=ease(t),r=ridge(0,1,e,0,1),a=at(r,don),b=at(r,her),k=(t-.75)*4;
+ return svg(TT(110,120,'Film 2 was the summit')+land(r)+C(a.x,a.y,11,P.hot)+C(b.x,b.y,14,P.hot)+grp(TT(b.x+40,b.y+24,'Hereditary',{z:74})+T(b.x+42,b.y+74,'478,583 votes, first of 83',{z:34})+T(b.x+42,b.y+118,'Director fame: 50th of 83',{z:34,c:P.hott,w:600})+L(a.x,a.y-16,a.x,600,P.hot,2)+T(a.x+(a.x>800?0:0),506,'Film 1: Don’t Worry, He Won’t Get Far on Foot',{z:30,a:a.x>800?'start':'end'})+T(a.x,546,'33,717 votes, 14th',{z:30,a:a.x>800?'start':'end'})+T(a.x,586,'Director fame: 1st',{z:30,c:P.hott,w:600,a:a.x>800?'start':'end'}),k)+T(110,868,'Height: IMDb votes, snapshot of November 2026',{z:26,c:P.soft}),'Mountain of votes')}},
+
+{n:'The same films, re-ordered by the director’s best earlier vote count. If fame told the whole story the ridge would slope down from the left. Be fair to the baseline: '+baseHits+' of its ten picks in 2018 really were among the ten most voted, and a random ten would get about 1.2.',steps:2,anim:1600,draw(s,t){
+ const e=s===0?ease(t):1,r=ridge(1,2,e,1,1),b=at(r,her),a=at(r,don),k=s===0?(t-.75)*4:1,m=s>=1?t:0,x2=X(9);
+ return svg(TT(110,120,'Line them up by director fame')+grp(`<rect x="${X(0)-16}" y="300" width="${x2-X(0)+32}" height="500" fill="${P.hot}" fill-opacity=".13"/>`+T(X(0)-16,232,'The baseline bids on these ten:',{z:32})+T(X(0)-16,274,baseHits+' of them are among the ten most voted',{z:32,c:P.hott,w:600}),m)+land(r,m>0?d=>d.f<=10:null)+C(b.x,b.y,14,P.hot)+C(a.x,a.y,11,P.hot)+grp(T(b.x+30,b.y+12,'Hereditary, 50th by fame',{z:34}),k)+T(X(0)-16,850,'Most famous director',{z:30,c:P.soft})+T(X(N-1),850,'No earlier votes',{z:30,c:P.soft,a:'end'}),'Same films by director fame')}},
+
+{n:'Click one: ten films a year take most of the votes. Click two: how many of those ten had a first-time director. A fame ranking picks none of them, because they have no earlier votes. This is hindsight; it does not show that a model would find them.',steps:2,draw(s,t){
+ const ys=[2017,2018,2019,2020,2021,2022];let o='';ys.forEach((y,i)=>{const q=D.years[y],cx=130+(i%3)*480,base=440+Math.floor(i/3)*330,w=400,m=Math.sqrt(850000);
+  const ar=peaked(q.v.map((v,j)=>({v,j}))),pts=ar.map((d,k)=>[cx+k*w/(ar.length-1),base-Math.sqrt(d.v)/m*205]);
+  const tp=ar.map((d,k)=>[d,pts[k]]).filter(z=>z[0].j<10);
+  o+=PA(poly([[cx,base],...pts,[cx+w,base]])+'Z',P.snow)+PA(poly([[tp[0][1][0],base],...tp.map(z=>z[1]),[tp[9][1][0],base]])+'Z',P.two,'fill-opacity=".28"')+`<path d="${poly(pts)}" fill="none" stroke="${P.two}" stroke-width="2.5"/>`+T(cx,base+42,y,{z:30})+T(cx+w,base+42,s===0?pc(q.share)+' of votes':q.debut.reduce((a,b)=>a+b)+' of 10 by first-timers',{z:30,a:'end',c:s?P.hott:P.ink,w:600});
+  if(s>=1)o+=grp(tp.filter(z=>q.debut[z[0].j]).map(z=>C(z[1][0],z[1][1],10,P.hot,`stroke="${P.snow}" stroke-width="2"`)).join(''),t)});
+ return svg(TT(110,120,s===0?'Ten films take most of each year’s votes':'Twenty-four of the sixty biggest were first films')+o+T(110,872,s===0?'Shaded: the ten most-voted films. Height on a square-root scale.':'Saffron: by a first-time feature director. A director-fame ranking picks none of them.',{z:28,c:P.soft}),'Six yearly ridges')}},
+
+{n:'The organisation is a streaming service’s acquisitions team; K is ten. Three rankings of the same films. A and B are ridge regressions, with boosted trees as a check.',steps:1,draw(){
+ const rows=[['Baseline','Director fame','The director’s best earlier vote count. Nothing is learned.',P.soft],['A','Popularity','A model predicts votes, compared with films of the same year.',P.two],['B','Quality','A model predicts rating, pulled to the average when votes are few.',P.hott]];
+ return svg(TT(110,120,'Three ways to choose the same ten')+rows.map((r,i)=>{const y=310+i*175;return L(110,y-92,1490,y-92,P.mid,1.5)+TT(110,y+8,r[0],{z:68,c:r[3]})+TT(470,y-14,r[1],{z:46})+T(470,y+34,r[2],{z:32})}).join('')+L(110,743,1490,743,P.mid,1.5)+T(110,830,'Every list is scored on both goals, so the trade-off stays visible.',{z:34}),'Three rankings')}},
+
+{n:'Build it one click at a time. First the axes in plain words. Then fiction, then documentaries. Then the trap: pooled, votes and rating look unrelated, but within each kind they rise together. Part of what separates A from B may simply be fiction versus documentary.',steps:4,draw(s,t){
+ const b=[190,190,1480,760],pt=q=>[b[0]+q[0]*(b[2]-b[0]),b[3]-q[1]*(b[3]-b[1])];
+ const hill=(k,c)=>D.kinds[k].paths.map(([l,p])=>PA(poly(p.map(pt))+'Z',c,`fill-opacity=".15" stroke="${c}" stroke-opacity=".5" stroke-width="1.5"`)).join('');
+ const lab=(k,name,c,ct,dx,dy,a)=>{const p=pt(D.kinds[k].peak),q=D.kinds[k];return flag(p[0],p[1],70,c)+TT(p[0]+dx,p[1]+dy,name,{z:46,c:ct,a})+T(p[0]+dx,p[1]+dy+42,`rated ${q.rating.toFixed(1)}, ${fmt(q.median)} votes at the median`,{z:30,a})};
+ const g=i=>s>i?1:s===i?t:0;
+ return svg(TT(110,120,'Two goals, two hills')+L(b[0],b[3],b[2],b[3],P.soft,2)+L(b[0],b[1],b[0],b[3],P.soft,2)+T(b[0],b[3]+46,'Few votes',{z:32,c:P.soft})+T(b[2],b[3]+46,'Many votes',{z:32,c:P.soft,a:'end'})+T(b[0]-20,b[1]-16,'Rated high',{z:32,c:P.soft})+T(b[0]+16,b[3]-18,'Rated low',{z:32,c:P.soft})+grp(hill('fic',P.two)+lab('fic','Fiction',P.two,P.two,-10,168,'start'),g(1))+grp(hill('doc',P.hot)+lab('doc','Documentaries',P.hot,P.hott,-10,-160,'start'),g(2))+grp(T(800,868,`Pooled, votes and rating look unrelated (r = ${D.r_all.toFixed(2)}). Within fiction r = ${D.kinds.fic.r.toFixed(2)}, within documentaries ${D.kinds.doc.r.toFixed(2)}.`,{z:30,a:'middle',w:600}),g(3)),'Two hills: fiction and documentaries')}},
+
+{n:'Pragya presents. Draft from the project files, for Pragya to check and extend. '+`Matching: ${D.match.wikidata} by Wikidata, ${(D.match.title_director||0)+(D.match.director_year||0)} by title or director, ${D.match.manual} by hand.`+' Five were dropped because IMDb lists them as TV titles. Known leak: vote counts of earlier films are today’s.',steps:1,draw(){
+ const r=[[D.n.listed,'listed 2014–2022, all matched to IMDb'],[D.n.usable,'after removing TV titles'],[D.n.core,'in the six sections listed every year'],[D.n.test,'in the test years, 2017–2022']];
+ return svg(TT(110,120,'One row is one film at one festival')+r.map(([n,l],i)=>{const y=255+i*118,w=n/841*620;return`<rect x="110" y="${y-44}" width="${w}" height="64" fill="${i===3?P.hot:P.two}" fill-opacity="${i===3?.9:.2+.12*i}"/>`+T(770,y+8,n,{z:52,w:600})+T(900,y+4,l,{z:31})}).join('')+L(110,690,1490,690,P.mid,1.5)+T(110,756,'35 features per film. Director and cast features use only titles released before the festival year.',{z:32})+T(110,810,'No outcome is ever a model input. Sources: Wikipedia, Wikidata and IMDb, all public.',{z:32}),'Data funnel')}},
+
+{n:'Archit presents. Draft of the agreed design, for Archit to check against the final run. Nothing from the test year or later touches fitting, preprocessing or tuning; settings are tuned on the last training year.',steps:1,draw(){
+ let o='';for(let y=2014;y<=2022;y++)o+=T(300+(y-2014)*100,220,y,{z:30,a:'middle',c:P.soft});
+ [2017,2018,2019,2020,2021,2022].forEach((ty,i)=>{const yy=290+i*84;o+=T(110,yy+10,ty,{z:34})+L(300,yy,300+(ty-2015)*100,yy,P.mid,6);for(let y=2014;y<ty;y++)o+=C(300+(y-2014)*100,yy,17,P.two);o+=flag(300+(ty-2014)*100,yy+24,56)+T(1490,yy+10,`learns from ${D.train[i]} films`,{z:30,a:'end',c:P.soft})});
+ return svg(TT(110,120,'Each year is ranked using only earlier ones')+o+C(128,830,15,P.two)+T(158,840,'learn',{z:30})+flag(300,846,42)+T(346,840,'rank ten for this year, then check',{z:30}),'Walk-forward design')}},
+
+{n:'Gap closed is the mean outcome of the ten picks minus the mean of all that year’s films, divided by the mean of the hindsight best ten minus the same mean. Below zero is worse than picking at random.',steps:1,draw(){
+ const base=720,top=230;return svg(TT(110,120,'How high does a list climb?')+PA(`M0 ${base}L330 ${base}L860 ${top}L1200 ${base}L1600 ${base}L1600 900L0 900Z`,P.snow)+`<path d="M330 ${base}L860 ${top}L1200 ${base}" fill="none" stroke="${P.two}" stroke-width="3"/>`+flag(860,top,64)+T(930,top+24,'1',{z:84,w:600,c:P.hott})+T(990,top-2,'The ten best films,',{z:34})+T(990,top+40,'known only in hindsight',{z:34})+C(330,base,14,P.two)+T(240,base-20,'0',{z:84,w:600,c:P.two})+T(110,base+60,'Ten films picked at random',{z:34})+T(1490,base+60,'Below 0: worse than random',{z:34,a:'end',c:P.soft})+T(110,850,'Measured separately for votes and for rating, in each of six test years.',{z:32}),'The yardstick as a climb')}},
+
+{n:`Between two random lists the true difference is zero. Our 90% interval still claims a difference ${(D.noise.pop*100).toFixed(1)}% of the time on votes and ${(D.noise.qual*100).toFixed(1)}% on rating, against 10% if it were exact, because six years is few. So a lead must also show year by year.`,steps:1,draw(){
+ const h=D.noise.h,m=Math.max(...h),x=i=>200+i*1200/(h.length-1),base=700,pts=h.map((v,i)=>[x(i),base-v/m*430]);const xv=v=>200+(v-D.noise.lo)/(D.noise.hi-D.noise.lo)*1200;
+ return svg(TT(110,120,'Six years is a short record')+PA(poly([[200,base],...pts,[1400,base]])+'Z',P.snow)+`<path d="${poly(pts)}" fill="none" stroke="${P.two}" stroke-width="3"/>`+L(150,base,1450,base,P.soft,2)+[-.3,-.15,0,.15,.3].map(v=>T(xv(v),base+44,(v>0?'+':'')+(v===0?'0':v.toFixed(2)).replace('-','−'),{z:30,a:'middle',c:P.soft})).join('')+T(110,220,'4,000 pairs of random lists:',{z:34})+T(110,264,'how far apart they look',{z:34})+TT(1490,236,'1 in 5',{z:92,a:'end',c:P.hott})+T(1490,288,'look “significantly” different',{z:34,a:'end'})+T(1490,332,'by our 90% interval',{z:34,a:'end'})+T(800,822,'Difference in gap closed on votes, mean of six years',{z:30,a:'middle',c:P.soft}),'Noise between random lists')}},
+
+{n:'About two minutes. Draft: revisit when the results are in. Ready for questions: 2012–13 missing, 2021–22 online editions, NEXT and Doc Premieres outside the main analysis.',steps:1,draw(){
+ const r=[['Votes aren’t views','IMDb engagement stands in for what a service earns'],['Promotion shapes outcomes','We predict what happened, not what a bid would cause'],['Votes are today’s','An earlier film may have grown because of this one'],['Price is unseen','The best list may also be the most expensive'],['Quality leans on votes',`${D.overlap[0]}–${D.overlap[1]} of each year’s ten best are in both top tens`],['Fiction versus documentary','Part of the A and B difference may be just this']];
+ return svg(TT(110,120,'What our evidence can’t establish')+r.map(([a,b],i)=>{const y=225+i*112;return L(110,y-58,1490,y-58,P.mid,1.5)+TT(110,y+8,a,{z:42})+T(690,y+6,b,{z:31})}).join(''),'Limits')}},
+];
+
+/* ---- navigation ---- */
+const stage=document.getElementById('stage'),notes=document.getElementById('notes');
+let i=0,s=0,raf=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(t){stage.innerHTML=S[i].draw(s,t)}
+function go(ni,ns,fwd){i=ni;s=ns;cancelAnimationFrame(raf);notes.textContent=S[i].n;location.replace('#'+(i+1)+(s?'.'+s:''));
+ const sl=S[i],ms=sl.anim&&s===0?sl.anim:450;if(!fwd||still||(sl.steps===1&&!sl.anim)||(s===0&&!sl.anim))return paint(1);
+ const t0=performance.now();(function f(n){const t=Math.min(1,(n-t0)/ms);paint(t);if(t<1)raf=requestAnimationFrame(f)})(t0)}
+const next=()=>s<S[i].steps-1?go(i,s+1,1):i<S.length-1&&go(i+1,0,1),prev=()=>s>0?go(i,s-1):i>0&&go(i-1,S[i-1].steps-1);
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if(e.key==='n'||e.key==='N')notes.hidden=!notes.hidden;else if(e.key==='Home')go(0,0);else if(e.key==='End')go(S.length-1,0)});
+stage.onclick=next;
+if(location.search==='?print'){document.body.classList.add('print');stage.innerHTML=S.map(q=>q.draw(q.steps-1,1)).join('')}
+else{const[a,b]=location.hash.slice(1).split('.').map(Number);go(Math.min(Math.max((a||1)-1,0),S.length-1),b||0)}
+</script></body></html>

@@ -1,0 +1,481 @@
+{
+  "title": "83 films. Ten bids.",
+  "goal": "Class presentation: how a streaming service could choose ten Sundance films to bid on, and how we test two approaches against a director-fame baseline",
+  "audience": "Machine Learning for Business Analytics class and instructors",
+  "owner": "Pragya, Archit, Neeti",
+  "language": "en",
+  "randomSeed": "theme12-20261124-fam",
+  "pageCount": 11,
+  "themePack": "theme12",
+  "slides": [
+    {
+      "layout": "theme12_page005",
+      "props": {
+        "barMeta": "Pragya · Archit · Neeti",
+        "brandLabel": "Sundance 2014–2022",
+        "kicker": "Prospect selection",
+        "title": "83 films. Ten bids.",
+        "titleEn": "Which ten should a service pick?",
+        "aboutLabel": "Today",
+        "aboutBody": "How a streaming service could choose",
+        "aboutFoot": "26 November 2026",
+        "mediaPlaceholderHero": " ",
+        "index": [
+          {
+            "n": "01",
+            "t": "Decision",
+            "e": "Who picks",
+            "d": "Your turn first"
+          },
+          {
+            "n": "02",
+            "t": "Data",
+            "e": "What we know",
+            "d": "706 core films"
+          },
+          {
+            "n": "03",
+            "t": "Test",
+            "e": "How we check",
+            "d": "Six test years"
+          },
+          {
+            "n": "04",
+            "t": "Limits",
+            "e": "What we can’t say",
+            "d": "Six caveats"
+          }
+        ],
+        "theme": "dark",
+        "page": "01",
+        "total": "11",
+        "footerTagline": "Prospect selection, Nov 2026",
+        "indexCount": 4,
+        "showDecorations": false
+      }
+    },
+    {
+      "layout": "theme12_page009",
+      "props": {
+        "barMeta": "January 2018",
+        "brandLabel": "Your bid",
+        "lede": "Which film would you bid on?",
+        "cards": [
+          {
+            "num": "1",
+            "cn": "Premieres",
+            "en": "Film 1",
+            "body": "Director: 20 earlier features, the best known with 1.26M votes.",
+            "tag": "Cast’s best: 1.90M"
+          },
+          {
+            "num": "2",
+            "cn": "Midnight",
+            "en": "Film 2",
+            "body": "Director: first feature film, so no earlier votes at all.",
+            "tag": "Cast’s best: 1.26M"
+          }
+        ],
+        "cardCount": 2,
+        "theme": "dark",
+        "page": "02",
+        "total": "11",
+        "footerTagline": "IMDb votes as counted today"
+      }
+    },
+    {
+      "layout": "theme12_page055",
+      "props": {
+        "barMeta": "Sundance 2018",
+        "brandLabel": "The reveal",
+        "kicker": "What happened next",
+        "title": "Film 2 was Hereditary",
+        "caption": "Film 1 came 14th: 33,717 votes",
+        "ghost": "2018",
+        "rows": [
+          {
+            "cn": "Hereditary",
+            "en": "Fame rank 50",
+            "v": 100,
+            "share": "478,583"
+          },
+          {
+            "cn": "Mandy",
+            "en": "Fame rank 14",
+            "v": 21,
+            "share": "100,365"
+          },
+          {
+            "cn": "Sorry to Bother You",
+            "en": "Fame rank 53",
+            "v": 20,
+            "share": "96,333"
+          },
+          {
+            "cn": "Eighth Grade",
+            "en": "Fame rank 59",
+            "v": 18,
+            "share": "87,924"
+          },
+          {
+            "cn": "Leave No Trace",
+            "en": "Fame rank 5",
+            "v": 15,
+            "share": "71,259"
+          },
+          {
+            "cn": "The Guilty",
+            "en": "Fame rank 68",
+            "v": 15,
+            "share": "70,475"
+          }
+        ],
+        "barCount": 6,
+        "page": "03",
+        "total": "11",
+        "footerTagline": "Film 1: fame rank 1, IMDb votes",
+        "itemCount": 6,
+        "theme": "dark",
+        "focus": false
+      }
+    },
+    {
+      "layout": "theme12_page062",
+      "props": {
+        "barMeta": "2017–2022",
+        "brandLabel": "The pattern",
+        "kicker": "First-time directors",
+        "prefix": "",
+        "figure": "24",
+        "suffix": "of 60",
+        "caption": "biggest films had a first-time director",
+        "captionEn": "Ten most-voted films in each test year",
+        "trend": [
+          40,
+          50,
+          20,
+          50,
+          50,
+          30
+        ],
+        "supporting": [
+          {
+            "v": "0",
+            "lb": "Baseline picks",
+            "ds": "of those 24 films"
+          },
+          {
+            "v": "31%",
+            "lb": "Of core films",
+            "ds": "by new directors"
+          },
+          {
+            "v": "2–5",
+            "lb": "Per year",
+            "ds": "in the top ten"
+          }
+        ],
+        "page": "04",
+        "total": "11",
+        "footerTagline": "Hindsight, not a forecast",
+        "supportingCount": 3,
+        "theme": "dark",
+        "showTrend": false
+      }
+    },
+    {
+      "layout": "theme12_page063",
+      "props": {
+        "barMeta": "The problem",
+        "brandLabel": "Attention is scarce",
+        "kicker": "The problem",
+        "title": "A few films get the votes",
+        "stats": [
+          {
+            "v": "59–86",
+            "lb": "Films a year",
+            "s": "six core sections"
+          },
+          {
+            "v": "10",
+            "lb": "Serious bids",
+            "s": "each January"
+          },
+          {
+            "v": "58–80%",
+            "lb": "Of a year’s votes",
+            "s": "go to ten films"
+          }
+        ],
+        "page": "05",
+        "total": "11",
+        "footerTagline": "Votes stand in for attention",
+        "statCount": 3,
+        "theme": "dark"
+      }
+    },
+    {
+      "layout": "theme12_page032",
+      "props": {
+        "barMeta": "The decision",
+        "brandLabel": "Three rankings",
+        "lede": "Rank the year’s films, bid on ten",
+        "featureLabel": "Ranking",
+        "plans": [
+          {
+            "name": "Baseline",
+            "en": "Director fame"
+          },
+          {
+            "name": "A",
+            "en": "Popularity"
+          },
+          {
+            "name": "B",
+            "en": "Quality"
+          }
+        ],
+        "rows": [
+          {
+            "cn": "Ranks by",
+            "en": "Score",
+            "vals": [
+              "Best earlier votes",
+              "Predicted votes",
+              "Predicted rating",
+              "—"
+            ]
+          },
+          {
+            "cn": "Model",
+            "en": "Method",
+            "vals": [
+              "None",
+              "Ridge, trees",
+              "Ridge, trees",
+              "—"
+            ]
+          },
+          {
+            "cn": "Trained",
+            "en": "On earlier years",
+            "vals": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "cn": "Films with cast",
+            "en": "Uses cast data",
+            "vals": [
+              "Tie-break only",
+              "Yes",
+              "Yes",
+              "—"
+            ]
+          },
+          {
+            "cn": "First features",
+            "en": "Can be picked",
+            "vals": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "cn": "Scored on both",
+            "en": "Votes and rating",
+            "vals": [
+              true,
+              true,
+              true,
+              false
+            ]
+          }
+        ],
+        "page": "06",
+        "total": "11",
+        "footerTagline": "Same films, same ten bids",
+        "columnCount": 3,
+        "rowCount": 6,
+        "highlight": false,
+        "theme": "light"
+      }
+    },
+    {
+      "layout": "theme12_page081",
+      "props": {
+        "barMeta": "The data",
+        "brandLabel": "One row = one film",
+        "kicker": "Line-up to test",
+        "title": "841 listed, 459 tested",
+        "nowLabel": "Test",
+        "milestones": [
+          {
+            "q": "841",
+            "t": "Listed",
+            "d": "2014–2022"
+          },
+          {
+            "q": "841",
+            "t": "Matched to IMDb",
+            "d": "None missing"
+          },
+          {
+            "q": "836",
+            "t": "Usable",
+            "d": "5 TV titles out"
+          },
+          {
+            "q": "706",
+            "t": "Core sections",
+            "d": "Listed every year"
+          },
+          {
+            "q": "459",
+            "t": "Test years",
+            "d": "2017–2022"
+          }
+        ],
+        "focus": false,
+        "theme": "dark",
+        "page": "07",
+        "total": "11",
+        "footerTagline": "Wikipedia, Wikidata, IMDb",
+        "milestoneCount": 5
+      }
+    },
+    {
+      "layout": "theme12_page076",
+      "props": {
+        "barMeta": "The test",
+        "brandLabel": "Walk-forward",
+        "kicker": "Six test years",
+        "title": "Each year is ranked blind",
+        "intro": "Only earlier festivals may be used",
+        "nowLabel": "Score",
+        "nodes": [
+          {
+            "y": "1",
+            "t": "Train",
+            "d": "247 films at first, 642 last"
+          },
+          {
+            "y": "2",
+            "t": "Tune",
+            "d": "On the last earlier year"
+          },
+          {
+            "y": "3",
+            "t": "Rank",
+            "d": "Films the model never saw"
+          },
+          {
+            "y": "4",
+            "t": "Score",
+            "d": "On votes and on rating"
+          }
+        ],
+        "stepCount": 4,
+        "focus": false,
+        "theme": "dark",
+        "page": "08",
+        "total": "11",
+        "footerTagline": "No outcome is a model input"
+      }
+    },
+    {
+      "layout": "theme12_page056",
+      "props": {
+        "barMeta": "The yardstick",
+        "brandLabel": "Gap closed",
+        "kicker": "Random is 0%",
+        "title": "Perfect is 100%",
+        "lede": "Even a perfect list scores less on the other goal",
+        "gauges": [
+          {
+            "pct": 100,
+            "cn": "Perfect list",
+            "en": "On its own goal",
+            "note": "The best ten, in hindsight"
+          },
+          {
+            "pct": 58,
+            "cn": "Best by quality",
+            "en": "Scored on votes",
+            "note": "Share of the votes gap closed"
+          },
+          {
+            "pct": 32,
+            "cn": "Best by votes",
+            "en": "Scored on quality",
+            "note": "Share of the quality gap closed"
+          }
+        ],
+        "page": "09",
+        "total": "11",
+        "footerTagline": "Mean of six test years",
+        "gaugeCount": 3,
+        "theme": "light"
+      }
+    },
+    {
+      "layout": "theme12_page040",
+      "props": {
+        "barMeta": "The limits",
+        "brandLabel": "What we can’t say",
+        "kicker": "Limitations",
+        "title": "What we can’t show",
+        "lede": "Six reasons to read any lead with care",
+        "items": [
+          {
+            "q": "Votes aren’t views",
+            "a": "IMDb stands in for streaming"
+          },
+          {
+            "q": "Marketing matters",
+            "a": "Promotion shapes outcomes"
+          },
+          {
+            "q": "Votes are today’s",
+            "a": "Earlier films may have grown since"
+          },
+          {
+            "q": "Price is unseen",
+            "a": "The best list may cost the most"
+          },
+          {
+            "q": "Quality needs votes",
+            "a": "3–6 of its ten are also most voted"
+          },
+          {
+            "q": "Only six years",
+            "a": "Random lists look different 1 in 5"
+          }
+        ],
+        "itemCount": 6,
+        "page": "10",
+        "total": "11",
+        "footerTagline": "90% interval, six test years",
+        "theme": "dark"
+      }
+    },
+    {
+      "layout": "theme12_page008",
+      "props": {
+        "barMeta": "The rule",
+        "brandLabel": "How we judge",
+        "kicker": "How we will judge the results",
+        "title": "A lead must show every year",
+        "lede": "One mean over six years is not enough",
+        "page": "11",
+        "total": "11",
+        "footerTagline": "Questions?"
+      }
+    }
+  ]
+}
