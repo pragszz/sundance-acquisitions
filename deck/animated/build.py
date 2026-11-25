@@ -1,5 +1,7 @@
-"""Build deck/animated/sundance_animated.html: "Ten Bids in Park City" in 10 slides, with the team
-deck's layout and colours and new, animated Plotly charts. One offline file (data, fonts, Plotly.js).
+"""Build deck/animated/sundance_animated.html: "Ten Bids in Park City" in 10 slides. One offline file.
+
+Slides 4, 5 and 6 are in deck/animated/template.html. Slides 1, 3, 7, 8 and 9 are read from the team
+deck (deck/template.html, deck/charts.py) at build time; 2 and 10 merge two of its slides each.
 
 Every number comes from data/ and results/, through the same code as the team deck
 (deck/build_deck.py), so the two decks cannot disagree.
@@ -12,9 +14,9 @@ Fonts: Archivo and Space Mono, from deck/fonts (SIL Open Font License).
 import base64
 import json
 import pathlib
+import re
 import sys
 
-import numpy as np
 import pandas as pd
 from plotly.offline import get_plotlyjs
 
@@ -51,12 +53,30 @@ def films19(core):
 def check_words(f19):
     """The slides state these in words: fail if the data changes."""
     by = {d["t"]: d for d in f19}
-    votes = sorted((d["v"] for d in f19), reverse=True)
-    mother, boy, far = by["I Am Mother"], by["The Boy Who Harnessed the Wind"], by["The Farewell"]
-    assert mother["f"] == 57 and mother["deb"] and mother["v"] == votes[1]
-    assert boy["f"] == 56 and boy["deb"] and boy["v"] == votes[8]
+    far = by["The Farewell"]
     assert far["f"] == 33 and by["Fighting with My Family"]["f"] == 11
     assert far["hp"] and far["hq"] and not (far["D"] or far["A"] or far["B"])
+
+
+TEAM_SLIDES = {"title": "1 TITLE", "fame": "5 FIRST INSTINCT", "result": "10 THE RESULT",
+               "rules": "11 SIMPLER RULES", "sure": "13 HOW SURE"}   # comment markers in deck/template.html
+
+
+def team_code():
+    """The team deck's helper functions and the slides we keep, as they stand in deck/template.html."""
+    src = (HERE.parent / "template.html").read_text(encoding="utf-8")
+    helpers = src[src.index("const fmt=n=>"):src.index("let CUR=1")] + src[src.index("const rv=("):src.index("const S=[];")]
+    body = src[src.index("const S=[];"):src.index("/* ---------------------------------------------------------------- engine")]
+    parts = re.split(r"\n/\* (\d+ [A-Z][^*]*?) \*/\n", body)
+    blocks = dict(zip(parts[1::2], parts[2::2]))
+    out = ["const TS={};"]
+    for key, marker in TEAM_SLIDES.items():
+        found = [b for name, b in blocks.items() if name.startswith(marker)]
+        assert len(found) == 1 and found[0].startswith("S.push("), f"deck/template.html: slide '{marker}' not found"
+        code = found[0].rstrip()
+        assert code.endswith(");")
+        out.append(f"TS.{key}=" + code[len("S.push("):-2] + ";")
+    return (helpers + "\n".join(out)).replace("${S.length}", "${TOTAL}")
 
 
 def doc_counts(core):
@@ -76,22 +96,6 @@ def clue_effects():
              "b": float(m["B_ridge", f])} for f in feats]
 
 
-def rules_by_year(core, res):
-    """Yearly gap closed of the two one-line rules on the result slide (same code as build_deck)."""
-    tie = pd.Series(np.random.RandomState(0).rand(len(core)), index=core.index)
-    cast = []
-    for y in ev.TEST_YEARS:
-        F = core[core.fest_year == y].assign(_t=tie)
-        ids = F.sort_values(["cast_max_votes", "dir_max_votes", "_t"], ascending=[False, False, True]).head(ev.K).film_id
-        cast.append(float(ev.year_metrics(F, ids, ev.TARGET_A)["gap_closed"]))
-    by = pd.read_csv(ROOT / "results" / "metrics_by_year.csv")
-    by = by[(by.outcome == "quality") & (by.approach == "rule_doc_quality")].set_index("test_year").gap_closed
-    doc = [float(by[y]) for y in ev.TEST_YEARS]
-    assert abs(np.mean(cast) - res["extra"]["cast_fame"]["p"]) < 1e-9      # agrees with the team deck
-    assert abs(np.mean(doc) - res["mean"]["quality"]["rule_doc_quality"]) < 1e-9
-    return {"cast": cast, "doc": doc}
-
-
 def main():
     core = core_films()
     res, facts, f19 = bd.results_facts(), bd.facts(), films19(core)
@@ -100,14 +104,17 @@ def main():
     def hits(k, h):
         return sum(1 for d in f19 if d[k] and d[h])
 
+    figs, fame_hits = bd.figures(res)
+    assert fame_hits == hits("D", "hp")     # the team deck's chart agrees with the list
     data = {"match": facts["match"], "n": facts["n"], "train": facts["train"], "per_year": facts["per_year"],
-            "debuts": facts["debuts"], "res": res, "f19": f19, "docs": doc_counts(core), "clues": clue_effects(),
-            "rules": rules_by_year(core, res),
+            "debuts": facts["debuts"], "fame_hits": fame_hits, "res": res, "f19": f19, "docs": doc_counts(core), "clues": clue_effects(),
             "hits": {"D": hits("D", "hp"), "A": hits("A", "hp"), "B": hits("B", "hq")}}
     html = (HERE / "template.html").read_text(encoding="utf-8")
     for token, name in (("%%ARCHIVO%%", "archivo.woff2"), ("%%MONO400%%", "space-mono-400.woff2"),
                         ("%%MONO700%%", "space-mono-700.woff2")):
         html = html.replace(token, base64.b64encode((HERE.parent / "fonts" / name).read_bytes()).decode())
+    html = html.replace("/*TEAM*/", team_code())
+    html = html.replace("/*FIGS*/", json.dumps(figs, ensure_ascii=False).replace("</", "<\\/"))
     html = html.replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     html = html.replace("%%PLOTLYJS%%", get_plotlyjs().replace("</script", "<\\/script"))
     out = HERE / "sundance_animated.html"
