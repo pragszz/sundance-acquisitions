@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten Bids in Park City</title>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;src:url(data:font/woff2;base64,%%ARCHIVO%%) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(data:font/woff2;base64,%%MONO400%%) format("woff2")}
+@font-face{font-family:Mono;font-weight:700;src:url(data:font/woff2;base64,%%MONO700%%) format("woff2")}
+:root{--ink:#000;--paper:#fff;--red:#E3432B;--blue:#2F7FE0;--violet:#9323E8;--green:#2C7A4B;--pink:#F27BE7;--grey:#6E6E6E;--soft:#D6D6D6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#E9E9E9;font:400 16px/1.4 Archivo,Helvetica,Arial,sans-serif}
+/* ---- slide layout: the team deck's own styles ---- */
+.slide{position:absolute;left:0;top:0;width:1600px;height:900px;background:var(--paper);color:var(--ink);font:400 26px/1.35 Archivo,Helvetica,Arial,sans-serif;overflow:hidden}
+.mono{font-family:Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
+.top{position:absolute;left:64px;right:64px;top:26px;display:flex;justify-content:space-between;font-size:17px}
+.top b{font-weight:700}
+.rule{position:absolute;left:0;right:0;top:66px;border-top:2px solid var(--ink)}
+.main{position:absolute;left:64px;right:64px;top:96px;bottom:44px;display:flex;flex-direction:column}
+.kicker{font-size:19px;font-weight:700;color:var(--red);margin-bottom:12px}
+h1{font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-1.5px;max-width:1460px;text-wrap:balance}
+h2{font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.6px}
+.stack{display:grid}.stack>*{grid-area:1/1}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:28px}.col{display:flex;flex-direction:column}
+.tile{border-radius:8px;color:#fff;padding:26px 28px 24px;display:flex;flex-direction:column}
+.mine .tile{padding:20px 26px}.mine .big{font-size:88px}
+.big{font-weight:800;font-size:104px;line-height:.92;letter-spacing:-3.5px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px;font-size:17px;font-weight:700}
+.hr{border-top:2px solid var(--ink)}.thin{border-top:1px solid var(--soft)}
+.c-blue{color:var(--blue)}.c-violet{color:var(--violet)}.c-red{color:var(--red)}.c-grey{color:var(--grey)}.c-green{color:var(--green)}
+.bg-blue{background:var(--blue)}.bg-violet{background:var(--violet)}.bg-ink{background:var(--ink)}.bg-green{background:var(--green)}.bg-red{background:var(--red)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dark{background:var(--ink);color:#fff}.dark .rule{border-color:#fff}
+.plot{flex:none;position:relative}
+.lab{font-size:17px;font-weight:700}
+/* ---- motion ---- */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--slide:cubic-bezier(.65,0,.35,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+@keyframes fillx{from{transform:scaleX(0)}to{transform:none}}
+@keyframes inR{from{transform:translateX(100%)}to{transform:none}}
+@keyframes inL{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes outL{to{transform:translateX(-100%)}}
+@keyframes outR{to{transform:translateX(100%)}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes flash{0%{background-color:transparent}40%{background-color:var(--hl)}100%{background-color:var(--hl2)}}
+.rv{animation:rise .55s var(--ease) both;animation-delay:var(--d,0s)}
+.fx{transform-origin:left;animation:fillx .35s linear both;animation-delay:var(--d,0s)}
+.slide.still .rv:not(.now),.slide.still .fx:not(.now){animation:none}
+.slide.in-r{animation:inR .6s var(--slide) both}.slide.in-l{animation:inL .6s var(--slide) both}
+.slide.out-l{animation:outL .6s var(--slide) both}.slide.out-r{animation:outR .6s var(--slide) both}
+.slide.fresh .top{animation:drop .25s linear .45s both}
+.ticker{overflow:hidden;white-space:nowrap}
+.ticker>span{display:inline-block;animation:tick 28s linear infinite}
+.panel{position:absolute;right:0;top:68px;bottom:0;width:640px;background:#000;color:#fff;padding:34px 44px 30px;display:flex;flex-direction:column}
+.slide.still .panel.now{animation:inR .6s var(--slide) both}
+body.still *,.print *,.thumb *{animation:none!important;transition:none!important}
+[data-s]{transition:opacity .55s ease,transform .55s ease}
+[data-s].hide{opacity:0;transform:translateY(14px);pointer-events:none}
+h1[data-s].hide{transform:none}
+.chips{display:flex;gap:7px}.chips span{font-size:15px;font-weight:700;padding:5px 11px;border-radius:6px;background:#EFEFEF;color:#8A8A8A;transition:background .3s,color .3s;white-space:nowrap}
+.chips span.w{color:#fff}
+/* ---- the window around the slide ---- */
+#bar{position:fixed;left:0;right:0;top:0;height:56px;background:#fff;border-bottom:2px solid #000;display:flex;align-items:center;gap:10px;padding:0 18px}
+#bar b{font-weight:800;font-size:19px;letter-spacing:-.3px;margin-right:auto}
+#bar button{font:700 15px Archivo,sans-serif;border:2px solid #000;background:#fff;color:#000;border-radius:8px;padding:8px 16px;cursor:pointer}
+#bar button.main-b{background:#000;color:#fff}
+#bar button:hover,#bar button:focus-visible{background:var(--pink);color:#000;outline:none}
+#side{position:fixed;left:0;top:56px;bottom:0;width:224px;overflow-y:auto;background:#fff;border-right:2px solid #000;padding:14px 12px}
+.thumb{contain:strict;position:relative;width:192px;height:108px;margin:0 0 14px 4px;border:2px solid #CFCFCF;border-radius:4px;overflow:hidden;cursor:pointer;background:#fff;padding:0;display:block}
+.thumb.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.thumb .slide{transform:scale(.11875);transform-origin:0 0;pointer-events:none}
+.thumb em{position:absolute;left:4px;bottom:3px;z-index:2;font:700 11px Mono,monospace;background:#fff;padding:0 4px;border-radius:3px;color:#000}
+#stage{contain:layout paint;will-change:transform;position:fixed;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18)}
+#notes{position:fixed;left:224px;right:0;bottom:0;height:132px;overflow:auto;background:#fff;border-top:2px solid #000;padding:12px 22px;font-size:16px;line-height:1.45}
+body.present{background:#000}body.present #bar,body.present #side,body.present #notes{display:none}
+body.present #stage{box-shadow:none}body.present.idle{cursor:none}
+body.print{overflow:visible;height:auto;background:#fff}body.print #bar,body.print #side,body.print #notes{display:none}
+body.print #stage{position:static;transform:none!important;height:auto;box-shadow:none;overflow:visible}
+body.print .slide{position:relative;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.print .slide:last-child{page-break-after:auto}
+@page{size:1600px 900px;margin:0}
+</style>
+<script>%%PLOTLYJS%%</script>
+</head><body>
+<div id="bar"><b>Ten Bids in Park City</b><button id="bp">Presenter view</button><button id="bh">From this slide</button><button id="bs" class="main-b">▶ Present</button></div>
+<div id="side"></div><div id="stage"></div><div id="notes"></div>
+<script>
+const D=/*DATA*/,R=D.res,FIG=/*FIGS*/;
+const BLUE='#2F7FE0',VIO='#9323E8',INK='#000000',RED='#E3432B',GRN='#2C7A4B',GREY='#6E6E6E',MID='#BDBDBD',PALE='#EDEDED',PINK='#F27BE7',WHITE='#FFFFFF';
+const Q=new URLSearchParams(location.search),PRINT=Q.has('print');
+let STILL=PRINT||Q.has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-US'),sg=v=>(Math.round(v*100)<0?'−':'')+Math.abs(Math.round(v*100))+'%',sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length;
+const kf=v=>v>=10000?Math.round(v/1000)+'k':v>=1000?(v/1000).toFixed(1)+'k':String(v);
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgba=(h,a)=>`rgba(${hx(h).join(',')},${Math.max(0,Math.min(1,a)).toFixed(3)})`;
+const blend=(a,b,t)=>{const x=hx(a),y=hx(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`};
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),lin=t=>t;
+const TEST=[2017,2018,2019,2020,2021,2022],ALL=[2014,2015,2016,2017,2018,2019,2020,2021,2022];
+const F=D.f19,NF=F.length;
+
+/* ------------------------------------------------ motion */
+let live=[];
+function run(ms,fn,done){
+ if(STILL){fn(1);done&&done();return{stop(){}}}
+ let t0=null,on=true;const h={stop(){on=false}};
+ const f=t=>{if(!on)return;t0??=t;const k=clamp((t-t0)/ms);fn(k);k<1?requestAnimationFrame(f):done&&done()};
+ requestAnimationFrame(f);live.push(h);return h}
+const CFG={displayModeBar:false,doubleClick:false,showTips:false};
+/* in-between frames: move the points Plotly has already drawn, instead of redrawing the whole chart */
+function patch(el,data){const L=el._fullLayout,X=L.xaxis,Y=L.yaxis,tr=el.querySelectorAll('.scatterlayer .trace'),vis=data.filter(d=>d.visible!==false);if(tr.length!==vis.length)return false;
+ for(let j=0;j<vis.length;j++){const d=vis[j],at=(v,i)=>Array.isArray(v)?v[i]:v;
+  if(d.mode==='lines'){const n=tr[j].querySelector('.js-line');if(!n)return false;let s='',up=true;d.x.forEach((x,i)=>{if(x===null){up=true;return}s+=(up?'M':'L')+X.l2p(x).toFixed(1)+','+Y.l2p(d.y[i]).toFixed(1);up=false});n.setAttribute('d',s);continue}
+  const N=tr[j].querySelectorAll('.points path');if(N.length!==d.x.length)return false;const m=d.marker,ln=m.line||{};
+  N.forEach((n,i)=>{n.setAttribute('transform',`translate(${X.l2p(d.x[i]).toFixed(1)},${Y.l2p(d.y[i]).toFixed(1)})`);const c=at(m.color,i);if(n._c!==c){n.style.fill=c;n.style.fillOpacity=1;n._c=c}
+   const q=at(m.size,i)/2;if(n._r!==q){const a=q.toFixed(2);n.setAttribute('d',`M${a},0A${a},${a} 0 1,1 0,-${a}A${a},${a} 0 0,1 ${a},0Z`);n._r=q}
+   const lc=at(ln.color,i);if(lc&&n._l!==lc){n.style.stroke=lc;n.style.strokeOpacity=1;n._l=lc}})}
+ return true}
+function chart(el,p,render){
+ let cur={...p},h,key;const draw=q=>{const f=render(q);if(f.key!==undefined&&f.key===key&&patch(el,f.data))return;key=f.key;el.querySelectorAll('.points path').forEach(n=>{n._c=n._r=n._l=undefined});f.layout.annotations=(f.layout.annotations||[]).filter(a=>a.opacity===undefined||a.opacity>.03);Plotly.react(el,f.data,f.layout,CFG)};
+ draw(cur);
+ return{to(next,ms=1400,e=ease){h&&h.stop();const a={...cur};if(Object.keys(next).every(n=>next[n]===a[n]))return;
+  h=run(ms,k=>{const q={};for(const n in a)q[n]=n in next?lerp(a[n],next[n],k===1?1:e(k)):a[n];if(k===1)key=undefined;cur=q;draw(cur)})},
+  set(next){h&&h.stop();cur={...cur,...next};draw(cur)}}}
+const FONT='Archivo, Helvetica, Arial, sans-serif',MONO='Mono, monospace';
+const lay=(w,h,o={})=>({width:w,height:h,paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:FONT,size:20,color:INK},margin:{l:0,r:0,t:0,b:0,pad:0},showlegend:false,dragmode:false,hovermode:'closest',hoverlabel:{bgcolor:INK,bordercolor:INK,font:{family:FONT,size:18,color:WHITE}},...o});
+const ax=(o={})=>({showgrid:false,zeroline:false,showline:false,fixedrange:true,ticks:'',tickfont:{family:MONO,size:16,color:GREY},...o});
+const note=(x,y,text,o={})=>({x,y,text,showarrow:false,font:{size:20,color:INK},opacity:o.op??1,...o});
+const mono=(x,y,text,o={})=>note(x,y,text.toUpperCase(),{...o,font:{family:MONO,size:o.z||16,color:o.c||INK}});
+const plot=(id,w,h,st='')=>`<div class="plot" id="${id}" style="width:${w}px;height:${h}px;${st}"></div>`;
+const num=(v,u='',d=0)=>`<span data-n="${v}" data-u="${u}" data-d="${d}">${showN(v,u,d)}</span>`;
+function showN(v,u,d){return(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:+d,maximumFractionDigits:+d})+u}
+function count(el,ms=1400){el.querySelectorAll('[data-n]').forEach(s=>{const v=+s.dataset.n;run(ms,k=>s.textContent=showN(k===1?v:v*out(k),s.dataset.u,s.dataset.d))})}
+function reveal(root,s){root.querySelectorAll('[data-s]').forEach(e=>{const[a,b]=e.dataset.s.split('-').map(Number);e.classList.toggle('hide',!(s>=a&&(b===undefined||s<=b)))})}
+
+const FAR=F.findIndex(d=>d.t==='The Farewell');
+const S=[];let CUR=1,STEP=0;const TOTAL=10;
+const chrome=(label,kick,heads,body,dark)=>`<div class="top mono"><span><b>Ten bids in Park City</b> · Sundance 2014–2022</span><span>${label}</span><span>${String(CUR).padStart(2,'0')} / ${TOTAL}</span></div><div class="rule"></div><div class="main"><div class="kicker mono stack">${[].concat(kick).map(k=>Array.isArray(k)?`<span data-s="${k[0]}">${k[1]}</span>`:k).join('')}</div><div class="stack">${[].concat(heads).map(h=>Array.isArray(h)?`<h1 data-s="${h[0]}">${h[1]}</h1>`:`<h1>${h}</h1>`).join('')}</div>${body}</div>`;
+
+/* 4 THE TIME MACHINE */
+const DOTS=ALL.flatMap((y,yi)=>Array.from({length:D.per_year[yi]},(_,i)=>({yi,y,i,x:yi*8+(i%6),r:Math.floor(i/6),d:((yi*31+i*17)%97)/97})));
+S.push({title:'The time machine',steps:3,n:`NEETI. First, the data. To replay Maya’s job we rebuilt nine festivals from public data; every dot is one film. Wikipedia gives the line-ups, 2014 to 2022. Wikidata links ${D.match.wikidata} films straight to IMDb, ${(D.match.title_director||0)+(D.match.director_year||0)} more are matched by title or director, and ${D.match.manual} by hand. IMDb gives the histories and the outcomes. We use the ${D.n.core} films in the six sections listed every year; 2012 and 2013 are missing because Wikipedia has no full line-ups. CLICK. A better way than fame: let past festivals do the scoring. Rehearse, which is validation: pretend it is January 2018, learn from 2014 to 2017 only, check on 2018, keep the caution setting that did best; it tries seven, and for 2019 chose alpha ${R.alpha19}. Then bid, which is the test: learn from all ${D.train[2]} films of 2014 to 2018, score the 83 films of 2019, take the top ten; results stay hidden until we check. The model is ridge regression: a weighted sum of the clues, with the weights kept small. CLICK. One festival could be luck, so the time machine replays six Januaries, 2017 to 2022, learning only from earlier festivals; the history grows from ${D.train[0]} films to ${D.train[5]}. Each list of ten is scored from 0%, no better than ten random films, to 100%, the best ten in hindsight, on both goals. A random split would let 2021’s films teach the model about 2017, and no buyer learns from the future.`,
+ html:()=>chrome('The method',[['0-0','The data'],['1-1','A better way'],['2','One festival could be luck']],[['0-0','To replay her job, we rebuilt nine festivals, film by film.'],['1-1','Let past festivals do the scoring: learn, rehearse, bid.'],['2','So the time machine replays Maya’s January six times.']],
+  plot('p',1472,380,'margin-top:16px')+`<div class="stack" style="margin-top:14px">
+  <div data-s="0-0" class="row" style="gap:0;position:relative;align-self:start">${[[D.n.listed,'films listed on Wikipedia, all matched to IMDb'],[D.n.usable,'usable (5 TV titles out)'],[D.n.core,'in the 6 sections listed every year'],[D.n.test,'in the six test years']].map(([n,l],i)=>`<div style="flex:1;${i?'padding-left:26px;border-left:1px solid #000':''}"><div style="font-weight:800;font-size:68px;letter-spacing:-2.5px;line-height:1;${i===2?'color:var(--red)':''}">${num(n)}</div><div class="mono" style="font-size:16px;margin-top:8px;max-width:310px">${l}</div></div>`).join('')}<div style="position:absolute;left:0;top:148px;width:1472px;border-top:2px solid #000;padding-top:12px;font-size:21px"><span class="mono c-red" style="font-size:16px;font-weight:700;margin-right:22px">Sources</span><b>Wikipedia</b> line-ups, <b>Wikidata</b> links (${D.match.wikidata} direct, ${(D.match.title_director||0)+(D.match.director_year||0)} by title or director, ${D.match.manual} by hand), <b>IMDb</b> histories and outcomes, Nov 2026</div></div>
+  <div data-s="1-1" class="row" style="position:relative;min-height:240px;align-items:flex-start">${[['Learn','Training',`Study past festivals, whose results are known. The model works out how many points each clue is worth.`,'#000'],['Rehearse','Validation','Learn from 2014–17, predict 2018, and keep the caution setting that predicted it best.','#8A8A8A'],['Bid','Test','Learn from all of 2014–18, score 2019, bid on the top ten. Results stay hidden until we check.',RED]].map(([a,b,d,c])=>`<div style="flex:1;border-top:4px solid ${c};padding-top:12px"><div style="display:flex;align-items:baseline;gap:14px"><h2 style="font-size:30px">${a}</h2><span class="mono" style="font-size:15px;font-weight:700;color:${c}">${b}</span></div><div style="font-size:21px;line-height:1.3;margin-top:4px">${d}</div></div>`).join('')}<div class="bg-ink" style="position:absolute;left:0;right:0;top:156px;border-radius:8px;color:#fff;padding:12px 24px;font-size:20px;line-height:1.35"><b>Under the hood, ridge regression:</b> score = the sum of (points for each clue × its value). Training picks the points; the caution setting keeps them small (seven tried, α = ${R.alpha19} for 2019).</div></div>
+  <div data-s="2" class="row" style="align-items:flex-start;position:relative"><div style="width:470px"><div class="big" id="yr" style="color:var(--red)">2022</div><div id="tr" style="font-size:24px;margin-top:8px"></div></div><div class="tile bg-ink" style="flex:1;justify-content:center"><div class="mono" style="font-size:16px;font-weight:700">How each list of ten is scored</div><div style="display:flex;align-items:center;gap:18px;margin-top:12px;font-size:23px"><span><b>0%</b> ten at random</span><span style="flex:1;height:14px;border-radius:7px;background:linear-gradient(90deg,#444,var(--pink))"></span><span><b>100%</b> the best ten, in hindsight</span></div></div><div style="position:absolute;left:0;right:0;top:160px;border-top:2px solid #000;padding-top:12px;font-size:21px"><span class="mono c-red" style="font-size:16px;font-weight:700;margin-right:22px">Why not a random split?</span>It would let 2021’s films teach the model about 2017. No buyer learns from the future.</div></div></div>`),
+ mount:r=>{const yr=r.querySelector('#yr'),tr=r.querySelector('#tr');
+  const c=chart(r.querySelector('#p'),{t:0,k:0,w:2019},p=>{const w=Math.min(2022,Math.floor(p.w)),fr=clamp((p.w-w)*2.2);yr.textContent=w;tr.innerHTML=`bid on ten, after learning from <b>${D.train[w-2017]} past films</b>`;
+   const role=y=>y<w-1?INK:y===w-1?'#8A8A8A':y===w?RED:null;
+   const pos=DOTS.map(d=>{const t=out(clamp(p.t*2-d.d));return[d.x,lerp(d.r+16,d.r,t),t]});
+   const scan=lerp(-1,9,clamp(p.k));
+   const col=DOTS.map((d,i)=>{const R0=role(d.y);let on=p.k>=1?1:clamp((scan-d.yi)*1.5);if(p.k>=1&&d.y===w)on=fr;const base='#CFCFCF';return R0&&on>0?blend(base,R0,on):rgba(base,pos[i][2])});
+   return{key:`${w}|${p.k>0}|${p.k>.85}`,data:[{x:pos.map(q=>q[0]),y:pos.map(q=>q[1]),mode:'markers',marker:{opacity:1,size:15,color:col,line:{width:0}},hoverinfo:'skip'}],
+    layout:lay(1472,380,{xaxis:ax({visible:false,range:[-1.6,70.7]}),yaxis:ax({visible:false,range:[-2.2,17]}),
+     shapes:p.k>0?[{type:'rect',x0:(w-2014)*8-1.3,x1:(w-2014)*8+6.3,y0:-1,y1:15,line:{color:RED,width:4},fillcolor:'rgba(0,0,0,0)'}]:[],
+     annotations:ALL.flatMap((y,i)=>[mono(i*8+2.5,16.2,`<b>${y}</b>`,{z:18}),...(p.k>.85?[mono(i*8+2.5,-1.75,y<w-1?'learn':y===w-1?'rehearse':y===w?'bid':'',{z:15,c:y===w?RED:GREY})]:[])])})}});
+  return(s,init)=>{if(s===0){c.to({t:1,k:0,w:2019},init?2400:700);if(init)count(r,2000)}else if(s===1){c.set({w:2019.99});c.to({t:1,k:1,w:2019.99},2600,lin)}else{c.set({t:1,k:1,w:2017});c.to({w:2022.99},7200,lin)}}}});
+
+/* 5 TWO MODELS: the clue map */
+S.push({title:'Two models',steps:3,n:`NEETI. Maya’s team builds two versions of the same model, because she has two goals. Every bubble is one clue. First model A, which learns from past votes: clues that slide right raise the predicted audience. Famous casts go furthest, then horror, longer films, even first-time directors. CLICK. Now model B, same clues, same method, but it learns from ratings: clues that rise lift predicted acclaim. Longer films and documentaries rise; a famous cast sinks. The bottom-right corner is what sells but doesn’t win praise; the top-left is the reverse. CLICK. So the lists barely overlap. One square per pick, 60 per model over six years, filled for documentaries: ${D.docs.A} of A’s, ${D.docs.B} of B’s. They picked the same film only ${sum(R.shared.AB)} time.`,
+ html:()=>chrome('Two models','Two goals, two models','Same clues, different goals: A learned that casts sell, B that documentaries rate well.',
+  `<div class="row" style="margin-top:14px;gap:36px">${plot('p',1030,590)}<div class="col" style="flex:1;gap:20px;justify-content:center"><div style="border-top:4px solid var(--blue);padding-top:10px"><h2 class="c-blue" style="font-size:29px">Model A, audience</h2><div style="font-size:21px">learns what predicts votes</div></div><div data-s="2">${plot('qa',400,130)}</div><div data-s="1" style="border-top:4px solid var(--violet);padding-top:10px"><h2 class="c-violet" style="font-size:29px">Model B, acclaim</h2><div style="font-size:21px">learns what predicts rating</div></div><div data-s="2">${plot('qb',400,130)}</div></div></div>`),
+ mount:r=>{const L=D.clues,O={'Famous cast (typical film)':[-24,0,'right'],'Famous cast (best film)':[20,4,'left'],'Famous director':[20,8,'left'],'First-time director':[-18,8,'right'],'Horror':[20,14,'left'],'Midnight section':[-20,0,'right'],'Documentary':[-20,-2,'right'],'Longer runtime':[20,-8,'left']};
+  const c=chart(r.querySelector('#p'),{a:0,b:0},p=>{const col=d=>!d.lab?'#CFCFCF':Math.abs(d.a)*p.a>=Math.abs(d.b)*p.b?BLUE:VIO;const ls=[...L].sort((x,y)=>x.lab-y.lab);
+   const pos=d=>[d.a*ease(clamp(p.a*1.25-(.25-Math.min(.25,Math.abs(d.a))))),d.b*p.b];
+   return{key:`${p.b>.02}|${p.b>.97}|${p.a>.97}`,data:[{x:ls.filter(d=>d.lab).flatMap(d=>[0,pos(d)[0],null]),y:ls.filter(d=>d.lab).flatMap(d=>[0,pos(d)[1],null]),mode:'lines',line:{color:'rgba(0,0,0,.13)',width:2},hoverinfo:'skip'},
+    {x:ls.map(d=>pos(d)[0]),y:ls.map(d=>pos(d)[1]),mode:'markers',marker:{opacity:1,size:ls.map(d=>d.lab?30:12),color:ls.map(col),line:{color:WHITE,width:2.5}},text:ls.map(d=>`${d.f}<br>audience ${d.a.toFixed(2)}, acclaim ${d.b.toFixed(2)}`),hovertemplate:'%{text}<extra></extra>'}],
+    layout:lay(1030,590,{xaxis:ax({range:[-.17,.335],showticklabels:false}),yaxis:ax({range:[-.215,.19],showticklabels:false}),
+     shapes:[{type:'rect',x0:0,x1:.335,y0:-.215,y1:0,fillcolor:rgba(BLUE,p.b>.02?.07:0),line:{width:0},layer:'below'},{type:'rect',x0:-.17,x1:0,y0:0,y1:.19,fillcolor:rgba(VIO,p.b>.02?.07:0),line:{width:0},layer:'below'},{type:'line',x0:-.17,x1:.335,y0:0,y1:0,line:{color:BLUE,width:3},layer:'below'},{type:'line',x0:0,x1:0,y0:-.215,y1:.19,line:{color:rgba(VIO,p.b>.02?1:0),width:3},layer:'below'}],
+     annotations:[mono(.333,-.013,'<b>more audience →</b>',{xanchor:'right',c:BLUE}),mono(.006,.18,'<b>↑ more acclaim</b>',{xanchor:'left',c:VIO,op:p.b>.97?1:0}),mono(.33,-.203,'sells, but rates lower',{xanchor:'right',c:BLUE,op:p.b>.97?1:0}),mono(-.165,.18,'rates well, draws fewer',{xanchor:'left',c:VIO,op:p.b>.97?1:0}),
+      ...L.filter(d=>d.lab).map(d=>{const[x,y]=pos(d),o=O[d.f],k=p.b<.5&&p.a>0;return note(x,y,`<b>${d.f}</b>`,{bgcolor:'rgba(255,255,255,.75)',borderpad:1,xanchor:o[2],xshift:o[0],yshift:o[1],align:o[2],font:{size:20,color:INK},op:p.b>.97?1:0})}),
+      ...(p.b<.45?[['Famous cast (typical film)',34,'right'],['Horror',34,'center'],['Documentary',34,'center']].map(([n,dy,xa])=>{const d=L.find(q=>q.f===n),[x,y]=pos(d);return note(x,y,`<b>${n}</b>`,{xanchor:xa,yshift:dy,op:p.a>.97&&p.b<.02?1:0,font:{size:20,color:INK}})}):[])]})}});
+  const wf=(id,n,col,nm)=>chart(r.querySelector(id),{t:0},p=>{const I=[...Array(60).keys()];return{data:[{x:I.map(i=>i%20),y:I.map(i=>-Math.floor(i/20)),mode:'markers',marker:{opacity:1,symbol:'square',size:15,color:I.map(i=>i<n*p.t?col:'#E4E4E4')},hoverinfo:'skip'}],layout:lay(400,130,{xaxis:ax({visible:false,range:[-.6,19.6]}),yaxis:ax({visible:false,range:[-2.8,2.6]}),annotations:[note(-.5,1.6,`<b style="color:${col}">${n} of ${nm}’s 60</b> picks were documentaries`,{xanchor:'left',font:{size:20,color:INK}})]})}});
+  const qa=wf('#qa',D.docs.A,BLUE,'A'),qb=wf('#qb',D.docs.B,VIO,'B');
+  return s=>{c.to({a:1,b:s>=1?1:0},1900);qa.to({t:s>=2?1:0},1600);qb.to({t:s>=2?1:0},1600)}}});
+
+/* 6 THE REVEAL MAP */
+const thr=k=>{const v=F.map(d=>d[k]).sort((a,b)=>b-a);return k==='v'?Math.log10(Math.sqrt(v[9]*v[10])):(v[9]+v[10])/2},TV=thr('v'),TQ=thr('q');
+const pick=k=>F.filter(d=>d[k]).sort((a,b)=>a[k]-b[k]);
+const COLS=[['D','Director fame',INK,'hp','popularity','baseline'],['A','A · Audience',BLUE,'hp','popularity','A_ridge'],['B','B · Acclaim',VIO,'hq','quality','B_ridge']];
+const lrow=(d,i,c,hit,show,right)=>`<div class="thin" style="display:flex;align-items:center;gap:12px;height:45px;padding:0 10px;${hit?`background:${rgba(c,.12)};box-shadow:inset 5px 0 0 ${c}`:''}"><span class="mono" style="font-size:15px;width:28px;color:var(--grey)">${i+1}</span><span class="ell" style="flex:1;font-size:22px;${hit?'font-weight:700;':''}${show&&!hit?'color:var(--grey)':''}">${esc(d.t)}</span>${right}</div>`;
+S.push({title:'The 2019 bids',steps:4,n:`ARCHIT. Back to Park City. First, the ten films each approach would bid on in January 2019. CLICK: years later. Every film of 2019 is on this map: further right means more votes, higher means better rated. The shaded zone is the year’s top ten by votes. Director fame’s ten landed ${D.hits.D} inside. CLICK: model A, ${D.hits.A}. CLICK: model B aims for the top band, the ten best rated, and got ${D.hits.B}. A random ten would catch about one. Nobody picked The Farewell, which ended up in both top tens: no method is magic. 2019 was chosen as our example before we saw any results.`,
+ html:()=>chrome('January 2019',[['0-0','Park City, January 2019'],['1','The reveal']],[['0-0','January 2019: the ten films each approach would bid on.'],['1-1',`Years later: director fame found ${D.hits.D} of the ten most-watched films.`],['2-2',`Model A found ${D.hits.A} of the ten most-watched films.`],['3',`Model B found ${D.hits.B} of the ten <span style="white-space:nowrap">best-rated.</span> Nobody found The Farewell.`]],
+  `<div class="stack grow" style="margin-top:20px"><div class="row" data-s="0-0" style="align-items:flex-start">${COLS.map(([k,n,c])=>`<div class="col" style="flex:1;min-width:0"><div class="tile" style="background:${c};padding:12px 18px;flex-direction:row;justify-content:space-between;align-items:baseline"><h2 style="font-size:28px">${n}</h2><span class="mono" style="font-size:15px">its ten bids</span></div>${pick(k).map((d,i)=>lrow(d,i,c,false,false,d.doc||d.deb?`<span class="mono" style="font-size:13px;border:1.5px solid ${RED};color:${RED};border-radius:5px;padding:1px 6px">${d.doc?'doc':'1st film'}</span>`:'')).join('')}</div>`).join('')}</div>
+  <div data-s="1">${plot('p',960,596)}</div>
+  ${COLS.map(([k,n,c,h,o,m],j)=>`<div class="col" data-s="${j+1}${j<2?'-'+(j+1):''}" style="margin-left:1010px;width:462px"><div class="tile" style="background:${c};padding:12px 18px;flex-direction:row;justify-content:space-between;align-items:baseline"><h2 style="font-size:28px">${n}</h2><span class="mono" style="font-size:15px">${k==='B'?'adj. rating':'votes today'}</span></div>${pick(k).map((d,i)=>lrow(d,i,c,d[h],true,`<span class="mono" style="font-size:17px;${d[h]?`font-weight:700;color:${c}`:'color:var(--grey)'}">${k==='B'?d.q.toFixed(2):kf(d.v)}</span>`)).join('')}<div class="mono" style="font-size:17px;font-weight:700;padding:10px 10px 0;color:${c};display:flex;justify-content:space-between"><span>${sum(pick(k).map(d=>+d[h]))} of 10 in the top ten</span><span>score ${sg(R.years[o][m][2])}</span></div></div>`).join('')}</div>`),
+ mount:r=>{const c=chart(r.querySelector('#p'),{t:0,D:0,A:0,B:0,zx:0,zy:0,w:0},p=>{
+   const X=d=>lerp(3.6,Math.log10(d.v),p.t),Y=d=>lerp(6.5,d.q,p.t),hov=d=>`${esc(d.t)}<br>${fmt(d.v)} votes, rated ${d.r.toFixed(1)}`;
+   const on=COLS.map(([k,n,c])=>{const P=pick(k),h=k==='B'?'hq':'hp';return{x:P.map(X),y:P.map(Y),mode:'markers',marker:{opacity:1,size:P.map(d=>(d[h]?30:17)*(.3+.7*p[k])),color:P.map(d=>rgba(c,p[k]*(d[h]?1:.4))),line:{color:rgba(WHITE,p[k]),width:2.5}},visible:p[k]>.02,text:P.map(hov),hovertemplate:'%{text}<extra></extra>'}});
+   const fa=F[FAR];
+   return{key:[p.D>.02,p.A>.02,p.B>.02,p.zx>.5,p.zy>.5,p.w>.02,p.w>.97,p.A>.5].join(),data:[{x:F.map(X),y:F.map(Y),mode:'markers',marker:{opacity:1,size:12,color:'rgba(0,0,0,.22)'},text:F.map(hov),hovertemplate:'%{text}<extra></extra>'},...on,...(p.w>.02?[{x:[X(fa)],y:[Y(fa)],mode:'markers',marker:{opacity:1,size:30*p.w,color:RED,line:{color:WHITE,width:2.5}},hovertemplate:'The Farewell<extra></extra>'}]:[])],
+    layout:lay(960,596,{margin:{l:74,r:6,t:6,b:66},xaxis:ax({range:[1.6,5.3],tickvals:[2,3,4,5],ticktext:['100','1,000','10,000','100,000'],title:{text:'IMDB VOTES',font:{family:MONO,size:15,color:GREY}},showline:true,linecolor:INK,linewidth:2}),yaxis:ax({range:[5.45,8.25],tickvals:[5.5,6,6.5,7,7.5,8],tickformat:'.1f',title:{text:'RATING, ADJUSTED FOR FEW VOTES',font:{family:MONO,size:15,color:GREY}},showgrid:true,gridcolor:'#EAEAEA'}),
+     shapes:[{type:'rect',x0:TV,x1:5.3,y0:5.45,y1:8.25,fillcolor:rgba(p.A>.5?BLUE:INK,p.zx>.5?(p.A>.5?.14:.08):0),line:{width:0},layer:'below'},{type:'rect',x0:1.6,x1:5.3,y0:TQ,y1:8.25,fillcolor:rgba(VIO,p.zy>.5?.12:0),line:{width:0},layer:'below'}],
+     annotations:[mono(5.27,8.2,'<b>Top ten<br>by votes</b>',{xanchor:'right',yanchor:'top',align:'right',op:p.zx>.5?1:0}),mono(1.66,8.2,'<b>Top ten by rating</b>',{xanchor:'left',yanchor:'top',op:p.zy>.5?1:0,c:VIO}),...(p.w>.97?[{x:X(fa),y:Y(fa),text:'<b>The Farewell</b>',showarrow:true,arrowhead:0,arrowcolor:RED,ax:-90,ay:-34,font:{size:22,color:RED}}]:[])]})}});
+  return(s,init)=>c.to({t:s>=1?1:0,D:s===1?1:0,A:s===2?1:0,B:s===3?1:0,zx:s===1||s===2?1:0,zy:s===3?1:0,w:s===3?1:0},s===1?1900:1100)}});
+
+/* ------------------------------------------------ the team deck's slides, read from deck/template.html by build.py */
+const TEAM=(()=>{
+const C={blue:'#2F7FE0',violet:'#9323E8',ink:'#000',red:'#E3432B',green:'#2C7A4B',grey:'#6E6E6E',pink:'#F27BE7'};
+/*TEAM*/
+/* merged: the scenario (team 2) + what she knows (team 3) */
+const know={steps:2,n:`January 2019, Park City. Maya runs acquisitions for a streaming service. 83 films premiere in the six main sections, her budget covers ten serious bids, she has days to decide, and nobody has seen the films. First, what she has on day one, the clues: who directed the film and how their earlier films did; who is in it and how theirs did; runtime, genre, documentary or not; and the section the festival put it in. CLICK. What she cannot know until years later: audience, in blue, and acclaim, in violet, colours we keep all the way through. Audience is IMDb votes on a log scale, compared only within the same festival year. Acclaim is the IMDb rating, pulled toward the average when a film has few votes, so twenty fans can’t crown a film. Clues use only films released before the festival; outcomes are never clues. And one real film to make it concrete: The Farewell.`,draw(s){
+ const rows=[['The director’s track record','earlier films, how many people voted for them, how they rated, or a first feature'],['The cast’s track record','the same, for the top three billed actors'],['The film itself','runtime, genre, documentary or fiction'],['The festival’s own bet','the section it premieres in, such as Premieres or Midnight']],e=R.example;
+ return chrome('The scenario',head('January 2019, Park City','Maya has 83 films, ten bids and days to decide. She has clues, not results.')+
+ `<div class="row grow" style="margin-top:22px;gap:60px"><div class="col" style="flex:1.25"><div class="mono c-red ${rv(0,.2)}" style="font-size:18px;font-weight:700;margin-bottom:6px">Known in January · 35 clues per film</div>
+  ${rows.map(([a,b],i)=>`<div class="hr ${rv(0,.3+i*.12)}" style="padding:10px 0 11px"><h2 style="font-size:29px">${a}</h2><div style="font-size:21px;color:#333;margin-top:2px">${b}</div></div>`).join('')}</div>
+  <div class="col" style="flex:1">${s>=1?`<div class="mono c-red ${rv(1,.05)}" style="font-size:18px;font-weight:700;margin-bottom:6px">Known only years later · her two goals</div>
+  <div class="tile bg-blue ${rv(1,.15)}" style="margin-top:8px;padding:18px 24px"><h2 style="font-size:31px">Audience: people watch it</h2><div style="font-size:21px;margin-top:4px">IMDb votes, on a log scale, compared only with films from the same festival year</div></div>
+  <div class="tile bg-violet ${rv(1,.3)}" style="margin-top:14px;padding:18px 24px"><h2 style="font-size:31px">Acclaim: people rate it highly</h2><div style="font-size:21px;margin-top:4px">IMDb rating, pulled to the average when votes are few: ${R.shrink.v} votes at ${R.shrink.r.toFixed(1)} count as ${R.shrink.s.toFixed(1)}</div></div>
+  <div class="${rv(1,.45)}" style="font-size:20px;margin-top:14px;color:#333"><b>The rule:</b> clues use only films released before the festival. Outcomes are never clues.</div>`:`<div class="${rv(0,.8)}" style="margin-top:34px;border:2px dashed #BDBDBD;border-radius:8px;height:300px;display:flex;align-items:center;justify-content:center;color:#6E6E6E"><span class="mono" style="font-size:20px">The outcomes: not known yet</span></div>`}</div></div>
+ ${s>=1?`<div class="row ${rv(1,.6)}" style="margin-top:14px;gap:0;align-items:stretch"><div class="mono" style="width:190px;background:#000;color:#fff;border-radius:8px 0 0 8px;padding:12px 18px;font-size:16px;font-weight:700;display:flex;flex-direction:column;justify-content:center">For example<br><span style="font-size:22px;color:var(--pink)">${esc(e.t)}</span></div>
+  <div style="flex:1.3;border:2px solid #000;border-left:none;padding:12px 22px;font-size:20px;line-height:1.4"><span class="mono c-red" style="font-size:15px;font-weight:700">Day one</span><br>Director: ${e.dir_n} earlier feature (${esc(e.dir_film)}, ${fmt(e.dir_votes)} votes) · Cast includes ${esc(e.cast_name)} (${esc(e.cast_film)}, ${fmt(e.cast_votes)} votes) · ${e.runtime} min · ${esc(e.section)}</div>
+  <div style="flex:.7;border:2px solid #000;border-left:none;border-radius:0 8px 8px 0;padding:12px 22px;font-size:20px;line-height:1.4"><span class="mono c-red" style="font-size:15px;font-weight:700">Years later</span><br><b>${fmt(e.votes)} votes</b>, ${e.vote_rank}th of ${e.n} that year · <b>rated ${e.rating.toFixed(1)}</b></div></div>`:''}`)}};
+/* merged: the mix (team 12) + what we would tell Maya (team 14) */
+const close={steps:3,n:`Maya’s actual decision. Start with all ten bids on A’s list, maximum audience, then move them to B’s list one at a time and watch each bid trade audience for acclaim. Even the best ten by votes, known in hindsight, closes only ${pc(R.mean.quality.oracle_popularity)} of the rating gap, so no list wins both. CLICK. Seven from A and three from B sits a little ahead of director fame on audience and well ahead on acclaim. We tried these splits after the main results, so this is a guide, not a tested result. CLICK. What we would tell Maya, in three sentences: read the cast, not the director’s name; for acclaim, buy documentaries; set the mix before the festival. Still untackled: prices, real streaming numbers, and the effect of marketing. Then questions.`,draw(s){
+ const m=R.mean,h=['Start with all ten bids on A’s list, then move them to B’s, one at a time.','No ten wins both goals, so Maya should set the mix before she flies in.','No ten wins both goals, so Maya should set the mix before she flies in.'][s];
+ const tiles=[['bg-blue','Wants audience','Bid on A’s ten: the cast is the best day-one clue.'],['bg-violet','Wants acclaim','Bid on documentaries by well-rated directors.'],['bg-green','Wants both','7 from A + 3 from B: a little ahead of fame on audience, well ahead on acclaim.']];
+ const it=[['Read the cast, not the director’s name.',`For audience: model ${pc(m.popularity.A_ridge)} vs director fame ${pc(m.popularity.baseline)}, ahead every year. A cast-fame rule alone gets ${pc(R.extra.cast_fame.p)}.`,C.blue],['For acclaim, buy documentaries.',`A one-line rule (${pc(m.quality.rule_doc_quality)}) does as well as a model (${pc(m.quality.B_ridge)}).`,C.violet],['Set the mix before the festival.','No ten wins both; 7 from A and 3 from B is a sensible split.',C.green]];
+ return chrome('Her decision',head('Maya’s decision',h,s===2?9:s).replace('<h1 class="','<h1 '+(s>=2?'style="max-width:860px;font-size:46px" ':'')+'class="')+
+ `<div class="row grow" style="margin-top:20px;gap:50px">${plot('mix',860,560)}
+ <div class="col" style="flex:1;gap:14px;justify-content:center">${s===1?`<div class="mono ${rv(1,.6)}" style="font-size:17px;font-weight:700">If the service…</div>${tiles.map(([bg,hh,t],i)=>`<div class="tile ${bg} ${rv(1,.75+i*.15)}" style="padding:18px 22px"><h2 style="font-size:29px">${hh}</h2><div style="font-size:22px;margin-top:6px">${t}</div></div>`).join('')}`:''}</div></div>`)+
+ (s>=2?`<div class="panel now"><div class="mono" style="font-size:19px;font-weight:700;color:var(--pink);margin-bottom:18px">What we would tell Maya</div>
+ ${it.map(([hh,t,c],i)=>`<div class="${rv(2,.5+i*.25)}" style="border-top:2px solid #fff;padding:18px 0 20px;display:flex;gap:20px;align-items:baseline"><span style="width:18px;height:18px;border-radius:4px;background:${c};flex:none"></span><div><div style="font-weight:800;font-size:37px;letter-spacing:-1px;line-height:1.08">${hh}</div><div style="font-size:21px;margin-top:6px;color:#ddd">${t}</div></div></div>`).join('')}
+ <div class="grow"></div><div class="mono ${rv(2,1.3)}" style="font-size:15px;color:#ccc;line-height:1.5">Still untackled: what each film costs, real streaming numbers, and how much marketing made the winners.</div>
+ <div class="${rv(2,1.5)}" style="margin-top:18px"><span class="btn" style="background:var(--pink);color:#000;font-size:26px;padding:12px 26px">Questions?</span></div></div>`:'')}};
+return{team:TS,know,close}})();
+
+/* ------------------------------------------------ running order, speakers */
+const says=(q,who,title)=>({...q,title,n:who+'. '+q.n.replace(/^(PRAGYA|ARCHIT|NEETI)\. /,'').replace(/Click (one|two)[:,]/g,'Click $1:')});
+{const[machine,models,bids]=S.splice(0),T=TEAM.team;
+S.push(says(T.title,'PRAGYA','Title'),says(TEAM.know,'PRAGYA','What Maya knows'),says(T.fame,'NEETI','Her first instinct'),machine,models,bids,says(T.result,'ARCHIT','The result'),says(T.rules,'ARCHIT','Simpler rules'),says(T.sure,'PRAGYA','How sure can she be?'),says(TEAM.close,'PRAGYA','The mix, and what we would tell Maya'));
+if(S.length!==TOTAL)throw Error('expected '+TOTAL+' slides')}
+
+/* ------------------------------------------------ window, navigation, slideshow */
+const $=id=>document.getElementById(id),stage=$('stage'),notes=$('notes'),side=$('side');
+let i=-1,s=0,api=null,root=null,pw=null,t0=null;
+function build(k,st=0,mode='enter'){const q=S[k],el=document.createElement('div');CUR=k+1;STEP=mode==='step'?st:-1;
+ el.className='slide'+(q.dark||q.cls==='dark'?' dark':'')+(q.html?' mine':'')+(mode==='step'?' still':'')+(mode==='enter'?' fresh':'');
+ el.innerHTML=q.draw?q.draw(st):q.html();el.querySelectorAll('[data-d]').forEach(n=>n.style.setProperty('--d',n.dataset.d+'s'));return el}
+/* the team deck's charts: state 0 is the entrance, click k shows state k+1; forward moves animate */
+const cp=o=>JSON.parse(JSON.stringify(o));let timers=[];
+function teamPlots(el,st,from,delay){el.querySelectorAll('.plot[data-fig]').forEach(p=>{const G=FIG[p.dataset.fig],N=G.states.length,to=Math.min(st+1,N-1),cfg={staticPlot:true,displayModeBar:false},T=cp(G.states[to]);
+ if(STILL||from===null||Math.min(from,N-1)===to){Plotly.newPlot(p,T.data,T.layout,cfg);return}
+ const a=cp(G.states[Math.min(from,N-1)]);Plotly.newPlot(p,a.data,a.layout,cfg);
+ timers.push(setTimeout(()=>Plotly.animate(p,{data:cp(T.data)},{transition:{duration:900,easing:'cubic-in-out'},frame:{duration:900,redraw:false}}).then(()=>p.isConnected&&Plotly.react(p,T.data,T.layout,cfg)).catch(()=>{}),delay))})}
+function teamCount(el,delay){if(STILL)return;el.querySelectorAll('[data-count]').forEach(n=>{const v=+n.dataset.count,suf=n.dataset.suf||'';if(!(v>0))return;n.textContent='0'+suf;timers.push(setTimeout(()=>run(900,k=>n.textContent=fmt(v*(1-Math.pow(1-k,3)))+suf),delay*1000))})}
+function fit(){const P=document.body.classList.contains('present'),x=P?0:224,y=P?0:56,w=innerWidth-x,h=innerHeight-y-(P?0:132),pad=P?0:22,k=Math.min((w-2*pad)/1600,(h-2*pad)/900);stage.style.left=x+(w-1600*k)/2+'px';stage.style.top=y+(h-900*k)/2+'px';stage.style.transform=`scale(${k})`}
+function purge(el){el.querySelectorAll('.plot').forEach(p=>{try{Plotly.purge(p)}catch{}});el.remove()}
+function go(ni,ns,fresh){
+ ni=Math.max(0,Math.min(S.length-1,ni));ns=Math.max(0,Math.min(S[ni].steps||1,ns+1)-1);
+ timers.forEach(clearTimeout);timers=[];
+ const same=ni===i&&!fresh,fwd=ni>i||(ni===i&&ns>s)||!!fresh,q=S[ni],old=root;
+ if(same&&!q.draw){s=ns;reveal(root,s);api(s,false)}
+ else{live.forEach(h=>h.stop());live=[];const from=s;
+  [...stage.children].forEach(o=>{if(o!==old)purge(o)});
+  const el=build(ni,ns,same?'step':'enter');
+  if(old){if(!STILL&&!same&&!fresh){old.classList.remove('in-r','in-l');old.classList.add(fwd?'out-l':'out-r');el.classList.add(fwd?'in-r':'in-l');setTimeout(()=>purge(old),650)}else purge(old)}
+  i=ni;s=ns;root=el;stage.appendChild(el);
+  if(q.draw){api=null;const base=same?0:(old&&!STILL?550:250);teamPlots(el,ns,!fwd?null:(same?from+1:ns),base);teamCount(el,same?0:.6)}
+  else{reveal(el,s);api=q.mount(el);const start=()=>root===el&&api(s,true);if(STILL||!old||fresh)start();else timers.push(setTimeout(start,450))}}
+ notes.textContent=S[i].n;[...side.children].forEach((t,k)=>t.classList.toggle('on',k===i));side.children[i]&&!document.body.classList.contains('present')&&side.children[i].scrollIntoView({block:'nearest'});
+ history.replaceState(null,'',location.pathname+location.search+'#'+(i+1)+(s?'.'+s:''));syncP()}
+const stepsOf=k=>S[k].steps||1;
+const next=()=>s<stepsOf(i)-1?go(i,s+1):i<S.length-1&&go(i+1,0),prev=()=>s>0?go(i,s-1):i>0&&go(i-1,stepsOf(i-1)-1);
+function present(from){document.body.classList.add('present');t0=Date.now();fit();go(from,0,true);document.documentElement.requestFullscreen?.().then(fit).catch(()=>{})}
+function stopShow(){document.body.classList.remove('present','idle');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});fit()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))stopShow();fit()});
+function keys(e){const k=e.key,P=document.body.classList.contains('present');
+ if(k==='F5'){e.preventDefault();present(e.shiftKey?i:0)}else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' '))return;e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}else if(k==='r'||k==='R'){if(!e.ctrlKey&&!e.metaKey)go(i,s,true)}else if(k==='f'||k==='F')present(i);else if(k==='Home')go(0,0);else if(k==='End')go(S.length-1,0);else if(k==='Escape'&&P)stopShow()}
+function presenter(){pw=window.open('','tenbids_presenter','width=920,height=640');if(!pw)return;pw.document.write(`<title>Presenter view</title><style>body{font:22px/1.5 Arial,sans-serif;margin:0;padding:24px 30px;background:#111;color:#fff}h1{font-size:28px;margin:0}#m{color:#F27BE7;font-size:20px}#n{margin-top:18px;white-space:pre-wrap}#x{color:#aaa;margin-top:22px;font-size:19px}</style><div id="m"></div><h1 id="h"></h1><div id="n"></div><div id="x"></div>`);pw.document.close();pw.addEventListener('keydown',keys);syncP()}
+function syncP(){if(!pw||pw.closed)return;const d=pw.document,q=id=>d.getElementById(id);q('h').textContent=S[i].title;q('n').textContent=S[i].n;q('x').textContent=i<S.length-1?'Next: '+S[i+1].title:'Last slide';tick()}
+function tick(){if(!pw||pw.closed)return;const q=t0?Math.floor((Date.now()-t0)/1000):0;pw.document.getElementById('m').textContent=`Slide ${i+1} of ${S.length}, click ${s+1} of ${stepsOf(i)}   ${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`}
+setInterval(tick,1000);
+async function thumbs(){for(let k=0;k<S.length;k++){await new Promise(r=>setTimeout(r,60));const q=STILL;STILL=true;const b=side.children[k],n=stepsOf(k)-1,el=build(k,n,'thumb');b.appendChild(el);const L=live;live=[];if(S[k].draw)teamPlots(el,n,null,0);else{reveal(el,n);S[k].mount(el)(n,true)}live=L;STILL=q}CUR=i+1}
+document.fonts.ready.then(()=>Promise.all(['800 54px Archivo','400 20px Archivo','700 17px Mono','400 17px Mono'].map(f=>document.fonts.load(f)))).then(()=>{
+ if(PRINT){document.body.classList.add('print');S.forEach((q,k)=>{const n=stepsOf(k)-1,el=build(k,n,'print');stage.appendChild(el);if(q.draw)teamPlots(el,n,null,0);else{reveal(el,n);q.mount(el)(n,true)}});return}
+ if(STILL)document.body.classList.add('still');
+ S.forEach((q,k)=>{const b=document.createElement('button');b.className='thumb';b.title=q.title;b.innerHTML=`<em>${k+1}</em>`;b.onclick=()=>{go(k,0);b.blur()};side.appendChild(b)});
+ fit();addEventListener('resize',fit);addEventListener('keydown',keys);
+ $('bs').onclick=e=>{e.target.blur();present(0)};$('bh').onclick=e=>{e.target.blur();present(i)};$('bp').onclick=e=>{e.target.blur();presenter()};
+ let dx=0,dy=0,inS=false,idle;addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY;inS=stage.contains(e.target)||(document.body.classList.contains('present')&&e.target===document.body)||e.target===document.documentElement},true);
+ addEventListener('pointerup',e=>{if(inS&&e.button===0&&Math.hypot(e.clientX-dx,e.clientY-dy)<6)next();inS=false},true);
+ addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.contains('present')&&document.body.classList.add('idle'),2000)});
+ const[a,b]=location.hash.slice(1).split('.').map(Number);go((a||1)-1,b||0);if(!Q.has('nothumbs'))setTimeout(thumbs,300)});
+</script></body></html>
