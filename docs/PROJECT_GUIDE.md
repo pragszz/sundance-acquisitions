@@ -26,16 +26,39 @@ director fame in every one of the six years (it closes 70% of the gap to the bes
 No single list wins both goals, so the team should decide its mix first; 7 bids from A and 3 from B
 is a reasonable compromise.
 
-## Who presents what
+## The current deck: "Ten Bids in Park City"
 
-| Slides | Presenter | Part of the story |
-|---|---|---|
-| 1–4 | Pragya | The decision, why the obvious rule fails, the data |
-| 5–9 | Archit | The method, the answer, the main result, the 2019 example, why the lists differ |
-| 10–14 | Neeti | Simple rules, the decision for the team, robustness, limits, recommendation |
+The deck (`deck/sundance.html`) tells the project as one story: **Maya**, head of acquisitions at a
+streaming service, at Sundance in **January 2019**, with 83 films and ten bids. Maya is a stand-in; every
+film and number is real. Charts are Plotly (`deck/charts.py`), one per slide where a chart proves the
+headline. The detail for each slide is in the sections below; this table maps them.
 
-Twelve minutes for 14 slides is about 50 seconds each. Slides 1 and 2 can be quick; slides 6, 7, 8 and
-11 deserve the most time.
+| # | Slide headline | Presenter | Chart | Detail in this guide |
+|---|---|---|---|---|
+| 1 | Ten Bids in Park City | Pragya | — | The project in one paragraph |
+| 2 | January 2019, Park City. Maya runs acquisitions for a streaming service. | Pragya | — | Slide 2 · The decision |
+| 3 | On day one Maya has clues, not results (with *The Farewell* as the example) | Pragya | — | Slide 5 · clues; Appendix B · outcomes |
+| 4 | To replay her job, we rebuilt nine Sundance festivals from public data | Pragya | — | Slide 4 · The data |
+| 5 | Bid on famous directors? It catches only 4 of 2019's ten biggest films | Pragya | 2019 films by director fame, top ten in red | Slide 3 · Why the obvious rule fails |
+| 6 | Let past festivals do the scoring: learn, rehearse, then bid | Archit | — | Slide 5 · The method (training, validation, test) |
+| 7 | Same clues, different goals: A learned that casts sell, B that documentaries rate well | Archit | What each model learned | Slide 9 · Why the lists differ |
+| 8 | January 2019: the ten each would bid on → the reveal | Archit | — (lists) | Slide 8 · Example, 2019 |
+| 9 | One festival could be luck, so we replayed Maya's January six times | Archit | — (walk-forward grid) | Slide 5 · The test; Appendix E |
+| 10 | In all six Januaries, each model beat director fame on its own goal | Archit | Year-by-year dumbbells | Slide 7 · Result 1 |
+| 11 | For audience, the cast does most of the work. For acclaim, a one-line rule is enough | Neeti | Models vs simple rules | Slide 10 · Simple rules (+ cast-fame rule below) |
+| 12 | No ten wins both goals, so she should set the mix before she flies in | Neeti | The bid mix | Slide 11 · The decision |
+| 13 | The pattern holds under every check we tried, but votes are not views | Neeti | — | Slides 12–13 · Robustness and limits |
+| 14 | What we would tell Maya | Neeti | — | Slide 14 · Recommendation |
+
+The sections below are numbered by the earlier version of the deck; use the table to find each one.
+
+**New since the earlier version: the cast-fame rule.** Ranking films simply by the cast's best earlier
+film closes **61%** of the audience gap (director fame 44%, model A 70%). Model A beats this rule in 4 of
+6 years. So the cast does most of the work; the model adds a modest edge on top. A "longest runtime" rule
+closes 32% of the acclaim gap. Both are on slide 11 of the current deck.
+
+Twelve minutes for 14 slides is about 50 seconds each. Slides 1 and 2 can be quick; slides 5, 8, 10 and
+12 deserve the most time.
 
 ## Four terms to use the same way
 

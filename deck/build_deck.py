@@ -2,7 +2,8 @@
 and results/ (run scripts/run_models.py and scripts/evaluate.py first).
 
 Every number on the slides is computed here, so the deck cannot drift from the data.
-Slides and design: deck/template.html. Fonts (SIL Open Font License): Archivo, Space Mono.
+Slides and design: deck/template.html. Charts: deck/charts.py (Plotly, embedded so the deck works
+offline). Fonts (SIL Open Font License): Archivo, Space Mono.
 Usage: python deck/build_deck.py      then open deck/sundance.html (arrows / click; N = notes, F = full screen)
 PDF:   open deck/sundance.html?print in Chrome and print, or use headless Chrome --print-to-pdf.
 """
@@ -21,6 +22,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(HERE))
 import evaluate as ev  # noqa: E402
 
 N_PAIRS = 4000
@@ -221,8 +223,39 @@ def results_facts():
     lo = core[core.num_votes < 50].sort_values("avg_rating", ascending=False).iloc[0]
     picks = pred[pred.picked].merge(core[["film_id", "is_doc"]], on="film_id")
     doc_share = {a: float(v) for a, v in picks.groupby("approach").is_doc.mean().items()}
+
+    # extra one-line rules, scored exactly like the main results (fixed random tie-break)
+    tie = pd.Series(np.random.RandomState(0).rand(len(core)), index=core.index)
+    extra_rules = {"cast_fame": ["cast_max_votes", "dir_max_votes"], "runtime": ["runtime"]}
+    extra = {}
+    for name, keys in extra_rules.items():
+        gp, gq, beat = [], [], 0
+        for y in ev.TEST_YEARS:
+            F = core[core.fest_year == y].assign(_t=tie)
+            ids = F.sort_values(keys + ["_t"], ascending=[False] * len(keys) + [True]).head(ev.K).film_id
+            gp.append(ev.year_metrics(F, ids, ev.TARGET_A)["gap_closed"])
+            gq.append(ev.year_metrics(F, ids, ev.TARGET_B)["gap_closed"])
+            beat += int(gap["popularity"].loc[y, "A_ridge"] > gp[-1])
+        extra[name] = {"p": float(np.mean(gp)), "q": float(np.mean(gq)), "A_wins": beat}
+    assert extra["cast_fame"]["p"] < mean["popularity"]["A_ridge"]
+
+    # one concrete film for the "clues vs outcomes" slide
+    F19 = core[core.fest_year == SHOWCASE_YEAR]
+    ex = F19[F19.title == "The Farewell"].iloc[0]
+    pc_ = pd.read_csv(ROOT / "data" / "prior_credits.csv")
+    mine = pc_[(pc_.film_id == ex.film_id) & (pc_.titleType == "movie")]
+    cast_best = mine[mine.role == "cast"].sort_values("votes", ascending=False).iloc[0]
+    dir_best = mine[mine.role == "director"].sort_values("votes", ascending=False).iloc[0]
+    example = {"t": ex.title, "section": ex.section, "runtime": int(ex.runtime),
+               "dir_n": int(ex.dir_n_prior), "dir_votes": int(ex.dir_max_votes), "dir_film": dir_best.prior_title,
+               "cast_votes": int(ex.cast_max_votes), "cast_film": cast_best.prior_title, "cast_name": cast_best.primaryName,
+               "votes": int(ex.num_votes), "rating": float(ex.avg_rating),
+               "vote_rank": int((F19.num_votes > ex.num_votes).sum() + 1), "n": len(F19)}
+    tuned = pd.read_csv(R / "tuning.csv")
+    alpha19 = json.loads(tuned[(tuned.test_year == SHOWCASE_YEAR) & (tuned.approach == "A_ridge")].chosen_params.iloc[0])["alpha"]
     return {
-        "doc_share": doc_share,
+        "example": example, "alpha19": alpha19,
+        "doc_share": doc_share, "extra": extra,
         "mean": mean, "hit": hit, "rand_hit": rand_hit,
         "years": {o: {a: [float(gap[o].loc[y, a]) for y in ev.TEST_YEARS]
                       for a in ["baseline", "A_ridge", "B_ridge"]} for o in gap},
@@ -243,14 +276,33 @@ def results_facts():
     }
 
 
+def figures(res):
+    """Plotly figures (deck/charts.py), each proving one slide's headline."""
+    import charts
+    films = ev.load_analysis()
+    core = films[films.in_core]
+    coef = pd.read_csv(ROOT / "results" / "coefficients.csv")
+    fame, hits = charts.fame(core, SHOWCASE_YEAR)
+    figs = {"fame": fame, "learned": charts.learned(coef), "years": charts.years(res, ev.TEST_YEARS),
+            "rules": charts.rules(res), "mix": charts.mix(res)}
+    return figs, hits
+
+
 def main():
-    data = json.dumps({**facts(), "res": results_facts()}, ensure_ascii=False).replace("</", "<\\/")
+    from plotly.offline import get_plotlyjs
+    res = results_facts()
+    figs, fame_hits = figures(res)
+    assert fame_hits == sum(d["hp"] for d in res["show"]["lists"]["baseline"])  # chart agrees with the list
+    data = json.dumps({**facts(), "res": res, "fame_hits": fame_hits}, ensure_ascii=False).replace("</", "<\\/")
+    figjson = json.dumps(figs, ensure_ascii=False).replace("</", "<\\/")
     html = (HERE / "template.html").read_text(encoding="utf-8")
     for token, name in (("%%ARCHIVO%%", "archivo.woff2"), ("%%MONO400%%", "space-mono-400.woff2"),
                         ("%%MONO700%%", "space-mono-700.woff2")):
         html = html.replace(token, base64.b64encode((HERE / "fonts" / name).read_bytes()).decode())
+    html = html.replace("/*DATA*/", data).replace("/*FIGS*/", figjson)
+    html = html.replace("%%PLOTLYJS%%", get_plotlyjs().replace("</script", "<\\/script"))
     out = HERE / "sundance.html"
-    out.write_text(html.replace("/*DATA*/", data), encoding="utf-8", newline="\n")
+    out.write_text(html, encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.0f} KB)")
 
 
