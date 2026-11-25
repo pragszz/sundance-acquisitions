@@ -36,7 +36,9 @@ bid would cause, so a high prediction is not evidence that buying it would add v
 **1.4 Why shrink the rating, and why 1,000?** *Owner: Archit. Backup: Pragya.*
 Ratings from few votes are noisy: 24% of core films have under 1,000 votes. m = 1,000 was fixed in
 advance. As a check on the outcome itself, the hindsight best ten share 52 of 60 films with
-m = 250 and 50 of 60 with m = 4,000. Whether B's picks change is R3. `[RESULT]`
+m = 250 and 50 of 60 with m = 4,000. R3: retrained on either, B keeps 9 of its 10 picks on
+average, and still beats director fame in all six years (gap closed 0.54 with m = 250, 0.37 with
+m = 4,000, against 0.47 at m = 1,000).
 
 **1.5 Is your quality measure really separate from popularity?** *Owner: Neeti. Backup: Archit.*
 Not fully. Shrinkage pulls low-vote films to the middle, so 3-6 of each year's best ten by quality
@@ -48,7 +50,10 @@ gap, and a perfect quality list 58% of the votes gap.
 **2.1 How far does a simple rule get you?** *Owner: Archit. Backup: Neeti.*
 We test three: director fame (the baseline), Premieres first, and best-rated documentary directors.
 In 2018 the baseline got 3 of the ten most voted, against about 1.2 for random picks. Premieres held
-27 of the 60 top films by votes, so that rule is a serious rival. `[RESULT: all six years]`
+27 of the 60 top films by votes, so that rule is a serious rival. Over all six years, on votes:
+director fame closes 0.44 of the gap, Premieres-first 0.38, A 0.70, and A beat both rules in all six
+years. On rating: the documentary rule closes 0.49 and B 0.47; B beat it in only 2 of 6 years. So a
+simple rule does about as well for acclaim, but not for audience.
 
 **2.2 Why director fame as the baseline?** *Owner: Archit. Backup: Neeti.*
 It is what a buyer could do without a model, it needs no training, and it is stronger than random,
@@ -56,17 +61,24 @@ which the brief asks for. Its ceiling is that it never picks a first-time featur
 24 of the 60 most-voted films.
 
 **2.3 What do the models add, and how do you show it?** *Owner: Neeti. Backup: Archit.*
-Gap closed against the baseline, per year and on average, with wins out of six. `[RESULT]`
+Gap closed against the baseline, per year and on average, with wins out of six. A: 0.70 vs 0.44 on
+votes, ahead in all six years; 43% of its picks were truly top ten by votes, against 25% for the
+baseline and 13% for random. B: 0.47 vs −0.27 on rating, ahead in all six years; 32% of its picks
+truly top ten by rating, against 12% and 13%. Six wins in six would happen by chance about 1 time in 64.
 If the models do not clearly beat it, we say so: the brief grades the evaluation, not the win.
 
 **2.4 Isn't B just picking documentaries, and A fiction?** *Owner: Neeti. Backup: Archit.*
 Possibly in large part. Documentaries are 4 of the 60 best films on votes and 34 of the 60 on
 quality, from a pool that is 33-45% documentary by year. `is_doc` is a model input.
-The check is the share of documentaries in each list, and `rule_doc_quality`. `[RESULT]`
+The check is the share of documentaries in each list, and `rule_doc_quality`. Yes, largely: 92% of
+B's picks are documentaries, 0% of A's and 15% of the baseline's. The documentary rule closes as much
+of the rating gap as B (0.49 vs 0.47), so B mostly learned "documentary, and a longer film". We say
+this on the "simple rule" slide rather than wait to be asked.
 
 **2.5 Why ridge?** *Owner: Archit. Backup: Pragya.*
 247-642 training films and 35 related features: a simple, stable model whose coefficients can be
-read. Boosted trees are the check on whether flexibility helps. `[RESULT]`
+read. Boosted trees are the check on whether flexibility helps. They didn't: 0.65 vs ridge's 0.70 on
+votes (ridge ahead in 3 of 6 years), 0.38 vs 0.47 on rating (ridge ahead in 5 of 6).
 
 ## 3. What was known at the decision date? Could the data change the conclusion?
 
@@ -93,7 +105,8 @@ an interval alone.
 
 **3.5 Would other test years change the answer?** *Owner: Neeti. Backup: Pragya.*
 Perhaps. 2021-22 were online, with 59 and 64 films against 83-86, so random hits ten more often
-(16-17% against 12%). R1 drops them. `[RESULT]`
+(16-17% against 12%). R1 drops them: on the four in-person years A closes 0.66 vs 0.50 for director
+fame on votes, and B 0.40 vs −0.33 on rating. Each still wins all four years on its own goal.
 
 **3.6 How do you know the films match the right IMDb page?** *Owner: Pragya. Backup: Archit.*
 All 841 matched with no duplicate IDs: 759 through Wikidata, 78 by title or director, 4 by hand. The
@@ -103,7 +116,8 @@ Five TV titles were excluded.
 
 **3.7 Which films never got a chance?** *Owner: Pragya. Backup: Neeti.*
 2012-13 (no line-ups on Wikipedia), and NEXT and Doc Premieres, which are listed unevenly. R2 adds
-those two sections. `[RESULT]`
+those two sections: A 0.73 vs 0.43 on votes, B 0.50 vs −0.22 on rating, both ahead in all six years.
+A keeps about 9 of its 10 picks; B about 6, because NEXT and Doc Premieres add documentaries.
 
 ## 4. Where does it work, and where might it only look useful?
 
@@ -120,8 +134,11 @@ They should. It ranks before screenings, to decide where to spend attention. It 
 the film is good.
 
 **4.4 Which list should the service use?** *Owner: Neeti. Backup: Archit.*
-The brief asks for no recommendation, and we make none. It depends on whether they want an audience
-or acclaim, and on price, which we can't see.
+The brief asks for no recommendation, so we give a guide, not a verdict: it depends on whether they
+want an audience (A's list) or acclaim (documentaries; the simple rule does as well as B), and on
+price, which we can't see. The "mix" slide shows every split of the ten bids; 7 from A and 3 from B
+is a little ahead of director fame on votes (0.48 vs 0.44) and well ahead on rating (0.00 vs −0.27).
+We checked the splits after the main results, so they are a suggestion, not a tested result.
 
 **4.5 What would you do next?** *Owner: Pragya. Backup: Neeti.*
 Snapshot IMDb each January to remove the leak, add sale prices where public, and compare separate
@@ -129,5 +146,6 @@ fiction and documentary lists.
 
 ---
 
-## Not answerable yet
-Everything marked `[RESULT]`: 1.4, 2.1, 2.3, 2.4, 2.5, 3.5, 3.7.
+## Results filled in
+All `[RESULT]` answers now come from `results/` (main run, R1-R3). Numbers are gap closed, mean of
+the test years, unless stated.

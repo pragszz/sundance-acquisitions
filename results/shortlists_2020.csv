@@ -1,0 +1,31 @@
+test_year,approach,rank,film_id,title,section,is_doc,dir_debut,num_votes,avg_rating,hit_popularity,hit_quality
+2020,baseline,1,2020_prem_08,Herself,Premieres,0,0,5456,7.0,False,False
+2020,baseline,2,2020_prem_02,Downhill,Premieres,0,0,16368,4.9,False,False
+2020,baseline,3,2020_mid_08,The Night House,Midnight,0,0,81440,6.4,True,False
+2020,baseline,4,2020_prem_07,The Glorias,Premieres,0,0,4294,6.1,False,False
+2020,baseline,5,2020_prem_20,Wendy,Premieres,0,0,4012,5.7,False,False
+2020,baseline,6,2020_prem_14,The Nest,Premieres,0,0,21066,6.2,False,False
+2020,baseline,7,2020_prem_12,The Last Thing He Wanted,Premieres,0,0,17799,4.4,False,False
+2020,baseline,8,2020_mid_06,Run Sweetheart Run,Midnight,0,0,9689,5.5,False,False
+2020,baseline,9,2020_prem_06,Four Good Days,Premieres,0,0,16454,6.6,False,False
+2020,baseline,10,2020_prem_10,Kajillionaire,Premieres,0,0,24407,6.4,False,False
+2020,A_ridge,1,2020_mid_08,The Night House,Midnight,0,0,81440,6.4,True,False
+2020,A_ridge,2,2020_prem_07,The Glorias,Premieres,0,0,4294,6.1,False,False
+2020,A_ridge,3,2020_prem_12,The Last Thing He Wanted,Premieres,0,0,17799,4.4,False,False
+2020,A_ridge,4,2020_prem_10,Kajillionaire,Premieres,0,0,24407,6.4,False,False
+2020,A_ridge,5,2020_prem_14,The Nest,Premieres,0,0,21066,6.2,False,False
+2020,A_ridge,6,2020_prem_21,Worth,Premieres,0,0,21380,6.8,False,False
+2020,A_ridge,7,2020_prem_15,Promising Young Woman,Premieres,0,1,262111,7.5,True,True
+2020,A_ridge,8,2020_mid_06,Run Sweetheart Run,Midnight,0,0,9689,5.5,False,False
+2020,A_ridge,9,2020_mid_04,Impetigore,Midnight,0,0,9590,6.5,False,False
+2020,A_ridge,10,2020_prem_09,Horse Girl,Premieres,0,0,22259,6.0,False,False
+2020,B_ridge,1,2020_usdoc_06,Crip Camp,US Documentary,1,0,8883,7.7,False,True
+2020,B_ridge,2,2020_usdoc_11,Spaceship Earth,US Documentary,1,0,2346,6.4,False,False
+2020,B_ridge,3,2020_usdoc_15,Welcome to Chechnya,US Documentary,1,0,3431,7.9,False,True
+2020,B_ridge,4,2020_usdoc_01,Be Water,US Documentary,1,0,2397,7.3,False,False
+2020,B_ridge,5,2020_prem_07,The Glorias,Premieres,0,0,4294,6.1,False,False
+2020,B_ridge,6,2020_usdoc_16,Whirlybird,US Documentary,1,1,341,7.0,False,False
+2020,B_ridge,7,2020_wdoc_03,Epicentro,World Documentary,1,0,319,6.8,False,False
+2020,B_ridge,8,2020_usdoc_10,Mucho Mucho Amor,US Documentary,1,0,3641,7.3,False,False
+2020,B_ridge,9,2020_usdoc_03,Boys State,US Documentary,1,0,6272,7.5,False,True
+2020,B_ridge,10,2020_wdoc_08,The Painter and the Thief,World Documentary,1,0,4693,7.5,False,False

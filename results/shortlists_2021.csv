@@ -1,0 +1,31 @@
+test_year,approach,rank,film_id,title,section,is_doc,dir_debut,num_votes,avg_rating,hit_popularity,hit_quality
+2021,baseline,1,2021_prem_14,The Sparks Brothers,Premieres,1,0,6688,7.7,False,True
+2021,baseline,2,2021_prem_03,The Cursed,Premieres,0,0,23440,6.2,True,False
+2021,baseline,3,2021_prem_05,In the Earth,Premieres,0,0,13726,5.1,False,False
+2021,baseline,4,2021_wdram_07,One for the Road,World Dramatic,0,0,1493,7.2,False,False
+2021,baseline,5,2021_prem_13,Prisoners of the Ghostland,Premieres,0,0,16026,4.2,True,False
+2021,baseline,6,2021_mid_03,A Glitch in the Matrix,Midnight,1,0,2412,5.3,False,False
+2021,baseline,7,2021_usdram_01,CODA,US Dramatic,0,0,235073,8.0,True,True
+2021,baseline,8,2021_prem_04,How It Ends,Premieres,0,0,5238,5.4,False,False
+2021,baseline,9,2021_prem_11,My Name Is Pauli Murray,Premieres,1,0,565,7.1,False,False
+2021,baseline,10,2021_prem_02,Bring Your Own Brigade,Premieres,1,0,403,7.2,False,False
+2021,A_ridge,1,2021_prem_03,The Cursed,Premieres,0,0,23440,6.2,True,False
+2021,A_ridge,2,2021_prem_05,In the Earth,Premieres,0,0,13726,5.1,False,False
+2021,A_ridge,3,2021_prem_07,Judas and the Black Messiah,Premieres,0,0,116714,7.4,True,True
+2021,A_ridge,4,2021_prem_13,Prisoners of the Ghostland,Premieres,0,0,16026,4.2,True,False
+2021,A_ridge,5,2021_mid_04,Coming Home in the Dark,Midnight,0,1,9459,5.7,False,False
+2021,A_ridge,6,2021_usdram_04,John and the Hole,US Dramatic,0,1,7112,5.1,False,False
+2021,A_ridge,7,2021_mid_01,Censor,Midnight,0,1,24176,5.9,True,False
+2021,A_ridge,8,2021_usdram_01,CODA,US Dramatic,0,0,235073,8.0,True,True
+2021,A_ridge,9,2021_usdram_10,Wild Indian,US Dramatic,0,1,1890,5.8,False,False
+2021,A_ridge,10,2021_usdram_07,Passing,US Dramatic,0,1,17991,6.6,True,False
+2021,B_ridge,1,2021_prem_14,The Sparks Brothers,Premieres,1,0,6688,7.7,False,True
+2021,B_ridge,2,2021_usdoc_08,Summer of Soul,US Documentary,1,1,15564,8.0,False,True
+2021,B_ridge,3,2021_wdoc_01,Faya Dayi,World Documentary,1,1,821,6.8,False,False
+2021,B_ridge,4,2021_prem_02,Bring Your Own Brigade,Premieres,1,0,403,7.2,False,False
+2021,B_ridge,5,2021_prem_15,Street Gang: How We Got to Sesame Street,Premieres,1,0,1538,8.0,False,True
+2021,B_ridge,6,2021_usdoc_02,"All Light, Everywhere",US Documentary,1,0,982,6.8,False,False
+2021,B_ridge,7,2021_wdoc_06,President,World Documentary,1,0,481,7.7,False,False
+2021,B_ridge,8,2021_prem_06,In the Same Breath,Premieres,1,0,2007,7.5,False,True
+2021,B_ridge,9,2021_usdoc_06,Rebel Hearts,US Documentary,1,0,185,6.8,False,False
+2021,B_ridge,10,2021_prem_01,Amy Tan: Unintended Memoir,Premieres,1,0,403,7.8,False,False

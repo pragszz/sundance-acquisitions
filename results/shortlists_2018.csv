@@ -1,0 +1,31 @@
+test_year,approach,rank,film_id,title,section,is_doc,dir_debut,num_votes,avg_rating,hit_popularity,hit_quality
+2018,baseline,1,2018_prem_06,"Don't Worry, He Won't Get Far on Foot",Premieres,0,0,33717,6.8,False,False
+2018,baseline,2,2018_prem_17,Tully,Premieres,0,0,67295,6.9,True,False
+2018,baseline,3,2018_prem_01,Beirut,Premieres,0,0,27417,6.5,False,False
+2018,baseline,4,2018_prem_07,A Futile and Stupid Gesture,Premieres,0,0,19135,6.7,False,False
+2018,baseline,5,2018_prem_12,Leave No Trace,Premieres,0,0,71259,7.1,True,False
+2018,baseline,6,2018_prem_03,Colette,Premieres,0,0,28520,6.7,False,False
+2018,baseline,7,2018_prem_10,"Juliet, Naked",Premieres,0,0,26823,6.6,False,False
+2018,baseline,8,2018_usdram_01,American Animals,US Dramatic,0,0,54154,7.0,True,False
+2018,baseline,9,2018_prem_04,Come Sunday,Premieres,0,0,2787,6.0,False,False
+2018,baseline,10,2018_prem_02,The Catcher Was a Spy,Premieres,0,0,13930,6.3,False,False
+2018,A_ridge,1,2018_mid_09,Summer of 84,Midnight,0,0,52647,6.7,True,False
+2018,A_ridge,2,2018_mid_03,Hereditary,Midnight,0,1,478583,7.3,True,True
+2018,A_ridge,3,2018_mid_05,Mandy,Midnight,0,0,100365,6.5,True,False
+2018,A_ridge,4,2018_prem_17,Tully,Premieres,0,0,67295,6.9,True,False
+2018,A_ridge,5,2018_mid_04,Lords of Chaos,Midnight,0,0,23205,6.6,False,False
+2018,A_ridge,6,2018_mid_02,Assassination Nation,Midnight,0,0,23753,6.0,False,False
+2018,A_ridge,7,2018_prem_15,Private Life,Premieres,0,0,24129,7.2,False,False
+2018,A_ridge,8,2018_mid_07,Piercing,Midnight,0,0,9325,5.5,False,False
+2018,A_ridge,9,2018_prem_06,"Don't Worry, He Won't Get Far on Foot",Premieres,0,0,33717,6.8,False,False
+2018,A_ridge,10,2018_prem_05,Damsel,Premieres,0,0,6540,5.5,False,False
+2018,B_ridge,1,2018_usdoc_01,Bisbee '17,US Documentary,1,0,760,6.7,False,False
+2018,B_ridge,2,2018_wdoc_04,Matangi/Maya/M.I.A,World Documentary,1,1,2337,7.5,False,True
+2018,B_ridge,3,2018_usdoc_02,Crime + Punishment,US Documentary,1,0,734,7.3,False,False
+2018,B_ridge,4,2018_wdoc_03,Genesis 2.0,World Documentary,1,0,605,7.1,False,False
+2018,B_ridge,5,2018_usdoc_12,On Her Shoulders,US Documentary,1,0,542,7.3,False,False
+2018,B_ridge,6,2018_usdram_01,American Animals,US Dramatic,0,0,54154,7.0,True,False
+2018,B_ridge,7,2018_wdoc_09,Shirkers,World Documentary,1,1,6065,7.3,False,True
+2018,B_ridge,8,2018_usdoc_03,Dark Money,US Documentary,1,0,985,7.1,False,False
+2018,B_ridge,9,2018_wdram_03,Dead Pigs,World Dramatic,0,1,1912,6.7,False,False
+2018,B_ridge,10,2018_wdoc_11,"Westwood: Punk, Icon, Activist",World Documentary,1,1,1298,6.3,False,False

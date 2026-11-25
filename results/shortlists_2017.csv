@@ -1,0 +1,31 @@
+test_year,approach,rank,film_id,title,section,is_doc,dir_debut,num_votes,avg_rating,hit_popularity,hit_quality
+2017,baseline,1,2017_mid_08,XX,Midnight,0,0,13008,4.6,False,False
+2017,baseline,2,2017_prem_09,The Last Word,Premieres,0,0,10366,6.6,False,False
+2017,baseline,3,2017_prem_01,Beatriz at Dinner,Premieres,0,0,11505,6.0,False,False
+2017,baseline,4,2017_prem_16,Rememory,Premieres,0,0,18792,6.1,False,False
+2017,baseline,5,2017_prem_13,Newness,Premieres,0,0,18768,6.3,False,False
+2017,baseline,6,2017_prem_05,The Discovery,Premieres,0,0,41417,6.2,False,False
+2017,baseline,7,2017_prem_19,Wilson,Premieres,0,0,11561,5.8,False,False
+2017,baseline,8,2017_prem_04,Call Me by Your Name,Premieres,0,0,366998,7.8,True,True
+2017,baseline,9,2017_mid_04,Bushwick,Midnight,0,0,15090,5.2,False,False
+2017,baseline,10,2017_usdram_10,Landline,US Dramatic,0,0,5192,6.4,False,False
+2017,A_ridge,1,2017_mid_08,XX,Midnight,0,0,13008,4.6,False,False
+2017,A_ridge,2,2017_usdram_09,Ingrid Goes West,US Dramatic,0,1,53023,6.6,True,False
+2017,A_ridge,3,2017_prem_04,Call Me by Your Name,Premieres,0,0,366998,7.8,True,True
+2017,A_ridge,4,2017_prem_17,The Vanishing of Sidney Hall,Premieres,0,0,13694,6.8,False,False
+2017,A_ridge,5,2017_prem_03,The Big Sick,Premieres,0,0,152259,7.5,True,True
+2017,A_ridge,6,2017_prem_07,Get Out,Premieres,0,1,847290,7.8,True,True
+2017,A_ridge,7,2017_prem_12,Mudbound,Premieres,0,0,58395,7.4,True,True
+2017,A_ridge,8,2017_prem_14,The Polka King,Premieres,0,0,12925,6.0,False,False
+2017,A_ridge,9,2017_prem_13,Newness,Premieres,0,0,18768,6.3,False,False
+2017,A_ridge,10,2017_wdram_02,Berlin Syndrome,World Dramatic,0,0,29647,6.3,False,False
+2017,B_ridge,1,2017_wdoc_09,RUMBLE: The Indians Who Rocked the World,World Documentary,1,0,1191,7.8,False,False
+2017,B_ridge,2,2017_usdoc_10,Quest,US Documentary,1,1,383,7.2,False,False
+2017,B_ridge,3,2017_usdoc_13,Trophy,US Documentary,1,0,802,7.3,False,False
+2017,B_ridge,4,2017_usdoc_02,Chasing Coral,US Documentary,1,0,6020,8.0,False,True
+2017,B_ridge,5,2017_usdoc_04,Dina,US Documentary,1,0,1264,6.8,False,False
+2017,B_ridge,6,2017_usdoc_14,Unrest,US Documentary,1,1,3306,7.5,False,True
+2017,B_ridge,7,2017_wdoc_10,Tokyo Idols,World Documentary,1,0,1389,6.9,False,False
+2017,B_ridge,8,2017_usdoc_07,ICARUS,US Documentary,1,0,58915,7.8,True,True
+2017,B_ridge,9,2017_usdoc_08,The New Radical,US Documentary,1,0,122,6.8,False,False
+2017,B_ridge,10,2017_usdoc_05,Dolores,US Documentary,1,0,430,7.3,False,False

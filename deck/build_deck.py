@@ -1,7 +1,10 @@
-"""Build deck/sundance.html: one offline file (data and fonts embedded) from data/analysis.csv.
+"""Build deck/sundance.html: one offline file (data and fonts embedded) from data/analysis.csv
+and results/ (run scripts/run_models.py and scripts/evaluate.py first).
 
 Every number on the slides is computed here, so the deck cannot drift from the data.
-Usage: python deck/build_deck.py
+Slides and design: deck/template.html. Fonts (SIL Open Font License): Archivo, Space Mono.
+Usage: python deck/build_deck.py      then open deck/sundance.html (arrows / click; N = notes, F = full screen)
+PDF:   open deck/sundance.html?print in Chrome and print, or use headless Chrome --print-to-pdf.
 """
 import base64
 import json
@@ -107,10 +110,144 @@ def facts():
     }
 
 
+SHOWCASE_YEAR = 2019   # fixed in docs/AGENT_SPEC.md before any results existed
+PLAIN = {   # model features in plain words, for the "what each model learned" slide
+    "cast_mean_log_votes": "Cast’s typical earlier votes", "cast_log_max_votes": "Cast’s best-known film",
+    "cast_max_n_prior": "Cast’s number of earlier films", "cast_n": "Billed actors found",
+    "dir_mean_log_votes": "Director’s typical earlier votes", "dir_log_max_votes": "Director’s best-known film",
+    "dir_debut": "First feature film", "dir_n_prior": "Director’s earlier films",
+    "dir_mean_rating": "Director’s earlier ratings", "dir_n_prior_shorts": "Director’s earlier shorts",
+    "runtime": "Longer runtime", "is_doc": "Documentary", "sec_midnight": "Midnight section",
+    "sec_premieres": "Premieres section", "genre_horror": "Horror", "genre_music": "Music",
+    "genre_drama": "Drama", "genre_comedy": "Comedy", "genre_mystery": "Mystery", "genre_crime": "Crime",
+    "world_section": "World section", "has_cast": "Has billed cast", "cast_mean_rating": "Cast’s earlier ratings",
+}
+
+
+def split_picks(pred, year, n_a):
+    """Top n_a films of A's ranking, then fill to K from B's ranking (no duplicates)."""
+    g = pred[pred.test_year == year]
+    a = g[g.approach == "A_ridge"].sort_values("rank").film_id.tolist()
+    b = g[g.approach == "B_ridge"].sort_values("rank").film_id.tolist()
+    out = a[:n_a]
+    out += [f for f in b if f not in out][:ev.K - n_a]
+    return out
+
+
+def results_facts():
+    """Every results number on the slides, read from results/ (run run_models.py, evaluate.py first)."""
+    R = ROOT / "results"
+    films = ev.load_analysis()
+    core = films[films.in_core]
+    pred = pd.read_csv(R / "predictions.csv")
+    by_year = pd.read_csv(R / "metrics_by_year.csv")
+    summ = pd.read_csv(R / "metrics_summary.csv")
+    rob = pd.read_csv(R / "robustness.csv")
+    coef = pd.read_csv(R / "coefficients.csv")
+
+    gap = {o: by_year[by_year.outcome == o].pivot(index="test_year", columns="approach",
+                                                   values="gap_closed") for o in ev.TARGETS}
+    mean = {o: {a: float(v) for a, v in gap[o].mean().items()} for o in gap}
+    wins = lambda o, a, b: int((gap[o][a] > gap[o][b]).sum())
+    s = summ.set_index(["approach", "outcome"])
+    hit = {f"{a}|{o}": float(s.loc[(a, o), "hit_rate"]) for a, o in s.index}
+    rand_hit = float(summ.random_hit_rate.mean())
+
+    # titles state these in words: fail if the results change
+    assert wins("popularity", "A_ridge", "baseline") == 6 and wins("quality", "B_ridge", "baseline") == 6
+    assert wins("popularity", "A_ridge", "rule_premieres") == 6
+    assert wins("quality", "B_ridge", "rule_doc_quality") <= 3
+
+    # shortlists for the showcase year
+    cols = ["film_id", "title", "section", "is_doc", "dir_debut", "num_votes", "avg_rating"]
+    F = core[core.fest_year == SHOWCASE_YEAR]
+    best = {o: ev.oracle_ids(F, t) for o, t in ev.TARGETS.items()}
+    lists = {}
+    for app in ["baseline", "A_ridge", "B_ridge"]:
+        g = pred[(pred.test_year == SHOWCASE_YEAR) & (pred.approach == app) & pred.picked]
+        g = g.merge(F[cols], on="film_id").sort_values("rank")
+        lists[app] = [{"t": r.title, "s": r.section, "doc": int(r.is_doc), "deb": int(r.dir_debut),
+                       "v": int(r.num_votes), "r": float(r.avg_rating),
+                       "hp": r.film_id in best["popularity"], "hq": r.film_id in best["quality"]}
+                      for r in g.itertuples()]
+    picked = {a: {d["t"] for d in v} for a, v in lists.items()}
+    oracle = {o: F[F.film_id.isin(best[o])].sort_values(t, ascending=False).title.tolist()
+              for o, t in ev.TARGETS.items()}
+
+    # overlap between lists, mean over test years
+    def shared(a, b):
+        n = []
+        for y in ev.TEST_YEARS:
+            g = pred[(pred.test_year == y) & pred.picked]
+            n.append(len(set(g[g.approach == a].film_id) & set(g[g.approach == b].film_id)))
+        return n
+
+    # what each ridge model learned: mean standardised coefficient over the six folds
+    learned = {}
+    for app in ["A_ridge", "B_ridge"]:
+        g = coef[(coef.approach == app) & ~coef.feature.str.contains("missing")]
+        g = g.groupby("feature").coef.mean()
+        g = g.reindex(g.abs().sort_values(ascending=False).index).head(6)
+        learned[app] = [{"f": PLAIN.get(f, f), "c": float(c)} for f, c in g.items()]
+
+    # robustness rows (gap closed)
+    def rv(check, variant, app, outcome):
+        q = rob[(rob.check == check) & (rob.variant == variant) & (rob.approach == app)
+                & (rob.outcome == outcome)]
+        assert len(q) <= 1
+        return float(q.gap_closed.iloc[0]) if len(q) else None
+    robust = [{"name": n, "v": v, "A": rv(c, v, "A_ridge", "popularity"), "B": rv(c, v, "B_ridge", "quality"),
+               "base": rv(c, v, "baseline", "popularity"), "baseq": rv(c, v, "baseline", "quality")}
+              for c, v, n in [("main", "core, 6 years", "Main result, six test years"),
+                              ("R1", "without 2021-22", "In-person years only (no 2021–22)"),
+                              ("R2", "all sections", "All sections (adds NEXT, Doc Premieres)"),
+                              ("R3", "m=250", "Weaker rating adjustment (m = 250)"),
+                              ("R3", "m=4000", "Stronger rating adjustment (m = 4,000)")]]
+    for row in robust:   # every variant keeps each model ahead of director fame on its own goal
+        if row["A"] is not None:
+            assert row["A"] > row["base"]
+        assert row["B"] > row["baseq"]
+
+    # the buy-decision dial: n bids from A, the rest from B, all 11 splits
+    dial = []
+    for n_a in range(ev.K, -1, -1):
+        m = {o: np.mean([ev.year_metrics(core[core.fest_year == y], split_picks(pred, y, n_a), t)
+                         ["gap_closed"] for y in ev.TEST_YEARS]) for o, t in ev.TARGETS.items()}
+        dial.append({"a": n_a, "p": float(m["popularity"]), "q": float(m["quality"])})
+    d73 = next(d for d in dial if d["a"] == 7)
+    assert d73["p"] > mean["popularity"]["baseline"] and d73["q"] > mean["quality"]["baseline"]
+
+    # shrinkage example for the outcome definition
+    lo = core[core.num_votes < 50].sort_values("avg_rating", ascending=False).iloc[0]
+    picks = pred[pred.picked].merge(core[["film_id", "is_doc"]], on="film_id")
+    doc_share = {a: float(v) for a, v in picks.groupby("approach").is_doc.mean().items()}
+    return {
+        "doc_share": doc_share,
+        "mean": mean, "hit": hit, "rand_hit": rand_hit,
+        "years": {o: {a: [float(gap[o].loc[y, a]) for y in ev.TEST_YEARS]
+                      for a in ["baseline", "A_ridge", "B_ridge"]} for o in gap},
+        "wins": {"A_base": wins("popularity", "A_ridge", "baseline"),
+                 "B_base": wins("quality", "B_ridge", "baseline"),
+                 "A_prem": wins("popularity", "A_ridge", "rule_premieres"),
+                 "B_doc": wins("quality", "B_ridge", "rule_doc_quality"),
+                 "A_gbm": wins("popularity", "A_ridge", "A_gbm"),
+                 "B_gbm": wins("quality", "B_ridge", "B_gbm")},
+        "show": {"year": SHOWCASE_YEAR, "n": len(F), "lists": lists, "oracle": oracle,
+                 "only": {a: sorted(picked[a] - set().union(*(picked[b] for b in picked if b != a)))
+                          for a in picked}},
+        "shared": {"AB": shared("A_ridge", "B_ridge"), "Abase": shared("A_ridge", "baseline")},
+        "learned": learned, "robust": robust, "dial": dial,
+        "shrink": {"t": lo.title, "v": int(lo.num_votes), "r": float(lo.avg_rating),
+                   "s": float(lo.shrunk_rating)},
+        "rating_C": float(core.avg_rating.mean()),
+    }
+
+
 def main():
-    data = json.dumps(facts(), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps({**facts(), "res": results_facts()}, ensure_ascii=False).replace("</", "<\\/")
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    for token, name in (("%%MARCELLUS%%", "marcellus.woff2"), ("%%HANKEN%%", "hanken-grotesk.woff2")):
+    for token, name in (("%%ARCHIVO%%", "archivo.woff2"), ("%%MONO400%%", "space-mono-400.woff2"),
+                        ("%%MONO700%%", "space-mono-700.woff2")):
         html = html.replace(token, base64.b64encode((HERE / "fonts" / name).read_bytes()).decode())
     out = HERE / "sundance.html"
     out.write_text(html.replace("/*DATA*/", data), encoding="utf-8", newline="\n")

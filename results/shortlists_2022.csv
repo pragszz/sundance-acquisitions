@@ -1,0 +1,31 @@
+test_year,approach,rank,film_id,title,section,is_doc,dir_debut,num_votes,avg_rating,hit_popularity,hit_quality
+2022,baseline,1,2022_prem_01,2nd Chance,Premieres,1,0,555,6.8,False,False
+2022,baseline,2,2022_usdram_04,Dual,US Dramatic,0,0,15004,5.8,False,False
+2022,baseline,3,2022_prem_13,Lucy and Desi,Premieres,1,0,3449,7.7,False,True
+2022,baseline,4,2022_prem_15,The Princess,Premieres,1,0,1706,7.3,False,False
+2022,baseline,5,2022_usdram_10,Watcher,US Dramatic,0,0,63292,6.3,True,False
+2022,baseline,6,2022_prem_17,Sharp Stick,Premieres,0,0,3276,4.9,False,False
+2022,baseline,7,2022_prem_18,To the End,Premieres,1,0,1679,3.3,False,False
+2022,baseline,8,2022_usdram_03,Cha Cha Real Smooth,US Dramatic,0,0,32504,7.3,True,True
+2022,baseline,9,2022_prem_12,Living,Premieres,0,0,40944,7.2,True,False
+2022,baseline,10,2022_prem_05,Downfall: The Case Against Boeing,Premieres,1,0,15185,7.4,False,True
+2022,A_ridge,1,2022_usdram_10,Watcher,US Dramatic,0,0,63292,6.3,True,False
+2022,A_ridge,2,2022_mid_02,Fresh,Midnight,0,1,96965,6.7,True,False
+2022,A_ridge,3,2022_prem_16,Resurrection,Premieres,0,0,14215,5.9,False,False
+2022,A_ridge,4,2022_usdram_07,Master,US Dramatic,0,1,6471,5.3,False,False
+2022,A_ridge,5,2022_usdram_08,Nanny,US Dramatic,0,1,9325,5.3,False,False
+2022,A_ridge,6,2022_prem_04,Call Jane,Premieres,0,1,7610,6.5,False,False
+2022,A_ridge,7,2022_wdram_10,You Won't Be Alone,World Dramatic,0,1,14396,6.4,False,False
+2022,A_ridge,8,2022_mid_06,Speak No Evil,Midnight,0,0,66728,6.7,True,False
+2022,A_ridge,9,2022_usdram_04,Dual,US Dramatic,0,0,15004,5.8,False,False
+2022,A_ridge,10,2022_usdram_03,Cha Cha Real Smooth,US Dramatic,0,0,32504,7.3,True,True
+2022,B_ridge,1,2022_usdoc_02,Descendant,US Documentary,1,0,1609,7.1,False,False
+2022,B_ridge,2,2022_prem_15,The Princess,Premieres,1,0,1706,7.3,False,False
+2022,B_ridge,3,2022_wdoc_06,Nothing Compares,World Documentary,1,1,3539,7.6,False,True
+2022,B_ridge,4,2022_wdoc_08,Tantura,World Documentary,1,0,2565,8.5,False,True
+2022,B_ridge,5,2022_usdoc_08,Jihad Rehab,US Documentary,1,1,249,7.8,False,False
+2022,B_ridge,6,2022_prem_13,Lucy and Desi,Premieres,1,0,3449,7.7,False,True
+2022,B_ridge,7,2022_usdoc_09,Navalny,US Documentary,1,0,69955,7.7,True,True
+2022,B_ridge,8,2022_wdoc_01,All That Breathes,World Documentary,1,0,5546,7.0,False,False
+2022,B_ridge,9,2022_wdoc_07,Sirens,World Documentary,1,0,340,6.7,False,False
+2022,B_ridge,10,2022_usdoc_10,"TikTok, Boom",US Documentary,1,0,254,6.3,False,False

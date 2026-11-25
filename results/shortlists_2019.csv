@@ -1,0 +1,31 @@
+test_year,approach,rank,film_id,title,section,is_doc,dir_debut,num_votes,avg_rating,hit_popularity,hit_quality
+2019,baseline,1,2019_prem_20,Velvet Buzzsaw,Premieres,0,0,69660,5.7,True,False
+2019,baseline,2,2019_prem_08,Official Secrets,Premieres,0,0,62011,7.3,True,True
+2019,baseline,3,2019_prem_03,Blinded by the Light,Premieres,0,0,28891,6.9,False,False
+2019,baseline,4,2019_usdram_10,Luce,US Dramatic,0,0,16414,6.6,False,False
+2019,baseline,5,2019_prem_10,Photograph,Premieres,0,0,6868,6.8,False,False
+2019,baseline,6,2019_mid_07,The Lodge,Midnight,0,0,66619,6.0,True,False
+2019,baseline,7,2019_prem_16,The Sunlit Night,Premieres,0,0,3107,6.1,False,False
+2019,baseline,8,2019_prem_01,After the Wedding,Premieres,0,0,9395,6.3,False,False
+2019,baseline,9,2019_prem_04,"Extremely Wicked, Shockingly Evil and Vile",Premieres,0,0,114337,6.7,True,False
+2019,baseline,10,2019_prem_11,Relive,Premieres,0,0,15839,6.4,False,False
+2019,A_ridge,1,2019_prem_20,Velvet Buzzsaw,Premieres,0,0,69660,5.7,True,False
+2019,A_ridge,2,2019_prem_11,Relive,Premieres,0,0,15839,6.4,False,False
+2019,A_ridge,3,2019_mid_07,The Lodge,Midnight,0,0,66619,6.0,True,False
+2019,A_ridge,4,2019_usdram_15,Them That Follow,US Dramatic,0,1,4365,5.4,False,False
+2019,A_ridge,5,2019_usdram_10,Luce,US Dramatic,0,0,16414,6.6,False,False
+2019,A_ridge,6,2019_prem_08,Official Secrets,Premieres,0,0,62011,7.3,True,True
+2019,A_ridge,7,2019_prem_15,The Report,Premieres,0,0,58214,7.2,True,False
+2019,A_ridge,8,2019_prem_05,Fighting with My Family,Premieres,0,0,94773,7.0,True,False
+2019,A_ridge,9,2019_mid_06,The Hole in the Ground,Midnight,0,0,25741,5.7,False,False
+2019,A_ridge,10,2019_prem_10,Photograph,Premieres,0,0,6868,6.8,False,False
+2019,B_ridge,1,2019_wdoc_02,Cold Case Hammarskjöld,World Documentary,1,0,3003,7.5,False,True
+2019,B_ridge,2,2019_wdoc_03,The Edge of Democracy,World Documentary,1,0,16769,7.3,False,True
+2019,B_ridge,3,2019_usdoc_05,David Crosby: Remember My Name,US Documentary,1,1,1508,7.5,False,False
+2019,B_ridge,4,2019_wdram_12,We Are Little Zombies,World Dramatic,0,0,1038,6.8,False,False
+2019,B_ridge,5,2019_prem_18,Top End Wedding,Premieres,0,0,2538,6.3,False,False
+2019,B_ridge,6,2019_usdoc_13,Pahokee,US Documentary,1,0,121,7.1,False,False
+2019,B_ridge,7,2019_usdoc_07,Jawline,US Documentary,1,1,629,6.1,False,False
+2019,B_ridge,8,2019_wdoc_10,Sea of Shadows,World Documentary,1,0,865,7.3,False,False
+2019,B_ridge,9,2019_usdoc_03,Apollo 11,US Documentary,1,0,29211,8.1,False,True
+2019,B_ridge,10,2019_usdoc_16,Where’s My Roy Cohn?,US Documentary,1,0,1479,7.0,False,False
