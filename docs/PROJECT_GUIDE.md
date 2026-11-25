@@ -60,6 +60,13 @@ closes 32% of the acclaim gap. Both are on slide 11 of the current deck.
 Twelve minutes for 14 slides is about 50 seconds each. Slides 1 and 2 can be quick; slides 5, 8, 10 and
 12 deserve the most time.
 
+**Animated builds (one click each, arrow key or click):** slide 3 (clues → outcomes + *The Farewell*),
+5 (83 films → her ten bids → the real top ten), 6 (rehearsal → real bid), 7 (model A → model B),
+8 (the bids → the reveal), 11 (simple rules → the models), 12 (bids slide from all-A to all-B → the
+7 + 3 split). On slide 10 the model dots lift off director fame's dots by themselves; on slide 9 the
+grid fills one January at a time. Move the mouse to show the arrow controls; N shows the speaker
+notes; F is full screen. The PDF shows every slide fully built, without motion.
+
 ## Four terms to use the same way
 
 | Term | Meaning |

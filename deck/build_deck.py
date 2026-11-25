@@ -282,7 +282,7 @@ def figures(res):
     films = ev.load_analysis()
     core = films[films.in_core]
     coef = pd.read_csv(ROOT / "results" / "coefficients.csv")
-    fame, hits = charts.fame(core, SHOWCASE_YEAR)
+    fame, hits = charts.fame(core, SHOWCASE_YEAR)   # each figure is {"states": [...]} (see charts.py)
     figs = {"fame": fame, "learned": charts.learned(coef), "years": charts.years(res, ev.TEST_YEARS),
             "rules": charts.rules(res), "mix": charts.mix(res)}
     return figs, hits
