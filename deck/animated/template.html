@@ -2,322 +2,320 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ten Bids in Park City</title>
 <style>
-@font-face{font-family:Marcellus;src:url(data:font/woff2;base64,%%MARCELLUS%%) format("woff2")}
-@font-face{font-family:Hanken;font-weight:400 600;src:url(data:font/woff2;base64,%%HANKEN%%) format("woff2")}
-:root{--ink:#2A2450;--soft:#55537D;--line:#B9BBD8;--snow:#F7F7FB;--amber:#C8740A;--indigo:#5148B8}
+@font-face{font-family:Archivo;font-weight:100 900;src:url(data:font/woff2;base64,%%ARCHIVO%%) format("woff2")}
+@font-face{font-family:Mono;font-weight:400;src:url(data:font/woff2;base64,%%MONO400%%) format("woff2")}
+@font-face{font-family:Mono;font-weight:700;src:url(data:font/woff2;base64,%%MONO700%%) format("woff2")}
+:root{--ink:#000;--paper:#fff;--red:#E3432B;--blue:#2F7FE0;--violet:#9323E8;--green:#2C7A4B;--pink:#F27BE7;--grey:#6E6E6E;--soft:#D6D6D6}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden}
-body{color:var(--ink);font:400 26px/1.4 Hanken,system-ui,sans-serif;background:#C3CFE6}
-.sky{position:fixed;inset:0;will-change:opacity;animation:in 1s ease both}.still .sky{animation:none}
-#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
-.slide{position:absolute;inset:0;overflow:hidden;animation:in .6s ease both}
-.slide.out{animation:out .35s ease both}
-.still .slide,.print .slide{animation:none}
+html,body{height:100%;overflow:hidden;background:#E9E9E9;font:400 16px/1.4 Archivo,Helvetica,Arial,sans-serif}
+/* ---- slide layout: the team deck's own styles ---- */
+.slide{position:absolute;left:0;top:0;width:1600px;height:900px;background:var(--paper);color:var(--ink);font:400 26px/1.35 Archivo,Helvetica,Arial,sans-serif;overflow:hidden;animation:in .45s ease both}
+.mono{font-family:Mono,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.03em}
+.top{position:absolute;left:64px;right:64px;top:26px;display:flex;justify-content:space-between;font-size:17px}
+.top b{font-weight:700}
+.rule{position:absolute;left:0;right:0;top:66px;border-top:2px solid var(--ink)}
+.main{position:absolute;left:64px;right:64px;top:96px;bottom:44px;display:flex;flex-direction:column}
+.kicker{font-size:19px;font-weight:700;color:var(--red);margin-bottom:12px}
+h1{font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-1.5px;max-width:1460px;text-wrap:balance}
+h2{font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.6px}
+.stack{display:grid}.stack>*{grid-area:1/1}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:28px}.col{display:flex;flex-direction:column}
+.tile{border-radius:8px;color:#fff;padding:20px 26px;display:flex;flex-direction:column}
+.big{font-weight:800;font-size:88px;line-height:.92;letter-spacing:-3.5px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:9px 16px;font-size:17px;font-weight:700}
+.hr{border-top:2px solid var(--ink)}.thin{border-top:1px solid var(--soft)}
+.c-blue{color:var(--blue)}.c-violet{color:var(--violet)}.c-red{color:var(--red)}.c-green{color:var(--green)}
+.bg-blue{background:var(--blue)}.bg-violet{background:var(--violet)}.bg-ink{background:var(--ink)}.bg-green{background:var(--green)}.bg-red{background:var(--red)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dark{background:var(--ink);color:#fff}.dark .rule{border-color:#fff}
+.plot{flex:none;position:relative}
+.lab{font-size:17px;font-weight:700}
+/* ---- motion ---- */
+.slide.out{animation:out .3s ease both}
 @keyframes in{from{opacity:0}}@keyframes out{to{opacity:0}}
-h1{position:absolute;left:96px;top:52px;width:1408px;font:400 50px/1.14 Marcellus,Georgia,serif;text-wrap:balance}
-h2{font:400 34px/1.2 Marcellus,Georgia,serif}
-.page{position:absolute;right:96px;bottom:34px;font-size:18px;color:var(--soft)}
-.abs{position:absolute}
-.soft{color:var(--soft)}
-.small{font-size:21px;line-height:1.4}
-.fig{font-weight:500;font-size:92px;line-height:1;letter-spacing:-3px}
-.key{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:1px;margin-right:10px;flex:none}
-.key.a{background:var(--amber)}.key.b{background:var(--indigo)}.key.d{border:3px solid #6C6E98;background:var(--snow)}
-.row{display:flex}
-[data-s]{transition:opacity .7s ease,transform .7s ease}
-[data-s].hide{opacity:0}
-.still [data-s],.print [data-s]{transition:none}
-.plot{position:absolute}
-#notes{position:fixed;left:0;right:0;bottom:0;background:#2A2450;color:#fff;padding:18px 28px;max-height:36vh;overflow:auto;font-size:19px;z-index:9}
-#notes[hidden]{display:none}
-.li{display:flex;gap:14px;align-items:baseline;height:47px;font-size:23px;border-bottom:1px solid var(--line);white-space:nowrap}
-.li span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis}
-.li .n{width:28px;color:var(--soft);font-size:18px}
-.li .v{font-variant-numeric:tabular-nums}
-.li.hit{font-weight:600}.li.miss{color:var(--soft)}
-.slots{display:flex;gap:8px}.slots i{width:44px;height:44px;border-radius:50%;transition:background .25s}
-body.print{overflow:visible;height:auto;background:#fff}
-body.print #stage{position:static;transform:none!important;height:auto}
-body.print .slide{position:relative;inset:auto;width:1600px;height:900px;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-s]{transition:opacity .55s ease,transform .55s ease}
+[data-s].hide{opacity:0;transform:translateY(14px);pointer-events:none}
+h1[data-s].hide{transform:none}
+.still .slide,.print .slide,.thumb .slide{animation:none}.still [data-s],.print [data-s],.thumb [data-s]{transition:none}
+.wall{display:grid;grid-template-columns:repeat(9,1fr);gap:11px}
+.wall i{height:56px;border-radius:5px;background:#fff;animation:flip .5s ease both}
+.wall i.on{animation:flip .5s ease both,ink .4s ease 2.2s both}
+@keyframes flip{from{transform:rotateY(90deg);opacity:0}}@keyframes ink{to{background:#000}}
+.still .wall i,.thumb .wall i,.print .wall i{animation:none}.still .wall i.on,.thumb .wall i.on,.print .wall i.on{background:#000}
+.chips{display:flex;gap:7px}.chips span{font-size:15px;font-weight:700;padding:5px 11px;border-radius:6px;background:#EFEFEF;color:#8A8A8A;transition:background .3s,color .3s;white-space:nowrap}
+.chips span.w{color:#fff}
+/* ---- the window around the slide ---- */
+#bar{position:fixed;left:0;right:0;top:0;height:56px;background:#fff;border-bottom:2px solid #000;display:flex;align-items:center;gap:10px;padding:0 18px}
+#bar b{font-weight:800;font-size:19px;letter-spacing:-.3px;margin-right:auto}
+#bar button{font:700 15px Archivo,sans-serif;border:2px solid #000;background:#fff;color:#000;border-radius:8px;padding:8px 16px;cursor:pointer}
+#bar button.main-b{background:#000;color:#fff}
+#bar button:hover,#bar button:focus-visible{background:var(--pink);color:#000;outline:none}
+#side{position:fixed;left:0;top:56px;bottom:0;width:224px;overflow-y:auto;background:#fff;border-right:2px solid #000;padding:14px 12px}
+.thumb{contain:strict;position:relative;width:192px;height:108px;margin:0 0 14px 4px;border:2px solid #CFCFCF;border-radius:4px;overflow:hidden;cursor:pointer;background:#fff;padding:0;display:block}
+.thumb.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.thumb .slide{transform:scale(.11875);transform-origin:0 0;pointer-events:none}
+.thumb em{position:absolute;left:4px;bottom:3px;z-index:2;font:700 11px Mono,monospace;background:#fff;padding:0 4px;border-radius:3px;color:#000}
+#stage{contain:layout paint;will-change:transform;position:fixed;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18)}
+#notes{position:fixed;left:224px;right:0;bottom:0;height:132px;overflow:auto;background:#fff;border-top:2px solid #000;padding:12px 22px;font-size:16px;line-height:1.45}
+body.present{background:#000}body.present #bar,body.present #side,body.present #notes{display:none}
+body.present #stage{box-shadow:none}body.present.idle{cursor:none}
+body.print{overflow:visible;height:auto;background:#fff}body.print #bar,body.print #side,body.print #notes{display:none}
+body.print #stage{position:static;transform:none!important;height:auto;box-shadow:none;overflow:visible}
+body.print .slide{position:relative;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body.print .slide:last-child{page-break-after:auto}
 @page{size:1600px 900px;margin:0}
 </style>
 <script>%%PLOTLYJS%%</script>
-</head><body><div id="skies"></div><div id="stage"></div><div id="notes" hidden></div>
+</head><body>
+<div id="bar"><b>Ten Bids in Park City</b><button id="bp">Presenter view</button><button id="bh">From this slide</button><button id="bs" class="main-b">▶ Present</button></div>
+<div id="side"></div><div id="stage"></div><div id="notes"></div>
 <script>
 const D=/*DATA*/,R=D.res;
-const INK='#2A2450',SOFT='#55537D',LINE='#C9CBE2',SNOW='#F7F7FB',AMB='#C8740A',IND='#5148B8',SLATE='#6C6E98',MUTE='#A9ABCC';
-const Q=new URLSearchParams(location.search),PRINT=Q.has('print'),STILL=PRINT||Q.has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt=n=>Math.round(n).toLocaleString('en-US'),sg=v=>(Math.round(v*100)<0?'−':'')+Math.abs(Math.round(v*100))+'%',sum=a=>a.reduce((x,y)=>x+y,0);
-const sd=v=>(v<0?'−':'+')+Math.abs(v).toFixed(2);
+const BLUE='#2F7FE0',VIO='#9323E8',INK='#000000',RED='#E3432B',GRN='#2C7A4B',GREY='#6E6E6E',MID='#BDBDBD',PALE='#EDEDED',PINK='#F27BE7',WHITE='#FFFFFF';
+const Q=new URLSearchParams(location.search),PRINT=Q.has('print');
+let STILL=PRINT||Q.has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-US'),sg=v=>(Math.round(v*100)<0?'−':'')+Math.abs(Math.round(v*100))+'%',sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length;
 const kf=v=>v>=10000?Math.round(v/1000)+'k':v>=1000?(v/1000).toFixed(1)+'k':String(v);
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${Math.max(0,Math.min(1,a)).toFixed(3)})`;
-const lerp=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const rgba=(h,a)=>`rgba(${hx(h).join(',')},${Math.max(0,Math.min(1,a)).toFixed(3)})`;
+const blend=(a,b,t)=>{const x=hx(a),y=hx(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`};
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),lin=t=>t;
 const TEST=[2017,2018,2019,2020,2021,2022],ALL=[2014,2015,2016,2017,2018,2019,2020,2021,2022];
+const F=D.f19,NF=F.length;
 
-/* ------------------------------------------------ motion: one tween per chart, cancelled on leave */
+/* ------------------------------------------------ motion */
 let live=[];
 function run(ms,fn,done){
  if(STILL){fn(1);done&&done();return{stop(){}}}
  let t0=null,on=true;const h={stop(){on=false}};
  const f=t=>{if(!on)return;t0??=t;const k=clamp((t-t0)/ms);fn(k);k<1?requestAnimationFrame(f):done&&done()};
  requestAnimationFrame(f);live.push(h);return h}
-const CFG={displayModeBar:false,responsive:false,doubleClick:false,showTips:false};
-/* render(p) returns {data,layout} for a set of numbers p; to() moves p to new values */
+const CFG={displayModeBar:false,doubleClick:false,showTips:false};
 function chart(el,p,render){
  let cur={...p},h;const draw=q=>{const f=render(q);Plotly.react(el,f.data,f.layout,CFG)};
  draw(cur);
- return{to(next,ms=1400,e=ease){h&&h.stop();const a={...cur};
-  const mix=k=>{const o={};for(const n in a)o[n]=n in next?lerp(a[n],next[n],k):a[n];return o};
-  h=run(ms,k=>{cur=mix(k===1?1:e(k));draw(cur)})},set(next){h&&h.stop();cur={...cur,...next};draw(cur)}}}
-const lay=(w,h,o={})=>({width:w,height:h,paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Hanken, system-ui, sans-serif',size:20,color:INK},margin:{l:0,r:0,t:0,b:0,pad:0},showlegend:false,dragmode:false,hovermode:'closest',hoverlabel:{bgcolor:INK,bordercolor:INK,font:{family:'Hanken',size:18,color:'#fff'}},...o});
-const ax=(o={})=>({showgrid:false,zeroline:false,showline:false,fixedrange:true,ticks:'',tickfont:{size:18,color:SOFT},...o});
-const note=(x,y,text,o={})=>({x,y,text,showarrow:false,font:{size:20,color:o.c||INK},opacity:o.op??1,...o});
-const box=(x,y,w,h,id)=>`<div class="plot" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`;
-/* numbers that count up: <span data-n="70" data-u="%"> */
+ return{to(next,ms=1400,e=ease){h&&h.stop();const a={...cur};if(Object.keys(next).every(n=>next[n]===a[n]))return;
+  h=run(ms,k=>{const q={};for(const n in a)q[n]=n in next?lerp(a[n],next[n],k===1?1:e(k)):a[n];cur=q;draw(cur)})},
+  set(next){h&&h.stop();cur={...cur,...next};draw(cur)}}}
+const FONT='Archivo, Helvetica, Arial, sans-serif',MONO='Mono, monospace';
+const lay=(w,h,o={})=>({width:w,height:h,paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:FONT,size:20,color:INK},margin:{l:0,r:0,t:0,b:0,pad:0},showlegend:false,dragmode:false,hovermode:'closest',hoverlabel:{bgcolor:INK,bordercolor:INK,font:{family:FONT,size:18,color:WHITE}},...o});
+const ax=(o={})=>({showgrid:false,zeroline:false,showline:false,fixedrange:true,ticks:'',tickfont:{family:MONO,size:16,color:GREY},...o});
+const note=(x,y,text,o={})=>({x,y,text,showarrow:false,font:{size:20,color:INK},opacity:o.op??1,...o});
+const mono=(x,y,text,o={})=>note(x,y,text.toUpperCase(),{...o,font:{family:MONO,size:o.z||16,color:o.c||INK}});
+const plot=(id,w,h,st='')=>`<div class="plot" id="${id}" style="width:${w}px;height:${h}px;${st}"></div>`;
 const num=(v,u='',d=0)=>`<span data-n="${v}" data-u="${u}" data-d="${d}">${showN(v,u,d)}</span>`;
 function showN(v,u,d){return(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:+d,maximumFractionDigits:+d})+u}
-function count(el,ms=1400){el.querySelectorAll('[data-n]').forEach(s=>{const v=+s.dataset.n;run(ms,k=>s.textContent=showN(k===1?v:v*ease(k),s.dataset.u,s.dataset.d))})}
-/* elements with data-s="2" appear at click 2 (data-s="1-2": only during 1 and 2) */
+function count(el,ms=1400){el.querySelectorAll('[data-n]').forEach(s=>{const v=+s.dataset.n;run(ms,k=>s.textContent=showN(k===1?v:v*out(k),s.dataset.u,s.dataset.d))})}
 function reveal(root,s){root.querySelectorAll('[data-s]').forEach(e=>{const[a,b]=e.dataset.s.split('-').map(Number);e.classList.toggle('hide',!(s>=a&&(b===undefined||s<=b)))})}
 
-const S=[];
-const head=t=>`<h1>${t}</h1>`;
-
-/* ------------------------------------------------ the mountain range: nine festivals of real votes */
-function ridge(v,c){const n=v.length,o=Array(n).fill(null);let l=Math.round(c*(n-1)),r=l+1,left=true;
- for(const x of v){if((left&&l>=0)||r>=n){o[l--]=x}else{o[r++]=x}left=!left}return o}
-const CEN=[.36,.62,.3,.55,.7,.44,.28,.6,.48];
-function terrain(){const N=84,sub=5,rows=ALL.map((y,i)=>{const r=ridge(D.years[y].v,CEN[i]);return Array.from({length:N},(_,k)=>{const q=k/(N-1)*(r.length-1),j=Math.floor(q);return Math.sqrt(lerp(r[j],r[Math.min(j+1,r.length-1)],q-j))*Math.min(1,Math.min(k,N-1-k)/5)})});
- const z=[],y=[];for(let i=0;i<rows.length;i++){for(let s=0;s<(i<rows.length-1?sub:1);s++){const t=s/sub,e=t*t*(3-2*t);y.push(2014+i+t);z.push(rows[i].map((v,k)=>i<rows.length-1?lerp(v,rows[i+1][k],e)*(1-.35*Math.sin(Math.PI*t)):v))}}
- z.unshift(Array(N).fill(0));y.unshift(2013.6);z.push(Array(N).fill(0));y.push(2022.4);return{z,y,x:[...Array(N).keys()]}}
-const webgl=(()=>{try{return!!document.createElement('canvas').getContext('webgl')}catch{return false}})()&&!PRINT;
-function range3d(el,w,h,from,to,rise){
- if(!webgl){const data=[];[...ALL].reverse().forEach((y,i)=>{const r=ridge(D.years[y].v,CEN[8-i]),m=Math.sqrt(1194170),b=(8-i)*.07;
-   const xs=r.map((_,k)=>k/(r.length-1)),ys=r.map(v=>b+Math.sqrt(v)/m*.75);
-   data.push({x:[0,...xs,1],y:[-.1,...ys,-.1],mode:'lines',fill:'toself',fillcolor:rgba('#5148B8',.07+i*.02),line:{color:rgba('#F7F7FB',.9),width:1.5},hoverinfo:'skip'})});
-  Plotly.newPlot(el,data,lay(w,h,{xaxis:ax({visible:false,range:[0,1]}),yaxis:ax({visible:false,range:[0,1.45]})}),CFG);return}
- const t=terrain(),cam=k=>{const a=lerp(from.a,to.a,k),r=lerp(from.r,to.r,k);return{eye:{x:r*Math.cos(a),y:r*Math.sin(a),z:lerp(from.z,to.z,k)},center:{x:0,y:0,z:lerp(from.c??-.12,to.c??-.12,k)},up:{x:0,y:0,z:1}}};
- const hid={visible:false,showspikes:false};
- const AR=z=>({x:2.5,y:1.7,z});
- Plotly.newPlot(el,[{type:'surface',...t,showscale:false,hoverinfo:'skip',colorscale:[[0,'#7F83C6'],[.1,'#8C8DCB'],[.28,'#B4B0DE'],[.5,'#E3DEF2'],[.7,'#FBF7FB'],[1,'#FFFFFF']],lighting:{ambient:.9,diffuse:.55,specular:.05,roughness:.9,fresnel:.05},lightposition:{x:-20000,y:-60000,z:60000},contours:{y:{show:true,start:2014,end:2022,size:1,color:'rgba(247,247,251,.75)',width:2},x:{highlight:false},z:{highlight:false}}}],
-  lay(w,h,{scene:{xaxis:hid,yaxis:hid,zaxis:hid,aspectmode:'manual',aspectratio:AR(STILL||!rise?.75:.02),camera:cam(STILL?1:0),dragmode:false,bgcolor:'rgba(0,0,0,0)'}}),CFG);
- if(STILL)return;
- if(rise)run(2600,k=>Plotly.relayout(el,{'scene.aspectratio':AR(lerp(.02,.75,ease(k)))}));
- run(26000,k=>Plotly.relayout(el,{'scene.camera':cam(1-Math.pow(1-k,2))}))}
+const S=[];let CUR=1;
+const chrome=(label,kick,heads,body,dark)=>`<div class="top mono"><span><b>Ten bids in Park City</b> · Sundance 2014–2022</span><span>${label}</span><span>${String(CUR).padStart(2,'0')} / ${S.length}</span></div><div class="rule"></div><div class="main"><div class="kicker mono stack">${[].concat(kick).map(k=>Array.isArray(k)?`<span data-s="${k[0]}">${k[1]}</span>`:k).join('')}</div><div class="stack">${[].concat(heads).map(h=>Array.isArray(h)?`<h1 data-s="${h[0]}">${h[1]}</h1>`:`<h1>${h}</h1>`).join('')}</div>${body}</div>`;
 
 /* 1 TITLE */
-S.push({sky:['#B7C5E2','#EBDDEA'],steps:1,n:'PRAGYA. Welcome. This is the story of one decision a streaming service makes every January at the Sundance Film Festival. We follow one acquisitions head, Maya, through the 2019 festival. Maya is a stand-in; every film and number is real. The mountains are real too: each ridge is one festival, 2014 to 2022, and the peaks are its films’ IMDb votes (square-root height, arranged and smoothed for looks). Introduce the team.',
- html:()=>box(0,0,1600,900,'p')+`<div class="abs" style="left:96px;top:88px;width:1400px;pointer-events:none"><div style="font:400 128px/1 Marcellus,Georgia,serif">Ten Bids in Park City</div><div style="font-size:34px;margin-top:26px;max-width:1080px">How a streaming service can choose which Sundance premieres to buy, before anyone has seen them</div></div><div class="abs" style="left:96px;bottom:52px;font-size:28px;color:#fff;font-weight:600;pointer-events:none">Pragya, Archit and Neeti</div>`,
- mount:r=>{range3d(r.querySelector('#p'),1600,900,{a:-1.95,r:2.15,z:.62,c:.1},{a:-1.2,r:1.85,z:.5,c:.1},true);return()=>{}}});
+S.push({title:'Title',steps:1,n:'PRAGYA. Welcome. This is the story of one decision a streaming service makes every January at the Sundance Film Festival. We follow one acquisitions head, Maya, through the 2019 festival. Maya is a stand-in; every film and number is real. The wall: 83 tiles, one per film; ten bids, in black. Introduce the team.',cls:'dark',
+ html:()=>{const on=new Set([4,13,19,30,35,46,52,58,67,79]);return `<div style="position:absolute;left:0;top:0;width:980px;height:900px;padding:44px 64px 52px;display:flex;flex-direction:column"><div class="mono" style="font-size:18px"><b>MLBA team project</b> · prospect selection · Nov 2026</div><div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="mono" style="font-size:20px;color:var(--pink);font-weight:700;margin-bottom:22px">Sundance Film Festival, 2014–2022</div><div style="font-weight:800;font-size:124px;line-height:.93;letter-spacing:-4.5px">Ten Bids<br>in Park City</div><div style="font-size:32px;line-height:1.3;margin-top:34px;max-width:800px">How a streaming service can choose which Sundance premieres to buy, before anyone has seen them.</div></div><div class="row" style="gap:14px">${['Pragya','Archit','Neeti'].map(n=>`<span class="btn" style="background:#fff;color:#000">${n}</span>`).join('')}</div></div>
+ <div style="position:absolute;left:980px;right:0;top:0;bottom:0;background:var(--pink);color:#000;padding:44px 46px;display:flex;flex-direction:column"><div class="wall">${Array.from({length:83},(_,i)=>`<i class="${on.has(i)?'on':''}" style="animation-delay:${((i%9)*.06+Math.floor(i/9)*.12).toFixed(2)}s${on.has(i)?',2.2s':''}"></i>`).join('')}</div><div class="grow"></div><div style="border-top:3px solid #000;padding-top:12px;font-weight:800;font-size:36px;letter-spacing:-1px">83 films. 10 bids. 0 seen.</div></div>`},
+ mount:()=>()=>{}});
 
-/* 2 MAYA */
-const snow=D.f19.map((d,i)=>{const c=i%12,r=Math.floor(i/12);return{x:c+.5*(r%2),y:6-r,d:(i*37%83)/83,j:((i*53)%17-8)/10}});
-S.push({sky:['#C6D3E8','#EADFEC'],steps:3,n:'PRAGYA. Set the scene. January 2019, Park City. Maya runs acquisitions for a streaming service. 83 films premiere in Sundance’s six main sections (the snow: one flake per film). CLICK: her budget covers serious bids on ten, she has days to decide, and nobody has seen the films yet. CLICK: a good bid brings one of two things, and we keep these colours all the way through: amber for audience, measured by IMDb votes; indigo for acclaim, measured by IMDb rating.',
- html:()=>head('January 2019, Park City. Maya runs acquisitions for a streaming service.')+box(640,190,880,470,'p')+
- `<div class="abs" style="left:96px;top:230px;width:500px"><div><div class="fig">${num(83)}</div><div>films premiere in the six main sections</div></div>
- <div data-s="1" style="margin-top:34px"><div class="fig">${num(10)}</div><div>serious bids her budget allows, with days to decide and nothing seen yet</div></div></div>
- <div class="abs row" data-s="2" style="left:96px;right:96px;top:706px;gap:48px"><div style="flex:1;border-top:6px solid var(--amber);padding-top:16px"><h2>Audience</h2><div>People watch it. Measured by IMDb votes.</div></div><div style="flex:1;border-top:6px solid var(--indigo);padding-top:16px"><h2>Acclaim</h2><div>People rate it highly. Measured by IMDb rating.</div></div></div>`,
- mount:r=>{const c=chart(r.querySelector('#p'),{t:0,k:0},p=>{const pos=snow.map(s=>{const t=ease(clamp(p.t*1.9-s.d*.9));return[lerp(s.x+s.j*2,s.x,t),lerp(s.y+9,s.y,t)]});
-  const fl=[...Array(10).keys()].map(i=>clamp(p.k*2-i*.1));
-  return{data:[{x:pos.map(q=>q[0]),y:pos.map(q=>q[1]),mode:'markers',marker:{opacity:1,size:26,color:SNOW,line:{color:MUTE,width:1.5}},text:D.f19.map(d=>d.t),hovertemplate:'%{text}<extra></extra>'},
-   {x:fl.map((_,i)=>i*1.25+.1),y:fl.map(k=>lerp(-3.1,-1.9,ease(k))),mode:'markers',marker:{opacity:1,size:34,color:fl.map(k=>rgba(INK,k))},hoverinfo:'skip'}],
-   layout:lay(880,470,{xaxis:ax({visible:false,range:[-1,12.6]}),yaxis:ax({visible:false,range:[-2.6,7.2]}),annotations:p.k>.5?[]:[]})}});
-  return(s,init)=>{if(init){c.to({t:1},2600);count(r)}c.to({t:1,k:s>=1?1:0},init?2600:1100)}}});
+/* 2 WHAT SHE KNOWS: The Farewell among the 83 */
+const SECS=['Premieres','US Dramatic','US Documentary','World Dramatic','World Documentary','Midnight'];
+const swarm=(vals,bw)=>{const idx=vals.map((v,i)=>i).sort((a,b)=>vals[a]-vals[b]),y=Array(vals.length).fill(0),done=[];for(const i of idx){let k=0;for(;k<60;k++){const c=(k%2?1:-1)*Math.ceil(k/2);if(!done.some(j=>Math.abs(vals[j]-vals[i])<bw&&y[j]===c)){y[i]=c;break}}done.push(i)}return y};
+const lg=v=>Math.log10(Math.max(v,30));
+const nz=(a,lo,hi)=>a.map(v=>(v-lo)/(hi-lo));
+const STRIPS=(()=>{const mk=(v,lo,hi)=>{const x=nz(v,lo,hi);return{x,y:swarm(x,.011)}};const sx=F.map(d=>SECS.indexOf(d.s));const cnt={};
+ const sec={x:[],y:[]};F.forEach((d,i)=>{const s=sx[i],k=cnt[s]=(cnt[s]??-1)+1;sec.x.push((s+.5)/6+((k%9)-4)*.0125);sec.y.push(Math.floor(k/9)*2-1)});
+ const fam=v=>{const x=Array(v.length),y=Array(v.length),z=[],nzr=[];v.forEach((q,i)=>(q>0?nzr:z).push(i));z.forEach((i,k)=>{x[i]=.006+Math.floor(k/5)*.0155;y[i]=(k%5)-2});const u=nzr.map(i=>.17+.81*(Math.log10(v[i])-1)/5.4),w=swarm(u,.012);nzr.forEach((i,k)=>{x[i]=Math.max(.17,u[k]);y[i]=w[k]});return{x,y}};
+ return[fam(F.map(d=>d.dv)),fam(F.map(d=>d.cv)),mk(F.map(d=>d.m),Math.min(...F.map(d=>d.m))-3,Math.max(...F.map(d=>d.m))+3),sec,mk(F.map(d=>Math.log10(d.v)),1.6,5.2),mk(F.map(d=>d.q),5.5,8.2)]})();
+const TITLES=F.map(d=>esc(d.t)),FAR=F.findIndex(d=>d.t==='The Farewell');
+S.push({title:'What Maya knows',steps:3,n:`PRAGYA. January 2019, Park City. Maya runs acquisitions for a streaming service. 83 films premiere in the six main sections, her budget covers ten serious bids, and nobody has seen them. What she has is clues: 35 per film, about the director, the cast, the film and the section. Every dot is one of the 83 films; here are four of the 35 clues. CLICK: this is The Farewell: one earlier feature by the director (${esc(R.example.dir_film)}, ${fmt(R.example.dir_votes)} votes), a cast including ${esc(R.example.cast_name)} (${esc(R.example.cast_film)}, ${fmt(R.example.cast_votes)} votes), ${R.example.runtime} minutes, US Dramatic. Nothing special on the director. CLICK: lift the lid. Years later: ${fmt(R.example.votes)} votes, ${ord(R.example.vote_rank)} of ${R.example.n}, rated ${R.example.rating.toFixed(1)}. Blue is audience, measured by IMDb votes compared within the same festival year. Violet is acclaim, the IMDb rating pulled to the average when votes are few: ${R.shrink.v} votes at ${R.shrink.r.toFixed(1)} count as ${R.shrink.s.toFixed(1)}. Clues use only films released before the festival; outcomes are never clues.`,
+ html:()=>chrome('The scenario','January 2019, Park City','Maya runs acquisitions for a streamer. She has 83 films, ten bids, and only clues.',
+  `<div style="position:relative;margin-top:18px;width:1472px;height:590px">${plot('p',1472,590,'position:absolute')}
+  <div data-s="0-1" style="position:absolute;left:0;top:404px;width:1472px;height:186px;background:#000;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;gap:26px;font-weight:800;font-size:40px;letter-spacing:-1px"><span style="color:var(--pink)">?</span>Known only years later: audience and acclaim</div></div>`),
+ mount:r=>{const W=1472,H=590,X0=.26,names=['Director’s best-known film','Cast’s best-known film','Runtime','Festival section','Audience: IMDb votes','Acclaim: IMDb rating'],e=R.example;
+  const vals=[`${fmt(e.dir_votes)} votes`,`${fmt(e.cast_votes)} votes`,`${e.runtime} min`,'US Dramatic',`${fmt(e.votes)} votes, ${ord(e.vote_rank)}`,`rated ${e.rating.toFixed(1)}`];
+  const Y=[5.45,4.42,3.39,2.36,1.12,.28];
+  const c=chart(r.querySelector('#p'),{t:0,f:0,o:0},p=>{const data=[],an=[];
+   STRIPS.forEach((st,j)=>{const isO=j>3,k=isO?p.o:clamp(p.t*1.7-j*.18);if(k<=0)return;const col=j===4?BLUE:j===5?VIO:INK;
+    data.push({x:st.x.map((x,i)=>X0+(1-X0)*.965*lerp(.5,x,out(clamp(k*1.3-(i%9)*.03)))+.01),y:st.y.map(y=>Y[j]+y*.115*(isO?.72:1)*k),mode:'markers',marker:{opacity:1,size:10,color:rgba(col,isO?.42*k:.2*k)},text:TITLES,hovertemplate:'%{text}<extra></extra>'});
+    const g=isO?p.o:p.f;if(g>.01){data.push({x:[X0+(1-X0)*.965*st.x[FAR]+.01],y:[Y[j]+st.y[FAR]*.115*(isO?.72:1)],mode:'markers',marker:{opacity:1,size:8+20*g,color:rgba(isO?col:RED,g),line:{width:3*g,color:WHITE}},hoverinfo:'skip'});
+     const right=st.x[FAR]>.8;an.push(note(X0+(1-X0)*.965*st.x[FAR]+.01,Y[j]+st.y[FAR]*.115*(isO?.72:1),`<b>${vals[j]}</b>`,{xanchor:right?'right':'left',xshift:right?-22:22,op:clamp(g*2-1),bgcolor:'rgba(255,255,255,.85)',font:{size:20,color:INK}}))}
+    an.push(note(0,Y[j],`<b>${names[j]}</b>`,{xanchor:'left',op:clamp(k*3),font:{size:23,color:INK}}));
+    if(j<3||j>3){const lo=['no earlier film','none known','shorter','','few','low'][j],hi=['famous','famous','longer','','many','high'][j];an.push(mono(X0+.006,Y[j]-.37*(isO?.8:1),lo,{xanchor:'left',c:GREY,z:13,op:k}),mono(X0+(1-X0)*.975,Y[j]-.37*(isO?.8:1),hi,{xanchor:'right',c:GREY,z:13,op:k}))}
+    else SECS.forEach((s,q)=>an.push(mono(X0+(1-X0)*.965*(q+.5)/6+.01,Y[j]-.43,s.replace('Documentary','Docs').replace('Dramatic','Drama'),{c:GREY,z:13,op:k})))});
+   an.push(mono(0,5.98,p.f>.5?'<b>The Farewell</b>, one dot of 83':'Each dot is one film of 2019. Four of its 35 clues:',{xanchor:'left',c:RED,z:17}));
+   return{data,layout:lay(W,H,{xaxis:ax({visible:false,range:[0,1]}),yaxis:ax({visible:false,range:[-.12,6.12]}),annotations:an})}});
+  return(s,init)=>c.to({t:1,f:s>=1?1:0,o:s>=2?1:0},init?2200:1300)}});
 
-/* 3 CLUES */
-const GRP=Object.keys(D.clues),GC=['#4F4B94','#6A68A8','#8583BC','#9F9ECE'];
-S.push({sky:['#CDD9EB','#EAE0EC'],steps:3,n:`PRAGYA. What Maya actually has to go on. Each slice of the wheel is one clue, 35 per film, all known on day one: the director’s track record, the cast’s, the film itself, and the section the festival put it in. CLICK: take The Farewell. CLICK: what she does not know is how the film will do. We turn that into two scores. Popularity: IMDb votes on a log scale, compared only with films from the same festival year, because older films have had longer to collect votes. Quality: the IMDb rating, pulled toward the average when a film has few votes: ${R.shrink.v} votes at ${R.shrink.r.toFixed(1)} count as ${R.shrink.s.toFixed(1)}, so twenty fans can’t crown a film. The rule: clues use only films released before the festival, and outcomes are never clues.`,
- html:()=>{const e=R.example,rows=[['The director',`${e.dir_n} earlier feature (${esc(e.dir_film)}, ${fmt(e.dir_votes)} votes)`],['The cast',`${esc(e.cast_name)} (${esc(e.cast_film)}, ${fmt(e.cast_votes)} votes) and others`],['The film',`${e.runtime} minutes, fiction`],['The festival’s bet',esc(e.section)+' section']];
- return head('On day one Maya has clues, not results.')+box(70,170,680,680,'p')+
- `<div class="abs" style="left:820px;top:190px;width:684px"><div data-s="1"><h2 style="font-size:40px">${esc(e.t)}, as Maya sees it</h2>${rows.map(([a,b],i)=>`<div style="border-left:8px solid ${GC[i]};padding:4px 0 4px 20px;margin-top:20px"><div style="font-weight:600">${a}</div><div class="soft" style="font-size:24px">${b}</div></div>`).join('')}</div>
- <div data-s="2" style="margin-top:38px"><h2 style="font-size:40px">What she learns years later</h2><div class="row" style="gap:48px;margin-top:12px"><div style="border-top:6px solid var(--amber);padding-top:10px;flex:1"><div class="fig" style="font-size:64px">${fmt(e.votes)}</div><div class="small">votes, ${ord(e.vote_rank)} of ${e.n} that year</div></div><div style="border-top:6px solid var(--indigo);padding-top:10px;flex:1"><div class="fig" style="font-size:64px">${e.rating.toFixed(1)}</div><div class="small">rating, adjusted if votes are few</div></div></div></div></div>`},
- mount:r=>{const c=chart(r.querySelector('#p'),{t:0},p=>{const ids=['c'],labels=[''],par=[''],val=[0],col=['rgba(0,0,0,0)'];let tot=0;
-  GRP.forEach((g,gi)=>{const k=clamp(p.t*GRP.length-gi);const n=D.clues[g].length;ids.push(g);labels.push(`<b>${g}</b>`);par.push('c');val.push(n*k+1e-4);tot+=n*k+1e-4;col.push(GC[gi]);
-   D.clues[g].forEach((f,j)=>{ids.push(g+j);labels.push(f);par.push(g);val.push((n*k+1e-4)/n);col.push(rgba(GC[gi],.72))})});
-  val[0]=tot;
-  return{data:[{type:'sunburst',ids,labels,parents:par,values:val,branchvalues:'total',sort:false,rotation:90+(1-p.t)*120,marker:{colors:col,line:{color:'#E4E4F0',width:2}},insidetextorientation:'radial',insidetextfont:{color:labels.map((_,i)=>i?'#fff':INK),size:labels.map((_,i)=>par[i]==='c'?23:15)},leaf:{opacity:1},hoverinfo:'label'}],
-   layout:lay(680,680,{annotations:[note(.5,.5,'<b>35</b><br>clues',{xref:'paper',yref:'paper',font:{size:34,color:INK}})]})}});
-  return(s,init)=>{if(init)c.to({t:1},2400)}}});
-
-/* 4 DATA */
-S.push({sky:['#D5E0EE','#EAE2ED'],steps:2,n:`PRAGYA. To replay Maya’s job honestly we needed every festival’s line-up and every film’s history. Wikipedia gives the line-ups, 2014 to 2022. Wikidata links ${D.match.wikidata} films straight to IMDb; ${(D.match.title_director||0)+(D.match.director_year||0)} more were matched by title or director, with the director checked, and ${D.match.manual} by hand. IMDb’s public files give every director’s and actor’s earlier films and each film’s votes and rating. CLICK: we use the ${D.n.core} films in the six sections Wikipedia lists every year; ${D.n.test} of them are in the six years we test. 2012 and 2013 are missing because Wikipedia has no full line-ups.`,
- html:()=>head('To replay her job, we rebuilt nine Sundance festivals from public data.')+`<div id="wipe" class="abs" style="left:96px;top:220px;width:1408px;height:480px">${box(0,0,1408,480,'p')}</div>
- <div class="abs row" data-s="1" style="left:96px;right:96px;top:744px;gap:64px"><div style="flex:1"><b>Wikipedia</b><div class="soft small">line-ups and sections, 2014 to 2022</div></div><div style="flex:1"><b>Wikidata</b><div class="soft small">which IMDb page each film is</div></div><div style="flex:1"><b>IMDb</b><div class="soft small">earlier films, votes and ratings, snapshot of November 2026</div></div></div>`,
- mount:r=>{const m=D.match,td=(m.title_director||0)+(m.director_year||0),n=D.n,el=r.querySelector('#p'),w=r.querySelector('#wipe');
-  const L=['Linked by Wikidata','Matched by title or director','Matched by hand','films listed','TV titles, left out','usable films','Two patchy sections, left out','films in six sections','Learning only, 2014–16','Test years, 2017–22'],V=[m.wikidata,td,m.manual,n.listed,n.listed-n.usable,n.usable,n.usable-n.core,n.core,n.core-n.test,n.test];
-  const x=[.001,.001,.001,.27,.5,.5,.74,.74,.999,.999],y=[.42,.9,.99,.5,.985,.46,.96,.4,.74,.27];
-  const main='rgba(81,72,184,.30)',gone='rgba(108,110,152,.18)',hot='rgba(42,36,80,.28)';
-  Plotly.newPlot(el,[{type:'sankey',arrangement:'fixed',textfont:{size:22,color:INK,family:'Hanken'},node:{label:L.map((l,i)=>`<b>${fmt(V[i])}</b> ${l}`),x,y,pad:26,thickness:14,line:{width:0},color:[IND,IND,IND,IND,MUTE,IND,MUTE,IND,IND,INK],hovertemplate:'%{label}<extra></extra>'},
-   link:{source:[0,1,2,3,3,5,5,7,7],target:[3,3,3,5,4,7,6,9,8],value:[V[0],V[1],V[2],V[5],V[4],V[7],V[6],V[9],V[8]],color:[main,main,main,main,gone,main,gone,hot,main],hovertemplate:'%{value} films<extra></extra>'}}],lay(1408,480,{margin:{l:4,r:4,t:14,b:26}}),CFG);
-  return(s,init)=>{if(init)run(3000,k=>{w.style.clipPath=k===1?'none':`inset(-20px ${(1-ease(k))*100}% -20px 0)`})}}});
-
-/* 5 FIRST INSTINCT */
-const F=D.f19,NF=F.length,slotF=F.map((d,i)=>i),slotP=(()=>{const o=ridge([...F].sort((a,b)=>b.v-a.v),.5),m=new Map(o.map((d,i)=>[d,i]));return F.map(d=>m.get(d))})();
-S.push({sky:['#DAE5F0','#ECE3EA'],steps:3,n:`PRAGYA. The films of 2019 as a mountain: height is how many IMDb votes each got. CLICK: Maya’s first instinct is what most buyers do: bid on the names she recognises. Line the films up by how famous the director is, and bid on the ten on the left. CLICK: the amber peaks are the year’s ten most-voted films. Her ten bids catch ${D.hits.D}. The second-biggest film, I Am Mother, was a first feature ranked 57th. Across 2017 to 2022, ${D.debuts} of the 60 biggest films were first features, and a fame ranking can never pick them.`,
- html:()=>`<h1 data-s="0-1">The 83 films of 2019, and the audience each one found</h1><h1 data-s="2">Bid on famous directors? It catches only ${D.hits.D} of 2019’s ten biggest films.</h1>`+box(0,180,1600,600,'p')+
- `<div class="abs row" style="left:96px;right:150px;top:790px;gap:0;font-size:23px"><div data-s="1" class="soft" style="flex:1">Most famous director</div><div data-s="2" style="flex:3;text-align:center"><span class="key a"></span>The ten most-voted. Across 2017–22, ${D.debuts} of the 60 biggest were first features.</div><div data-s="1" class="soft" style="flex:1;text-align:right">No earlier films</div></div>`,
+/* 3 FIRST INSTINCT: the mountain, most famous on the right */
+function ridge(v,c){const n=v.length,o=Array(n).fill(null);let l=Math.round(c*(n-1)),r=l+1,left=true;for(const x of v){if((left&&l>=0)||r>=n){o[l--]=x}else{o[r++]=x}left=!left}return o}
+const slotF=F.map((d,i)=>NF-1-i),slotP=(()=>{const o=ridge([...F].sort((a,b)=>b.v-a.v),.5),m=new Map(o.map((d,i)=>[d,i]));return F.map(d=>m.get(d))})();
+S.push({title:'Her first instinct',steps:3,n:`PRAGYA. The films of 2019 as a mountain: height is how many IMDb votes each got. CLICK: Maya’s first instinct is what most buyers do: bid on the names she recognises. Line the films up by how famous the director is, least known on the left, most famous on the right, and bid on the ten at the right. CLICK: the red peaks are the year’s ten most-voted films. Her ten bids catch ${D.hits.D}. The second-biggest film, I Am Mother, was a first feature ranked 57th. Across 2017 to 2022, ${D.debuts} of the 60 biggest films were first features, and a fame ranking can never pick them.`,
+ html:()=>chrome('Her first instinct','Her first instinct',[['0-1','The 83 films of 2019, and the audience each one found.'],['2',`Bid on famous directors? It catches only ${D.hits.D} of 2019’s ten biggest films.`]],
+  `<div style="margin:6px -64px 0">${plot('p',1600,530)}</div><div class="row" style="justify-content:space-between;align-items:baseline;margin-top:6px"><span class="mono" data-s="1" style="font-size:15px;color:var(--grey)">← no earlier films</span><span data-s="2" style="font-size:22px"><b class="c-red">Red:</b> one of the ten most-voted. Across 2017–22, <b>${D.debuts} of the 60</b> biggest were first features.</span><span class="mono" data-s="1" style="font-size:15px;color:var(--grey)">most famous director →</span></div>`),
  mount:r=>{const c=chart(r.querySelector('#p'),{t:0,o:0,h:0,g:0},p=>{const pts=F.map((d,i)=>({d,x:lerp(slotP[i],slotF[i],p.o),y:d.v/1000*p.t})).sort((a,b)=>a.x-b.x);
-  const xs=pts.map(q=>q.x),ys=pts.map(q=>q.y),top=pts.filter(q=>q.d.hp),rest=pts.filter(q=>!q.d.hp);
-  const tag=(t,text,xs,ys,xa='left')=>{const q=pts.find(q=>q.d.t===t);return{x:q.x,y:q.y,text,showarrow:true,arrowhead:0,arrowwidth:1,arrowcolor:SOFT,ax:xs,ay:ys,xanchor:xa,align:xa,font:{size:21,color:INK},opacity:clamp(p.g*2-1)}};
-  return{data:[{x:[-12,-1.6,...xs,83.6,95],y:[0,0,...ys,0,0],mode:'lines',fill:'tozeroy',fillcolor:rgba(SNOW,.92),line:{color:IND,width:2.5,shape:'linear'},hoverinfo:'skip'},
-   {x:rest.map(q=>q.x),y:rest.map(q=>q.y),mode:'markers',marker:{opacity:1,size:rest.map(q=>q.d.f<=10?9+5*p.h:9),color:rest.map(q=>q.d.f<=10&&p.h>.5?SNOW:rgba(IND,.55)),line:{width:rest.map(q=>q.d.f<=10?3*p.h:0),color:SLATE}},text:rest.map(q=>`${esc(q.d.t)}<br>${fmt(q.d.v)} votes, director fame ${ord(q.d.f)}`),hovertemplate:'%{text}<extra></extra>'},
-   {x:top.map(q=>q.x),y:top.map(q=>q.y),mode:'markers',marker:{opacity:1,size:9+11*p.g,color:p.g>.02?AMB:rgba(IND,.55),line:{width:2*p.g,color:SNOW}},text:top.map(q=>`${esc(q.d.t)}<br>${fmt(q.d.v)} votes, director fame ${ord(q.d.f)}`),hovertemplate:'%{text}<extra></extra>'}],
-  layout:lay(1600,600,{xaxis:ax({visible:false,range:[-6,88.5]}),yaxis:ax({visible:false,range:[-1,136]}),
-   shapes:[{type:'rect',x0:-.8,x1:9.5,y0:0,y1:124,fillcolor:rgba(SLATE,.16*p.h),line:{width:0},layer:'below'}],
-   annotations:[note(4.4,130,'Her ten bids',{op:p.h,font:{size:26,color:INK}}),
-    ...(p.g>.5?[tag('I Am Mother','<b>I Am Mother</b>, second biggest<br>57th by fame, a first feature',40,-34),tag('The Farewell','<b>The Farewell</b><br>33rd by fame',60,-70),tag('Fighting with My Family','<b>Fighting with My Family</b><br>11th by fame, just missed',46,-24)]:[])]})}});
-  return(s,init)=>{c.to({t:1,o:s>=1?1:0,h:s>=1?1:0,g:s>=2?1:0},s===1?2400:init?1900:1200)}}});
+  const top=pts.filter(q=>q.d.hp),rest=pts.filter(q=>!q.d.hp),hov=q=>`${esc(q.d.t)}<br>${fmt(q.d.v)} votes, director fame ${ord(q.d.f)}`;
+  const tag=(t,text,ax_,ay_,xa)=>{const q=pts.find(q=>q.d.t===t);return{x:q.x,y:q.y,text,showarrow:true,arrowhead:0,arrowwidth:1.5,arrowcolor:RED,ax:ax_,ay:ay_,xanchor:xa,align:xa,font:{size:19,color:INK},opacity:clamp(p.g*2-1)}};
+  return{data:[{x:[-12,-1.4,...pts.map(q=>q.x),83.4,95],y:[0,0,...pts.map(q=>q.y),0,0],mode:'lines',fill:'tozeroy',fillcolor:'rgba(0,0,0,.07)',line:{color:INK,width:2.5},hoverinfo:'skip'},
+   {x:rest.map(q=>q.x),y:rest.map(q=>q.y),mode:'markers',marker:{opacity:1,size:rest.map(q=>q.d.f<=10?9+6*p.h:8),color:rest.map(q=>q.d.f<=10?rgba(INK,.45+.55*p.h):'rgba(0,0,0,.45)'),line:{width:0}},text:rest.map(hov),hovertemplate:'%{text}<extra></extra>'},
+   {x:top.map(q=>q.x),y:top.map(q=>q.y),mode:'markers',marker:{opacity:1,size:9+14*p.g,color:p.g>.02?RED:'rgba(0,0,0,.45)',line:{width:2.5*p.g,color:WHITE}},text:top.map(hov),hovertemplate:'%{text}<extra></extra>'}],
+  layout:lay(1600,530,{xaxis:ax({visible:false,range:[-5,87]}),yaxis:ax({visible:false,range:[-1,134]}),
+   shapes:[{type:'rect',x0:72.4,x1:83,y0:0,y1:122,fillcolor:rgba(INK,.07*p.h),line:{width:0},layer:'below'}],
+   annotations:[mono(77.7,127,'<b>Her ten bids</b>',{op:p.h,z:18}),...(p.g>.5?[tag('I Am Mother','<b>I Am Mother</b>, #2 film of the year<br>ranked 57th by fame, a first feature',-50,-16,'right'),tag('The Boy Who Harnessed the Wind','<b>The Boy Who Harnessed<br>the Wind</b>, #9, ranked 56th',44,-30,'left'),tag('The Farewell','<b>The Farewell</b><br>ranked 33rd',-40,-44,'right'),tag('Fighting with My Family','<b>Fighting with My Family</b><br>11th, just missed',-46,-22,'right')]:[])]})}});
+  return(s,init)=>c.to({t:1,o:s>=1?1:0,h:s>=1?1:0,g:s>=2?1:0},s===1?2600:init?1900:1200)}});
 
-/* 6 LEARN, REHEARSE, BID */
-const Y6=[2014,2015,2016,2017,2018,2019];
-const dots=Y6.flatMap((y,yi)=>Array.from({length:D.per_year[yi]},(_,i)=>({y,yi,i,x:yi*8+(i%6),yy:Math.floor(i/6)})));
-S.push({sky:['#DEE9F2','#EDE5EA'],steps:3,n:`ARCHIT. A better way is to let past festivals do the scoring. Three steps, all before Maya flies in. One, learn: take the ${D.train[2]} films of 2014 to 2018, whose results we already know, and let the model work out how many points each clue is worth. The model is ridge regression: a weighted sum of the clues, kept cautious so it doesn’t over-react to a few films. CLICK. Two, rehearse, which is our validation: pretend it is January 2018, learn from 2014 to 2017 only, predict 2018, and keep the caution setting that predicted 2018 best. It tries seven settings; for 2019 it chose a moderate one, alpha ${R.alpha19}. CLICK. Three, bid, which is the test: score the 83 films of 2019, sort them, and bid on the top ten (amber: the ten model A chose). 2019’s results stay hidden until we check.`,
- html:()=>head('Let past festivals do the scoring: learn, rehearse, then bid.')+box(96,204,1408,390,'p')+
- `<div class="abs" style="left:96px;top:616px;width:1408px;height:130px">${[['Learn (training)',`Study the ${D.train[2]} films of 2014–2018, whose results are known. The model works out how many points each clue is worth.`],['Rehearse (validation)','Pretend it is January 2018: learn from 2014–17, predict 2018, and keep the setting that predicted it best.'],['Bid (test)','Score the 83 films of 2019, sort them, and bid on the top ten. The results stay hidden until we check.']].map(([a,b],i)=>`<div class="abs" data-s="${i}${i<2?'-'+i:''}" style="left:0;top:0;width:1408px"><h2 style="font-size:42px">${a}</h2><div style="font-size:27px;margin-top:6px">${b}</div></div>`).join('')}</div>
- <div class="abs soft" style="left:96px;top:796px;width:1330px;font-size:22px">The model, ridge regression: score = the sum of (points for each clue × its value). A caution setting keeps the points small.</div>`,
- mount:r=>{const c=chart(r.querySelector('#p'),{l:0,r:0,b:0},p=>{const col=[],ln=[],sz=[],lc=[];dots.forEach(d=>{let a=0,ring=0,g=0;
-   if(d.yi<=4){a=clamp(p.l*6-d.yi-d.i/110);if(d.yi===4){a*=1-p.r;ring=p.r}}else{ring=p.b;g=F[(d.i*37)%83].A?clamp((p.b-.4)*3-d.i/83):0}
-   col.push(g>0?AMB:a>.02?rgba(IND,.18+.67*a):rgba(SNOW,ring?.95:.55));lc.push(g>0?SNOW:ring>.1?INK:MUTE);ln.push(g>0?2:ring>.1?1.6:1);sz.push(13+9*g)});
-  const lab=[['learn',p.l*(1-p.r*0)],['learn',p.l],['learn',p.l],['learn',p.l],[p.r>.5?'check':'learn',p.l],['bid',p.b]];
-  return{data:[{x:dots.map(d=>d.x),y:dots.map(d=>d.yy),mode:'markers',marker:{opacity:1,size:sz,color:col,line:{color:lc,width:ln}},hoverinfo:'skip'}],
-   layout:lay(1408,390,{xaxis:ax({visible:false,range:[-1,47]}),yaxis:ax({visible:false,range:[-2.3,16.6]}),annotations:Y6.flatMap((y,i)=>[note(i*8+2.5,16,String(y),{font:{size:28,color:INK}}),note(i*8+2.5,-1.6,lab[i][0],{op:clamp(lab[i][1]*6-(i<5?i:0)),font:{size:24,color:SOFT}})])})}});
-  return(s)=>c.to({l:1,r:s===1?1:0,b:s>=2?1:0},s===0?2400:1300)}});
+/* 4 THE TIME MACHINE */
+const DOTS=ALL.flatMap((y,yi)=>Array.from({length:D.per_year[yi]},(_,i)=>({yi,y,i,x:yi*8+(i%6),r:Math.floor(i/6),d:((yi*31+i*17)%97)/97})));
+S.push({title:'The time machine',steps:3,n:`PRAGYA first. To replay Maya’s job we rebuilt nine festivals from public data. Every dot is one film. Wikipedia gives the line-ups; Wikidata links ${D.match.wikidata} films to IMDb, ${(D.match.title_director||0)+(D.match.director_year||0)} more are matched by title or director, ${D.match.manual} by hand; IMDb gives the histories and outcomes. We use the ${D.n.core} films in the six sections listed every year. CLICK, ARCHIT takes over: let past festivals do the scoring. Learn (training): the model works out how many points each clue is worth. Rehearse (validation): pretend it is January 2018, learn from 2014 to 2017, predict 2018, keep the caution setting that did best; it tries seven, and for 2019 chose alpha ${R.alpha19}. Then learn again from all of 2014 to 2018, ${D.train[2]} films. Bid (test): score 2019, take the top ten. The model is ridge regression: a weighted sum of the clues, kept cautious. CLICK: one festival could be luck, so the time machine replays six Januaries, learning only from earlier festivals. A random split would let 2021’s films teach the model about 2017; no buyer learns from the future. Every list of ten is scored from 0%, ten films at random, to 100%, the best ten in hindsight.`,
+ html:()=>chrome('The method',[['0-0','The data'],['1-1','A better way'],['2','One festival could be luck']],[['0-0','To replay her job, we rebuilt nine festivals, film by film.'],['1-1','Let past festivals do the scoring: learn, rehearse, bid.'],['2','So the time machine replays Maya’s January six times.']],
+  plot('p',1472,400,'margin-top:20px')+`<div class="stack" style="margin-top:14px">
+  <div data-s="0-0" class="row" style="gap:0">${[[D.n.listed,'films listed on Wikipedia, all matched to IMDb'],[D.n.usable,'usable (5 TV titles out)'],[D.n.core,'in the 6 sections listed every year'],[D.n.test,'in the six test years']].map(([n,l],i)=>`<div style="flex:1;${i?'padding-left:26px;border-left:1px solid #000':''}"><div style="font-weight:800;font-size:68px;letter-spacing:-2.5px;line-height:1;${i===2?'color:var(--red)':''}">${num(n)}</div><div class="mono" style="font-size:16px;margin-top:8px;max-width:310px">${l}</div></div>`).join('')}</div>
+  <div data-s="1-1" class="row">${[['Learn','Training',`Study past festivals, whose results are known. The model works out how many points each clue is worth.`,'#000'],['Rehearse','Validation','Learn from 2014–17, predict 2018, and keep the caution setting that predicted it best.','#8A8A8A'],['Bid','Test','Learn from all of 2014–18, score 2019, bid on the top ten. Results stay hidden until we check.',RED]].map(([a,b,d,c])=>`<div style="flex:1;border-top:4px solid ${c};padding-top:12px"><div style="display:flex;align-items:baseline;gap:14px"><h2 style="font-size:30px">${a}</h2><span class="mono" style="font-size:15px;font-weight:700;color:${c}">${b}</span></div><div style="font-size:22px;margin-top:4px">${d}</div></div>`).join('')}</div>
+  <div data-s="2" class="row" style="align-items:stretch"><div style="width:470px"><div class="big" id="yr" style="color:var(--red)">2022</div><div id="tr" style="font-size:24px;margin-top:8px"></div></div><div class="tile bg-ink" style="flex:1;justify-content:center"><div class="mono" style="font-size:16px;font-weight:700">How each list of ten is scored</div><div style="display:flex;align-items:center;gap:18px;margin-top:12px;font-size:23px"><span><b>0%</b> ten at random</span><span style="flex:1;height:14px;border-radius:7px;background:linear-gradient(90deg,#444,var(--pink))"></span><span><b>100%</b> the best ten, in hindsight</span></div></div></div></div>`),
+ mount:r=>{const yr=r.querySelector('#yr'),tr=r.querySelector('#tr');
+  const c=chart(r.querySelector('#p'),{t:0,k:0,w:2019},p=>{const w=Math.min(2022,Math.floor(p.w)),fr=clamp((p.w-w)*2.2);yr.textContent=w;tr.innerHTML=`bid on ten, after learning from <b>${D.train[w-2017]} past films</b>`;
+   const role=y=>y<w-1?INK:y===w-1?'#8A8A8A':y===w?RED:null;
+   const pos=DOTS.map(d=>{const t=out(clamp(p.t*2-d.d));return[d.x,lerp(d.r+16,d.r,t),t]});
+   const scan=lerp(-1,9,clamp(p.k));
+   const col=DOTS.map((d,i)=>{const R0=role(d.y);let on=p.k>=1?1:clamp((scan-d.yi)*1.5);if(p.k>=1&&d.y===w)on=fr;const base='#CFCFCF';return R0&&on>0?blend(base,R0,on):rgba(base,pos[i][2])});
+   return{data:[{x:pos.map(q=>q[0]),y:pos.map(q=>q[1]),mode:'markers',marker:{opacity:1,size:15,color:col,line:{width:0}},hoverinfo:'skip'}],
+    layout:lay(1472,400,{xaxis:ax({visible:false,range:[-1.6,70.7]}),yaxis:ax({visible:false,range:[-2.2,17]}),
+     shapes:p.k>0?[{type:'rect',x0:(w-2014)*8-1.3,x1:(w-2014)*8+6.3,y0:-1,y1:15,line:{color:rgba(RED,p.k),width:4},fillcolor:'rgba(0,0,0,0)'}]:[],
+     annotations:ALL.flatMap((y,i)=>[mono(i*8+2.5,16.2,`<b>${y}</b>`,{z:18}),...(p.k>.6?[mono(i*8+2.5,-1.75,y<w-1?'learn':y===w-1?'rehearse':y===w?'bid':'',{z:15,c:y===w?RED:GREY,op:clamp(p.k*3-2)})]:[])])})}});
+  return(s,init)=>{if(s===0){c.to({t:1,k:0,w:2019},init?2400:700);if(init)count(r,2000)}else if(s===1){c.set({w:2019.99});c.to({t:1,k:1,w:2019.99},2600,lin)}else{c.set({t:1,k:1,w:2017});c.to({w:2022.99},7200,lin)}}}});
 
-/* 7 TWO MODELS */
-const LR=[...D.learned].reverse();
-S.push({sky:['#E0EAF3','#EEE6EA'],steps:3,n:`ARCHIT. Maya’s team builds two versions of the same model, because she has two possible goals. Same 35 clues, same method; only the goal differs. Right of the line raises the prediction, left lowers it; averaged over our six runs. First A, which learns from past films’ votes: it rewards famous casts, horror and longer films, and even gives first-time directors a small plus. CLICK. B learns from ratings: it rewards documentaries and longer films, and marks a famous cast’s typical film down. CLICK. So their lists barely overlap. Each dot is one pick, 60 per model over six years; filled dots are documentaries: ${sg(R.doc_share.B_ridge)} of B’s picks, ${sg(R.doc_share.A_ridge)} of A’s. They picked the same film only ${sum(R.shared.AB)} time.`,
- html:()=>head('Same clues, different goals: A learned that casts sell, B that documentaries rate well.')+box(96,220,930,580,'p')+
- `<div class="abs" style="left:96px;top:818px;font-size:22px"><span class="key a"></span>Model A, audience<span data-s="1" style="margin-left:36px"><span class="key b"></span>Model B, acclaim</span></div>
- <div class="abs" data-s="2" style="left:1090px;top:238px;width:414px"><h2>Documentaries among each model’s 60 picks</h2></div>`+`<div data-s="2">${box(1090,330,414,490,'q')}</div>`,
- mount:r=>{const c=chart(r.querySelector('#p'),{a:0,b:0},p=>{const y=LR.map((_,i)=>i),A=LR.map(d=>d.a*p.a),B=LR.map(d=>d.b*p.b);
-   const tail=(v,c,dy)=>({x:v.flatMap(q=>[0,q,null]),y:y.flatMap(i=>[i+dy,i+dy,null]),mode:'lines',line:{color:rgba(c,.45),width:5},hoverinfo:'skip'});
-   const dot=(v,c,dy,n)=>({x:v,y:y.map(i=>i+dy),mode:'markers',marker:{opacity:1,size:22,color:c,line:{color:SNOW,width:2}},text:LR.map((d,i)=>`${d.f}: ${n} ${sd(n==='A'?d.a:d.b)}`),hovertemplate:'%{text}<extra></extra>'});
-   const bd=.17*p.b;
-   return{data:[tail(A,AMB,bd),...(p.b>.01?[tail(B,IND,-bd)]:[]),dot(A,AMB,bd,'A'),...(p.b>.01?[dot(B,IND,-bd,'B')]:[])],
-    layout:lay(930,580,{margin:{l:300,r:20,t:44,b:0},xaxis:ax({range:[-.22,.34],showticklabels:false,zeroline:true,zerolinecolor:INK,zerolinewidth:1.5}),yaxis:ax({range:[-.6,7.6],tickvals:y,ticktext:LR.map(d=>d.f+'    '),tickfont:{size:22,color:INK}}),
-     annotations:[note(-.02,1.0,'lowers the prediction',{yref:'paper',yanchor:'bottom',xanchor:'right',font:{size:20,color:SOFT}}),note(.02,1.0,'raises it',{yref:'paper',yanchor:'bottom',xanchor:'left',font:{size:20,color:SOFT}}),
-      note(LR[7].a,7+bd,sd(LR[7].a),{xanchor:'left',xshift:18,op:clamp(p.a*4-3)}),note(LR[7].b,7-bd,sd(LR[7].b),{xanchor:'right',xshift:-18,op:clamp(p.b*4-3)}),note(LR[1].b,1-bd,sd(LR[1].b),{xanchor:'left',xshift:18,op:clamp(p.b*4-3)})]})}});
-  const q=chart(r.querySelector('#q'),{t:0},p=>{const tr=(n,col,y0)=>({x:[...Array(60).keys()].map(i=>i%12),y:[...Array(60).keys()].map(i=>y0-Math.floor(i/12)),mode:'markers',marker:{opacity:1,size:22,color:[...Array(60).keys()].map(i=>i<n*p.t?col:rgba(SNOW,.8)),line:{color:col,width:2}},hoverinfo:'skip'});
-   return{data:[tr(D.docs.A,AMB,12.2),tr(D.docs.B,IND,4.4)],layout:lay(414,490,{xaxis:ax({visible:false,range:[-.7,11.7]}),yaxis:ax({visible:false,range:[-1.2,15]}),annotations:[note(-.5,14,`<b>${D.docs.A}</b> of A’s 60`,{xanchor:'left',font:{size:27,color:INK}}),note(-.5,6.2,`<b>${D.docs.B}</b> of B’s 60`,{xanchor:'left',font:{size:27,color:INK}})]})}});
-  return s=>{c.to({a:1,b:s>=1?1:0},1500);q.to({t:s>=2?1:0},1600)}}});
+/* 5 TWO MODELS: the clue map */
+S.push({title:'Two models',steps:3,n:`ARCHIT. Maya’s team builds two versions of the same model, because she has two goals. Every bubble is one clue. First model A, which learns from past votes: clues that slide right raise the predicted audience. Famous casts go furthest, then horror, longer films, even first-time directors. CLICK. Now model B, same clues, same method, but it learns from ratings: clues that rise lift predicted acclaim. Longer films and documentaries rise; a famous cast sinks. The bottom-right corner is what sells but doesn’t win praise; the top-left is the reverse. CLICK. So the lists barely overlap. One square per pick, 60 per model over six years, filled for documentaries: ${D.docs.A} of A’s, ${D.docs.B} of B’s. They picked the same film only ${sum(R.shared.AB)} time.`,
+ html:()=>chrome('Two models','Two goals, two models','Same clues, different goals: A learned that casts sell, B that documentaries rate well.',
+  `<div class="row" style="margin-top:14px;gap:36px">${plot('p',1030,590)}<div class="col" style="flex:1;gap:20px;justify-content:center"><div style="border-top:4px solid var(--blue);padding-top:10px"><h2 class="c-blue" style="font-size:29px">Model A, audience</h2><div style="font-size:21px">learns what predicts votes</div></div><div data-s="2">${plot('qa',400,130)}</div><div data-s="1" style="border-top:4px solid var(--violet);padding-top:10px"><h2 class="c-violet" style="font-size:29px">Model B, acclaim</h2><div style="font-size:21px">learns what predicts rating</div></div><div data-s="2">${plot('qb',400,130)}</div></div></div>`),
+ mount:r=>{const L=D.clues,O={'Famous cast (typical film)':[-24,0,'right'],'Famous cast (best film)':[20,4,'left'],'Famous director':[20,8,'left'],'First-time director':[-18,8,'right'],'Horror':[20,14,'left'],'Midnight section':[-20,0,'right'],'Documentary':[-20,-2,'right'],'Longer runtime':[20,-8,'left']};
+  const c=chart(r.querySelector('#p'),{a:0,b:0},p=>{const col=d=>!d.lab?'#CFCFCF':Math.abs(d.a)*p.a>=Math.abs(d.b)*p.b?BLUE:VIO;const ls=[...L].sort((x,y)=>x.lab-y.lab);
+   const pos=d=>[d.a*ease(clamp(p.a*1.25-(.25-Math.min(.25,Math.abs(d.a))))),d.b*p.b];
+   return{data:[{x:ls.filter(d=>d.lab).flatMap(d=>[0,pos(d)[0],null]),y:ls.filter(d=>d.lab).flatMap(d=>[0,pos(d)[1],null]),mode:'lines',line:{color:'rgba(0,0,0,.13)',width:2},hoverinfo:'skip'},
+    {x:ls.map(d=>pos(d)[0]),y:ls.map(d=>pos(d)[1]),mode:'markers',marker:{opacity:1,size:ls.map(d=>d.lab?30:12),color:ls.map(col),line:{color:WHITE,width:2.5}},text:ls.map(d=>`${d.f}<br>audience ${d.a.toFixed(2)}, acclaim ${d.b.toFixed(2)}`),hovertemplate:'%{text}<extra></extra>'}],
+    layout:lay(1030,590,{xaxis:ax({range:[-.17,.335],showticklabels:false}),yaxis:ax({range:[-.215,.19],showticklabels:false}),
+     shapes:[{type:'rect',x0:0,x1:.335,y0:-.215,y1:0,fillcolor:rgba(BLUE,.07*p.b),line:{width:0},layer:'below'},{type:'rect',x0:-.17,x1:0,y0:0,y1:.19,fillcolor:rgba(VIO,.07*p.b),line:{width:0},layer:'below'},{type:'line',x0:-.17,x1:.335,y0:0,y1:0,line:{color:BLUE,width:3},layer:'below'},{type:'line',x0:0,x1:0,y0:-.215,y1:.19,line:{color:rgba(VIO,p.b),width:3},layer:'below'}],
+     annotations:[mono(.333,-.013,'<b>more audience →</b>',{xanchor:'right',c:BLUE}),mono(.006,.18,'<b>↑ more acclaim</b>',{xanchor:'left',c:VIO,op:p.b}),mono(.33,-.203,'sells, but rates lower',{xanchor:'right',c:BLUE,op:p.b}),mono(-.165,.18,'rates well, draws fewer',{xanchor:'left',c:VIO,op:p.b,yshift:0}),
+      ...L.filter(d=>d.lab).map(d=>{const[x,y]=pos(d),o=O[d.f],k=p.b<.5&&p.a>0;return note(x,y,`<b>${d.f}</b>`,{bgcolor:'rgba(255,255,255,.75)',borderpad:1,xanchor:o[2],xshift:o[0],yshift:o[1],align:o[2],font:{size:20,color:INK},op:clamp(p.b*3-1.6)})}),
+      ...(p.b<.45?[['Famous cast (typical film)',-34,'right'],['Horror',34,'center'],['Documentary',34,'center']].map(([n,dy,xa])=>{const d=L.find(q=>q.f===n),[x,y]=pos(d);return note(x,y,`<b>${n}</b>`,{xanchor:xa,yshift:dy,op:clamp(p.a*4-3)*clamp(1-p.b*3),font:{size:20,color:INK}})}):[])]})}});
+  const wf=(id,n,col,nm)=>chart(r.querySelector(id),{t:0},p=>{const I=[...Array(60).keys()];return{data:[{x:I.map(i=>i%20),y:I.map(i=>-Math.floor(i/20)),mode:'markers',marker:{opacity:1,symbol:'square',size:15,color:I.map(i=>i<n*p.t?col:'#E4E4E4')},hoverinfo:'skip'}],layout:lay(400,130,{xaxis:ax({visible:false,range:[-.6,19.6]}),yaxis:ax({visible:false,range:[-2.8,2.6]}),annotations:[note(-.5,1.6,`<b style="color:${col}">${n} of ${nm}’s 60</b> picks were documentaries`,{xanchor:'left',font:{size:20,color:INK}})]})}});
+  const qa=wf('#qa',D.docs.A,BLUE,'A'),qb=wf('#qb',D.docs.B,VIO,'B');
+  return s=>{c.to({a:1,b:s>=1?1:0},1900);qa.to({t:s>=2?1:0},1600);qb.to({t:s>=2?1:0},1600)}}});
 
-/* 8 THE 2019 BIDS */
-const thr=(k)=>{const v=F.map(d=>d[k]).sort((a,b)=>b-a);return k==='v'?Math.log10(Math.sqrt(v[9]*v[10])):(v[9]+v[10])/2},TV=thr('v'),TQ=thr('q');
+/* 6 THE REVEAL MAP */
+const thr=k=>{const v=F.map(d=>d[k]).sort((a,b)=>b-a);return k==='v'?Math.log10(Math.sqrt(v[9]*v[10])):(v[9]+v[10])/2},TV=thr('v'),TQ=thr('q');
 const pick=k=>F.filter(d=>d[k]).sort((a,b)=>a[k]-b[k]);
-const COLS=[['D','Director fame',SLATE,'hp'],['A','Model A, audience',AMB,'hp'],['B','Model B, acclaim',IND,'hq']];
-S.push({sky:['#E0EAF3','#F0E6E6'],steps:4,n:`ARCHIT. Back to Park City. First, the ten films each approach would bid on in January 2019. CLICK: years later. Every film of 2019 is on this map: further right means more votes, higher means better rated. The shaded zone is the year’s top ten by votes. Director fame’s ten landed ${D.hits.D} inside. CLICK: model A, ${D.hits.A}. CLICK: model B aims for the top band, the ten best rated, and got ${D.hits.B}. A random ten would catch about one. Nobody picked The Farewell, which ended up in both top tens: no method is magic. 2019 was chosen as our example before we saw any results.`,
- html:()=>`<h1 data-s="0-0">January 2019: the ten films each approach would bid on</h1><h1 data-s="1-1">Years later: director fame found ${D.hits.D} of the ten most-watched films.</h1><h1 data-s="2-2">Model A found ${D.hits.A} of the ten most-watched films.</h1><h1 data-s="3">Model B found ${D.hits.B} of the ten best-rated. Nobody found The Farewell.</h1>
- <div class="abs row" data-s="0-0" style="left:96px;right:96px;top:200px;gap:56px">${COLS.map(([k,n,c])=>`<div style="flex:1;min-width:0"><h2 style="border-top:6px solid ${c};padding:14px 0 8px">${n}</h2>${pick(k).map((d,i)=>`<div class="li"><span class="n">${i+1}</span><span>${esc(d.t)}</span><span class="soft" style="font-size:19px">${d.doc?'documentary':d.deb?'first feature':''}</span></div>`).join('')}</div>`).join('')}</div>
- <div data-s="1">${box(96,200,960,650,'p')}</div>
- ${COLS.map(([k,n,c,h],j)=>`<div class="abs" data-s="${j+1}${j<2?'-'+(j+1):''}" style="left:1110px;top:200px;width:394px"><h2 style="border-top:6px solid ${c};padding:14px 0 8px">${n}</h2>${pick(k).map((d,i)=>`<div class="li ${d[h]?'hit':'miss'}"><span class="n">${d[h]?'●':''}</span><span>${esc(d.t)}</span><span class="v">${k==='B'?d.q.toFixed(2):kf(d.v)}</span></div>`).join('')}<div style="margin-top:14px;font-size:23px">${sum(pick(k).map(d=>+d[h]))} of 10 in the top ten by ${k==='B'?'rating':'votes'}</div></div>`).join('')}`,
- mount:r=>{const jit=d=>0;const c=chart(r.querySelector('#p'),{t:0,D:0,A:0,B:0,zx:0,zy:0,w:0},p=>{
-   const X=d=>lerp(3.6,Math.log10(d.v),p.t),Y=d=>lerp(6.4,d.q,p.t);
-   const lay1=COLS.map(([k,n,c,h])=>{const P=pick(k);return{x:P.map(X),y:P.map(Y),mode:'markers',marker:{opacity:1,size:P.map(d=>(d[h]?27:17)*(.3+.7*p[k])),color:P.map(d=>k==='D'?rgba(d[h]?SLATE:SNOW,p[k]):rgba(c,p[k]*(d[h]?1:.55))),line:{color:P.map(d=>rgba(k==='D'?SLATE:SNOW,p[k])),width:k==='D'?3:2}},opacity:1,visible:p[k]>.02,text:P.map(d=>`${esc(d.t)}<br>${fmt(d.v)} votes, rated ${d.r.toFixed(1)}`),hovertemplate:'%{text}<extra></extra>'}});
-   const fa=F.find(d=>d.t==='The Farewell');
-   return{data:[{x:F.map(X),y:F.map(Y),mode:'markers',marker:{opacity:1,size:11,color:rgba(SLATE,.38)},text:F.map(d=>`${esc(d.t)}<br>${fmt(d.v)} votes, rated ${d.r.toFixed(1)}`),hovertemplate:'%{text}<extra></extra>'},...lay1],
-    layout:lay(960,650,{margin:{l:70,r:10,t:10,b:74},xaxis:ax({range:[.9,5.3],tickvals:[1,2,3,4,5],ticktext:['10','100','1,000','10,000','100,000'],title:{text:'IMDb votes',font:{size:21,color:SOFT}}}),yaxis:ax({range:[5.35,8.25],tickvals:[5.5,6,6.5,7,7.5,8],tickformat:'.1f',title:{text:'Rating, adjusted for few votes',font:{size:21,color:SOFT}}}),
-     shapes:[{type:'rect',x0:TV,x1:5.3,y0:5.35,y1:8.25,fillcolor:rgba(AMB,.14*p.zx),line:{width:0},layer:'below'},{type:'rect',x0:.9,x1:5.3,y0:TQ,y1:8.25,fillcolor:rgba(IND,.12*p.zy),line:{width:0},layer:'below'}],
-     annotations:[note(5.27,8.2,'Top ten<br>by votes',{xanchor:'right',yanchor:'top',align:'right',op:p.zx}),note(.96,8.2,'Top ten by rating',{xanchor:'left',yanchor:'top',op:p.zy}),
-      ...(p.w>.5?[{x:X(fa),y:Y(fa),text:'<b>The Farewell</b>',showarrow:true,arrowhead:0,arrowcolor:INK,ax:-70,ay:-40,font:{size:21,color:INK}}]:[])]})}});
-  return(s,init)=>{c.to({t:s>=1?1:0,D:s===1?1:0,A:s===2?1:0,B:s===3?1:0,zx:s===1||s===2?1:0,zy:s===3?1:0,w:s===3?1:0},s===1?1900:1100)}}});
+const COLS=[['D','Director fame',INK,'hp','popularity','baseline'],['A','A · Audience',BLUE,'hp','popularity','A_ridge'],['B','B · Acclaim',VIO,'hq','quality','B_ridge']];
+const lrow=(d,i,c,hit,show,right)=>`<div class="thin" style="display:flex;align-items:center;gap:12px;height:45px;padding:0 10px;${hit?`background:${rgba(c,.12)};box-shadow:inset 5px 0 0 ${c}`:''}"><span class="mono" style="font-size:15px;width:28px;color:var(--grey)">${i+1}</span><span class="ell" style="flex:1;font-size:22px;${hit?'font-weight:700;':''}${show&&!hit?'color:var(--grey)':''}">${esc(d.t)}</span>${right}</div>`;
+S.push({title:'The 2019 bids',steps:4,n:`ARCHIT. Back to Park City. First, the ten films each approach would bid on in January 2019. CLICK: years later. Every film of 2019 is on this map: further right means more votes, higher means better rated. The shaded zone is the year’s top ten by votes. Director fame’s ten landed ${D.hits.D} inside. CLICK: model A, ${D.hits.A}. CLICK: model B aims for the top band, the ten best rated, and got ${D.hits.B}. A random ten would catch about one. Nobody picked The Farewell, which ended up in both top tens: no method is magic. 2019 was chosen as our example before we saw any results.`,
+ html:()=>chrome('January 2019',[['0-0','Park City, January 2019'],['1','The reveal']],[['0-0','January 2019: the ten films each approach would bid on.'],['1-1',`Years later: director fame found ${D.hits.D} of the ten most-watched films.`],['2-2',`Model A found ${D.hits.A} of the ten most-watched films.`],['3',`Model B found ${D.hits.B} of the ten <span style="white-space:nowrap">best-rated.</span> Nobody found The Farewell.`]],
+  `<div class="stack grow" style="margin-top:20px"><div class="row" data-s="0-0" style="align-items:flex-start">${COLS.map(([k,n,c])=>`<div class="col" style="flex:1;min-width:0"><div class="tile" style="background:${c};padding:12px 18px;flex-direction:row;justify-content:space-between;align-items:baseline"><h2 style="font-size:28px">${n}</h2><span class="mono" style="font-size:15px">its ten bids</span></div>${pick(k).map((d,i)=>lrow(d,i,c,false,false,d.doc||d.deb?`<span class="mono" style="font-size:13px;border:1.5px solid ${RED};color:${RED};border-radius:5px;padding:1px 6px">${d.doc?'doc':'1st film'}</span>`:'')).join('')}</div>`).join('')}</div>
+  <div data-s="1">${plot('p',960,596)}</div>
+  ${COLS.map(([k,n,c,h,o,m],j)=>`<div class="col" data-s="${j+1}${j<2?'-'+(j+1):''}" style="margin-left:1010px;width:462px"><div class="tile" style="background:${c};padding:12px 18px;flex-direction:row;justify-content:space-between;align-items:baseline"><h2 style="font-size:28px">${n}</h2><span class="mono" style="font-size:15px">${k==='B'?'adj. rating':'votes today'}</span></div>${pick(k).map((d,i)=>lrow(d,i,c,d[h],true,`<span class="mono" style="font-size:17px;${d[h]?`font-weight:700;color:${c}`:'color:var(--grey)'}">${k==='B'?d.q.toFixed(2):kf(d.v)}</span>`)).join('')}<div class="mono" style="font-size:17px;font-weight:700;padding:10px 10px 0;color:${c};display:flex;justify-content:space-between"><span>${sum(pick(k).map(d=>+d[h]))} of 10 in the top ten</span><span>score ${sg(R.years[o][m][2])}</span></div></div>`).join('')}</div>`),
+ mount:r=>{const c=chart(r.querySelector('#p'),{t:0,D:0,A:0,B:0,zx:0,zy:0,w:0},p=>{
+   const X=d=>lerp(3.6,Math.log10(d.v),p.t),Y=d=>lerp(6.5,d.q,p.t),hov=d=>`${esc(d.t)}<br>${fmt(d.v)} votes, rated ${d.r.toFixed(1)}`;
+   const on=COLS.map(([k,n,c])=>{const P=pick(k),h=k==='B'?'hq':'hp';return{x:P.map(X),y:P.map(Y),mode:'markers',marker:{opacity:1,size:P.map(d=>(d[h]?30:17)*(.3+.7*p[k])),color:P.map(d=>rgba(c,p[k]*(d[h]?1:.4))),line:{color:rgba(WHITE,p[k]),width:2.5}},visible:p[k]>.02,text:P.map(hov),hovertemplate:'%{text}<extra></extra>'}});
+   const fa=F[FAR];
+   return{data:[{x:F.map(X),y:F.map(Y),mode:'markers',marker:{opacity:1,size:12,color:'rgba(0,0,0,.22)'},text:F.map(hov),hovertemplate:'%{text}<extra></extra>'},...on,...(p.w>.02?[{x:[X(fa)],y:[Y(fa)],mode:'markers',marker:{opacity:1,size:30*p.w,color:RED,line:{color:WHITE,width:2.5}},hovertemplate:'The Farewell<extra></extra>'}]:[])],
+    layout:lay(960,596,{margin:{l:74,r:6,t:6,b:66},xaxis:ax({range:[1.6,5.3],tickvals:[2,3,4,5],ticktext:['100','1,000','10,000','100,000'],title:{text:'IMDB VOTES',font:{family:MONO,size:15,color:GREY}},showline:true,linecolor:INK,linewidth:2}),yaxis:ax({range:[5.45,8.25],tickvals:[5.5,6,6.5,7,7.5,8],tickformat:'.1f',title:{text:'RATING, ADJUSTED FOR FEW VOTES',font:{family:MONO,size:15,color:GREY}},showgrid:true,gridcolor:'#EAEAEA'}),
+     shapes:[{type:'rect',x0:TV,x1:5.3,y0:5.45,y1:8.25,fillcolor:rgba(p.A>.5?BLUE:INK,(p.A>.5?.14:.08)*p.zx),line:{width:0},layer:'below'},{type:'rect',x0:1.6,x1:5.3,y0:TQ,y1:8.25,fillcolor:rgba(VIO,.12*p.zy),line:{width:0},layer:'below'}],
+     annotations:[mono(5.27,8.2,'<b>Top ten<br>by votes</b>',{xanchor:'right',yanchor:'top',align:'right',op:p.zx}),mono(1.66,8.2,'<b>Top ten by rating</b>',{xanchor:'left',yanchor:'top',op:p.zy,c:VIO}),...(p.w>.5?[{x:X(fa),y:Y(fa),text:'<b>The Farewell</b>',showarrow:true,arrowhead:0,arrowcolor:RED,ax:-90,ay:-34,font:{size:22,color:RED}}]:[])]})}});
+  return(s,init)=>c.to({t:s>=1?1:0,D:s===1?1:0,A:s===2?1:0,B:s===3?1:0,zx:s===1||s===2?1:0,zy:s===3?1:0,w:s===3?1:0},s===1?1900:1100)}});
 
-/* 9 SIX JANUARIES */
-S.push({sky:['#DFE8F2','#F1E6E3'],steps:2,n:`ARCHIT. One festival could be luck, so we replayed Maya’s January six times, from 2017 to 2022. Each circle is one festival, sized by its number of films. Each January gets a fresh model that learns only from earlier festivals, rehearses on the most recent one, and bids on ten. The history grows from ${D.train[0]} films in 2017 to ${D.train[5]} in 2022 (the rehearsal year is included once the setting is chosen). This is a walk-forward test; a random split would let 2021’s films teach the model about 2017, and no buyer learns from the future. CLICK: each list of ten gets a score. 0% means no better than ten films at random, 100% the best ten in hindsight. We score every list on both goals.`,
- html:()=>head('One festival could be luck, so we replayed Maya’s January six times.')+box(96,200,1408,450,'p')+
- `<div class="abs" style="left:96px;top:664px;font-size:23px"><span class="key" style="background:${IND}"></span>learn<span style="margin-left:34px"><span class="key" style="background:${SNOW};border:3px solid ${IND}"></span>rehearse</span><span style="margin-left:34px"><span class="key" style="background:${INK}"></span>bid on ten, then score</span></div>
- <div class="abs" data-s="1" style="left:96px;right:96px;top:734px"><div style="height:20px;border-radius:10px;background:linear-gradient(90deg,#F7F7FB,#2A2450)"></div><div class="row" style="justify-content:space-between;margin-top:10px"><span><b>0%</b> ten films at random</span><span>how good was each list of ten?</span><span><b>100%</b> the best ten, in hindsight</span></div></div>`,
- mount:r=>{const c=chart(r.querySelector('#p'),{k:0},p=>{const x=[],y=[],col=[],ln=[],lc=[],sz=[],an=[];
-   TEST.forEach((t,ri)=>{const q=clamp(p.k-ri);ALL.forEach((yr,ci)=>{if(yr>t)return;const a=clamp(q*(t-2013+1.2)-(yr-2014));if(a<=0)return;x.push(ci);y.push(5-ri);sz.push(Math.sqrt(D.per_year[ci]/86)*46*(.4+.6*a));const role=yr===t?2:yr===t-1?1:0;col.push(role===2?INK:role===1?rgba(SNOW,a):rgba(IND,.75*a));lc.push(role===1?IND:'rgba(0,0,0,0)');ln.push(role===1?4:0)});
-    an.push(note(-.62,5-ri,`Bid in ${t}`,{xanchor:'right',op:clamp(q*4),font:{size:23,color:INK}}),note(8.75,5-ri,`${D.train[ri]} films to learn from`,{xanchor:'left',op:clamp(q*4-3),font:{size:21,color:SOFT}}))});
-   return{data:[{x,y,mode:'markers',marker:{opacity:1,size:sz,color:col,line:{color:lc,width:ln}},hoverinfo:'skip'}],layout:lay(1408,450,{xaxis:ax({visible:false,range:[-2.1,11.2]}),yaxis:ax({visible:false,range:[-.6,6]}),annotations:[...ALL.map((v,i)=>note(i,5.85,String(v),{font:{size:22,color:SOFT}})),...an]})}});
-  return(s,init)=>{if(init)c.to({k:6},4800,t=>t);else c.set({k:6})}}});
+/* the race: lanes from 0% (ten at random) to 100% (best ten); k runs through the rounds, then settles on the mean */
+function race(el,w,h,lanes,rounds,onRound,opt={}){const n=rounds.length,lo=opt.lo??-74,hi=opt.hi??106;
+ return chart(el,{k:0,q:0},p=>{const i=Math.min(n-1,Math.floor(p.k)),fr=p.k-Math.floor(p.k);onRound&&onRound(p.k);
+  const data=[],an=[],sh=[];const Y=j=>lanes.length-1-j;
+  lanes.forEach((L,j)=>{const vis=L.late?p.q:1;if(vis<.02)return;const k=L.late?(p.q>=1?n+1:p.q*(n+1)):p.k,y=Y(j);
+   sh.push({type:'line',x0:lo+4,x1:hi-4,y0:y,y1:y,line:{color:rgba(MID,.55*vis),width:8},layer:'below'});
+   const v=L.vals,prev=ii=>ii<=0?0:v[ii-1]*100;let cur;
+   if(k<n){const ii=Math.floor(k);cur=lerp(prev(ii),v[ii]*100,ease(clamp((k-ii)*1.5)))}else cur=lerp(v[n-1]*100,avg(v)*100,ease(clamp(k-n)));
+   if(L.vals.length&&opt.mean!==undefined&&k>=n)cur=lerp(v[n-1]*100,(opt.mean[j]??avg(v))*100,ease(clamp(k-n)));
+   const gh=v.map((q,g)=>({x:q*100,on:k>=g+.7,g})).filter(q=>q.on);
+   data.push({x:gh.map(q=>q.x),y:gh.map(()=>y),mode:'markers',marker:{opacity:1,size:15,color:rgba(L.c,.38),line:{width:0}},text:gh.map(q=>`${rounds[q.g]}: ${sg(v[q.g])}`),hovertemplate:'%{text}<extra></extra>'},
+    {x:[cur],y:[y],mode:'markers',marker:{opacity:1,size:34,color:L.c,line:{color:WHITE,width:3}},hoverinfo:'skip'});
+   const fin=k>=n,rg=opt.range&&fin?`${sg(Math.min(...v))} to ${sg(Math.max(...v))}`:sg(cur/100);an.push(note(lo+4,y,`<b>${L.n}</b>`,{xanchor:'left',yshift:30,op:vis,bgcolor:'#fff',font:{size:21,color:INK}}),note(cur,y,'<b>'+rg+'</b>',{yshift:-37,op:vis,bgcolor:'rgba(255,255,255,.85)',font:{size:22,color:L.c}}))});
+  sh.push({type:'line',x0:0,x1:0,y0:-.5,y1:lanes.length-.5,line:{color:INK,width:2},layer:'below'},{type:'line',x0:100,x1:100,y0:-.5,y1:lanes.length-.5,line:{color:PINK,width:4},layer:'below'});
+  an.push(mono(0,-.62,'ten at random',{z:14,c:GREY,yanchor:'top'}),mono(100,-.62,'best ten',{z:14,c:GREY,yanchor:'top',xanchor:'right',xshift:14}));
+  return{data,layout:lay(w,h,{xaxis:ax({visible:false,range:[lo,hi]}),yaxis:ax({visible:false,range:[-1,lanes.length-.35]}),shapes:sh,annotations:an})}})}
+const chips=(id,names)=>`<div class="chips mono" id="${id}">${names.map(n=>`<span>${n}</span>`).join('')}</div>`;
 
-/* 10 THE RESULT */
-S.push({sky:['#DCE5F1','#F3E6DF'],steps:2,n:`ARCHIT. The headline result. Scored on audience: in every one of the six Januaries, model A’s ten (amber) climbed past director fame’s ten (hollow). On average A got ${sg(R.mean.popularity.A_ridge)} of the way to the best possible ten; director fame ${sg(R.mean.popularity.baseline)}. ${sg(R.hit['A_ridge|popularity'])} of A’s picks were one of that year’s ten most-watched films, against ${sg(R.hit['baseline|popularity'])} for director fame and ${sg(R.rand_hit)} for random. CLICK. Scored on acclaim: model B beat director fame every year too (${sg(R.mean.quality.B_ridge)} against ${sg(R.mean.quality.baseline)}); director fame is worse than random on rating. ${sg(R.hit['B_ridge|quality'])} of B’s picks were top ten by rating, director fame ${sg(R.hit['baseline|quality'])}. Winning six out of six by chance would happen about once in 64.`,
- html:()=>head('In all six Januaries, each model beat director fame on its own goal.')+box(96,360,1408,450,'p')+
- [['a','A','audience',R.mean.popularity.A_ridge,R.mean.popularity.baseline,96,0],['b','B','acclaim',R.mean.quality.B_ridge,R.mean.quality.baseline,836,1]].map(([k,n,g,m,b,x,s])=>`<div class="abs row" data-s="${s}" id="c${s}" style="left:${x}px;top:214px;width:668px;gap:30px;align-items:center"><div class="fig" style="font-size:120px">${num(Math.round(m*100),'%')}</div><div><div><span class="key ${k}"></span>Model ${n}, scored on ${g}</div><div><span class="key d"></span>Director fame ${sg(b)}</div></div></div>`).join(''),
- mount:r=>{const P=[['popularity','A_ridge',AMB],['quality','B_ridge',IND]];
-  const c=chart(r.querySelector('#p'),{a:0,b:0},p=>{const data=[];P.forEach(([o,m,col],j)=>{const t=j?p.b:p.a,b=R.years[o].baseline,v=R.years[o][m],xa=j?'x2':'x';
-    const on=TEST.map((_,i)=>clamp(t*2.2-i*.22)),y=b.map((q,i)=>lerp(q,v[i],ease(on[i]))*100);
-    data.push({x:TEST.flatMap((_,i)=>[i,i,null]),y:b.flatMap((q,i)=>[q*100,y[i],null]),mode:'lines',line:{color:rgba(col,.4*clamp(t*8)),width:7},xaxis:xa,hoverinfo:'skip'},
-     {x:TEST.map((_,i)=>i),y,mode:'markers+text',marker:{opacity:1,size:26,color:rgba(col,clamp(t*8)),line:{color:rgba(SNOW,clamp(t*8)),width:2}},text:v.map(q=>sg(q)),textposition:'top center',textfont:{size:21,color:on.map(k=>rgba(INK,k*4-3))},cliponaxis:false,xaxis:xa,hovertext:TEST.map((yy,i)=>`${yy}: model ${sg(v[i])}, director fame ${sg(b[i])}`),hovertemplate:'%{hovertext}<extra></extra>'},
-     {x:TEST.map((_,i)=>i),y:b.map(q=>q*100),mode:'markers',marker:{opacity:1,size:20,color:rgba(SNOW,clamp(t*8)),line:{color:rgba(SLATE,clamp(t*8)),width:3}},xaxis:xa,hovertext:TEST.map((yy,i)=>`${yy}: director fame ${sg(b[i])}`),hovertemplate:'%{hovertext}<extra></extra>'})});
-   const tick={tickvals:[0,1,2,3,4,5],ticktext:TEST.map(String),tickfont:{size:21,color:SOFT},range:[-.5,5.5]};
-   return{data,layout:lay(1408,450,{margin:{l:70,r:0,t:20,b:44},xaxis:ax({...tick,domain:[0,.475]}),xaxis2:ax({...tick,domain:[.525,1],anchor:'y'}),yaxis:ax({range:[-72,112],tickvals:[-50,0,50,100],ticktext:['−50%','0%','50%','100%']}),
-    shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0,y1:0,line:{color:INK,width:1.2},layer:'below'}],annotations:[note(5.5,0,'ten at random',{xanchor:'right',yanchor:'top',font:{size:19,color:SOFT}})]})}});
-  return(s,init)=>{c.to({a:1,b:s>=1?1:0},init?2600:2400,t=>t);if(init)count(r.querySelector('#c0'),2200);if(s===1)count(r.querySelector('#c1'),2200)}}});
+/* 7 THE RACE */
+S.push({title:'The race',steps:3,n:`ARCHIT. Six Januaries, one race. Left: audience. Each January both lists of ten get a score between 0%, ten at random, and 100%, the best ten. Watch the chips: one lights up each year model A finishes ahead of director fame. Six out of six; on average ${sg(R.mean.popularity.A_ridge)} against ${sg(R.mean.popularity.baseline)}. ${sg(R.hit['A_ridge|popularity'])} of A’s picks were truly top ten, director fame ${sg(R.hit['baseline|popularity'])}, random ${sg(R.rand_hit)}. CLICK. Right: acclaim. Model B is ahead all six years too, ${sg(R.mean.quality.B_ridge)} against ${sg(R.mean.quality.baseline)}; director fame is worse than random. Six out of six by chance happens about once in 64. CLICK, NEETI takes over: could a simpler rule do it? Two one-line rules join. For audience, ranking by the cast’s best earlier film gets ${sg(R.extra.cast_fame.p)}, so the cast does most of the work; A beat it in ${R.extra.cast_fame.A_wins} of 6 years. For acclaim, documentaries by well-rated directors gets ${sg(R.mean.quality.rule_doc_quality)}, and B beat it in only ${R.wins.B_doc} of 6. So for acclaim, use the rule. Boosted trees were no better either.`,
+ html:()=>chrome('The result',[['0-1','The result'],['2','Could a simpler rule do it?']],[['0-1','In all six Januaries, each model beat director fame on its own goal.'],['2','For audience, the cast does most of the work. For acclaim, a one-line rule is enough.']],
+  `<div class="row" style="margin-top:18px;gap:56px">${[['a','Audience','A','blue',R.mean.popularity.A_ridge],['b','Acclaim','B','violet',R.mean.quality.B_ridge]].map(([k,g,m,c,v],j)=>`<div style="width:708px" ${j?'data-s="1"':''}><div style="display:flex;align-items:center;justify-content:space-between;border-top:4px solid var(--${c});padding-top:12px"><h2 class="c-${c}">${g}</h2><div style="display:flex;align-items:center;gap:12px"><span class="mono" style="font-size:14px;color:var(--grey)">${m} ahead in</span>${chips('c'+k,TEST)}</div></div>${plot('p'+k,708,400,'margin-top:6px')}</div>`).join('')}</div>
+  <div class="row" data-s="2" style="margin-top:6px;gap:56px"><div class="tile bg-blue" style="width:708px;padding:14px 24px;font-size:23px;display:block"><b>A adds a modest edge:</b> it beat the cast-fame rule in ${R.extra.cast_fame.A_wins} of 6 years.</div><div class="tile bg-violet" style="width:708px;padding:14px 24px;font-size:23px;display:block"><b>Use the rule:</b> B beat the documentary rule in only ${R.wins.B_doc} of 6 years.</div></div>`),
+ mount:r=>{const ch=(id,m,b,col)=>{const sp=[...r.querySelectorAll(id+' span')];return k=>sp.forEach((e,i)=>{const now=k>0&&k<6&&Math.floor(k)===i,on=k>=i+.75&&m[i]>b[i];e.classList.toggle('w',on||now);e.style.background=now&&!on?RED:on?col:''})};
+  const ya=R.years.popularity,yb=R.years.quality;
+  const a=race(r.querySelector('#pa'),708,400,[{n:'Director fame',c:INK,vals:ya.baseline},{n:'Rule: cast fame',c:'#767676',vals:D.rules.cast,late:1},{n:'Model A',c:BLUE,vals:ya.A_ridge}],TEST,ch('#ca',ya.A_ridge,ya.baseline,BLUE),{tag:1});
+  const b=race(r.querySelector('#pb'),708,400,[{n:'Director fame',c:INK,vals:yb.baseline},{n:'Rule: docs, well-rated directors',c:'#767676',vals:D.rules.doc,late:1},{n:'Model B',c:VIO,vals:yb.B_ridge}],TEST,ch('#cb',yb.B_ridge,yb.baseline,VIO),{tag:1});
+  return(s,init)=>{if(init&&s===0)a.to({k:7},7600,lin);else a.to({k:7,q:s>=2?1:0},s===2?3200:500,lin);if(s>=1)b.to({k:7,q:s>=2?1:0},s===1?7600:3200,lin);else b.set({k:0,q:0})}}});
 
-/* 11 SIMPLER RULES */
-S.push({sky:['#D9E1F0','#F4E6DB'],steps:2,n:`NEETI. The question the brief asks, and the one Maya would ask before paying for a model: could a simple rule do this? For audience, mostly yes: just ranking by the cast’s best earlier film gets ${sg(R.extra.cast_fame.p)}, so the cast is doing most of the work. The model adds a modest edge on top, to ${sg(R.mean.popularity.A_ridge)}, and beat the cast rule in ${R.extra.cast_fame.A_wins} of 6 years. CLICK. For acclaim, a one-line rule, documentaries by well-rated directors, gets ${sg(R.mean.quality.rule_doc_quality)}, slightly above model B’s ${sg(R.mean.quality.B_ridge)}; B beat it in only ${R.wins.B_doc} of 6 years. Boosted trees were no better than ridge either.`,
- html:()=>head('For audience, the cast does most of the work. For acclaim, a one-line rule is enough.')+box(96,250,670,420,'p')+`<div data-s="1">${box(834,250,670,420,'q')}</div>`+
- `<div class="abs" style="left:96px;top:700px;width:640px"><h2>Model A adds a modest edge</h2><div style="margin-top:6px">It beat the cast-fame rule in ${R.extra.cast_fame.A_wins} of 6 years, and director fame in ${R.wins.A_base} of 6.</div></div><div class="abs" data-s="1" style="left:834px;top:700px;width:640px"><h2>Use the rule</h2><div style="margin-top:6px">Model B beat the documentary rule in only ${R.wins.B_doc} of 6 years.</div></div>`,
- mount:r=>{const m=R.mean,X=R.extra,mk=(id,title,rows,lo)=>chart(r.querySelector(id),{t:0},p=>{const n=rows.length,val=rows.map((q,i)=>q[1]*100*ease(clamp(p.t*1.9-i*.3)));
-   return{data:[{type:'bar',orientation:'h',y:rows.map((_,i)=>n-1-i),x:val,width:.2,marker:{color:rows.map(q=>q[2]),cornerradius:4},hoverinfo:'skip'}],
-    layout:lay(670,420,{margin:{l:0,r:10,t:40,b:0},xaxis:ax({visible:false,range:[lo,lo+106]}),yaxis:ax({visible:false,range:[-.5,n-.2]}),shapes:[{type:'line',x0:0,x1:0,y0:-.4,y1:n-.45,line:{color:INK,width:1.5}}],
-     annotations:[note(lo,n-.28,title,{xanchor:'left',yanchor:'bottom',font:{size:22,color:SOFT}}),...rows.flatMap((q,i)=>[note(q[1]<0?1.2:1.2,n-1-i+.17,q[0],{xanchor:'left',yanchor:'bottom',font:{size:24,color:INK}}),note(Math.max(val[i],0),n-1-i,'<b>'+sg(val[i]/100)+'</b>',{xanchor:'left',xshift:10,font:{size:26,color:INK},op:clamp(p.t*9-i)})])]})}});
-  const a=mk('#p','Scored on audience',[['Premieres section first',m.popularity.rule_premieres,MUTE],['Director fame (baseline)',m.popularity.baseline,SLATE],['Cast fame, a one-line rule',X.cast_fame.p,MUTE],['Model A',m.popularity.A_ridge,AMB]],-1);
-  const b=mk('#q','Scored on acclaim',[['Director fame (baseline)',m.quality.baseline,SLATE],['Longest runtime, a one-line rule',X.runtime.q,MUTE],['Model B',m.quality.B_ridge,IND],['Documentaries by well-rated directors',m.quality.rule_doc_quality,MUTE]],-29);
-  return s=>{a.to({t:1},2400,t=>t);b.to({t:s>=1?1:0},2400,t=>t)}}});
-
-/* 12 THE MIX */
+/* 8 THE WHEEL OF TEN BIDS */
 const DI=R.dial;
-S.push({sky:['#D3DBEE','#F4E4D8'],steps:3,n:`NEETI. Maya’s actual decision. Watch the ten bids as they move one by one from A’s list to B’s: audience falls and acclaim rises. No list of ten wins both goals: even the best ten by votes, known in hindsight, closes only ${sg(R.mean.quality.oracle_popularity)} of the rating gap. CLICK. The shaded corner is ahead of director fame on both goals. Seven from A and three from B sits a little ahead on audience and well ahead on acclaim. CLICK: so she decides her mix before she flies in. We tried these splits after the main results, so this is a guide, not a tested result.`,
- html:()=>head('No ten wins both goals, so she should set the mix before she flies in.')+box(96,200,900,650,'p')+
- `<div class="abs" style="left:1060px;top:236px;width:444px"><div class="slots" style="flex-wrap:wrap;width:260px">${'<i></i>'.repeat(10)}</div><div id="mx" style="font-size:30px;margin-top:20px;font-weight:600"></div><div id="mv" class="soft" style="font-size:23px"></div></div>
- <div class="abs" data-s="2" style="left:1060px;top:494px;width:444px">${[['Wants audience',AMB,'Bid on A’s ten. The cast is the best day-one clue.'],['Wants acclaim',IND,'Bid on documentaries by well-rated directors.'],['Wants both',INK,'7 from A and 3 from B.']].map(([a,c,b])=>`<div style="border-left:8px solid ${c};padding-left:20px;margin-bottom:22px"><h2 style="font-size:31px">${a}</h2><div style="font-size:24px">${b}</div></div>`).join('')}</div>`,
- mount:r=>{const at=a=>{const q=10-a,i=Math.min(9,Math.floor(q)),t=q-i;return[lerp(DI[i].p,DI[i+1].p,t)*100,lerp(DI[i].q,DI[i+1].q,t)*100]},fp=R.mean.popularity.baseline*100,fq=R.mean.quality.baseline*100;
-  const sl=[...r.querySelectorAll('.slots i')],mx=r.querySelector('#mx'),mv=r.querySelector('#mv');
-  const c=chart(r.querySelector('#p'),{a:10,m:10,z:0},p=>{const k=Math.round(p.a),dk=DI[10-k];sl.forEach((e,i)=>e.style.background=i<k?AMB:IND);mx.textContent=`${k} from A, ${10-k} from B`;mv.textContent=`audience ${sg(dk.p)}, acclaim ${sg(dk.q)}`;
-   const tr=DI.filter(d=>d.a>=p.m-1e-6),end=at(p.m),pt=at(p.a);
-   return{data:[{x:[...tr.map(d=>d.p*100),end[0]],y:[...tr.map(d=>d.q*100),end[1]],mode:'lines',line:{color:rgba(INK,.5),width:2.5},hoverinfo:'skip'},
-    {x:tr.map(d=>d.p*100),y:tr.map(d=>d.q*100),mode:'markers',marker:{opacity:1,size:13,color:INK,line:{color:SNOW,width:2}},text:tr.map(d=>`${d.a} from A, ${10-d.a} from B<br>audience ${sg(d.p)}, acclaim ${sg(d.q)}`),hovertemplate:'%{text}<extra></extra>'},
-    {x:[fp],y:[fq],mode:'markers',marker:{opacity:1,size:22,color:SNOW,line:{color:SLATE,width:4}},hovertemplate:'Director fame<extra></extra>'},
-    {x:[pt[0]],y:[pt[1]],mode:'markers',marker:{opacity:1,size:34,color:INK,line:{color:SNOW,width:4}},hoverinfo:'skip'}],
-    layout:lay(900,650,{margin:{l:80,r:10,t:10,b:74},xaxis:ax({range:[-38,82],tickvals:[-25,0,25,50,75],ticktext:['−25%','0%','25%','50%','75%'],title:{text:'Audience score',font:{size:21,color:SOFT}}}),yaxis:ax({range:[-40,60],tickvals:[-25,0,25,50],ticktext:['−25%','0%','25%','50%'],title:{text:'Acclaim score',font:{size:21,color:SOFT}}}),
-     shapes:[{type:'rect',x0:fp,x1:82,y0:fq,y1:60,fillcolor:rgba(SNOW,.85*p.z),line:{width:0},layer:'below'},{type:'line',x0:0,x1:0,y0:-40,y1:60,line:{color:LINE,width:1},layer:'below'},{type:'line',x0:-38,x1:82,y0:0,y1:0,line:{color:LINE,width:1},layer:'below'}],
-     annotations:[note(fp,fq,'Director fame',{xshift:-20,xanchor:'right'}),note(81,58,'Ahead of director<br>fame on both',{xanchor:'right',yanchor:'top',align:'right',op:p.z}),note(DI[0].p*100,DI[0].q*100,'All ten from A',{yshift:-34}),note(DI[10].p*100,DI[10].q*100,'All ten from B',{xanchor:'left',xshift:26,yshift:10,op:clamp(3-p.m*3)}),note(DI[3].p*100,DI[3].q*100,'<b>7 from A, 3 from B</b>',{xanchor:'left',xshift:28,yshift:24,op:p.z,font:{size:23,color:INK}})]})}});
-  return(s,init)=>{if(s===0)c.to({a:0,m:0,z:0},init?5200:800,t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);else c.to({a:7,m:0,z:1},1600)}}});
+S.push({title:'The mix',steps:3,n:`NEETI. Maya’s actual decision. The wheel is her ten bids. All ten from A’s list: audience is high, acclaim is below random. Now it turns, one bid at a time, towards B’s list, and the gauges trade places. No list of ten wins both: even the best ten by votes, known in hindsight, closes only ${sg(R.mean.quality.oracle_popularity)} of the rating gap. CLICK. Turn back to seven from A and three from B: the black marks are director fame, and this is a little ahead on audience and well ahead on acclaim. CLICK: so she decides her mix before she flies in. We tried these splits after the main results, so this is a guide, not a tested result.`,
+ html:()=>chrome('Her decision','Maya’s decision','No ten wins both goals, so she should set the mix before she flies in.',
+  `<div class="row" style="margin-top:22px;gap:0;align-items:center">${plot('ga',500,400)}${plot('w',472,400)}${plot('gb',500,400)}</div><div class="grow"></div>
+  <div class="row" data-s="2">${[['bg-blue','Wants audience','Bid on A’s ten: the cast is the best day-one clue.'],['bg-violet','Wants acclaim','Bid on documentaries by well-rated directors.'],['bg-green','Wants both','7 from A + 3 from B: a little ahead of fame on audience, well ahead on acclaim.']].map(([b,h,t])=>`<div class="tile ${b}" style="flex:1;padding:16px 22px"><h2 style="font-size:29px">${h}</h2><div style="font-size:21px;margin-top:4px">${t}</div></div>`).join('')}</div>`),
+ mount:r=>{const at=(a,k)=>{const q=10-a,i=Math.min(9,Math.floor(q));return lerp(DI[i][k],DI[i+1][k],q-i)*100},m=R.mean;
+  const arc=(v,r0,r1,v1)=>{const A=q=>Math.PI*(1-(q+40)/140),P=(q,rr)=>[rr*Math.cos(A(q)),rr*Math.sin(A(q))],N=40,o=[];for(let i=0;i<=N;i++)o.push(P(lerp(v,v1,i/N),r1));for(let i=N;i>=0;i--)o.push(P(lerp(v,v1,i/N),r0));return{x:o.map(q=>q[0]),y:o.map(q=>q[1]),P}};
+  const gauge=(id,key,o,col,name)=>chart(r.querySelector(id),{a:10,f:0},p=>{const v=at(p.a,key),bg=arc(-40,.74,1,100),fg=arc(Math.min(0,v),.74,1,Math.max(0,v)),fm=m[o].baseline*100,pt=bg.P,tick=(q,a,b,c,w)=>{const x=pt(q,a),y=pt(q,b);return{type:'line',x0:x[0],y0:x[1],x1:y[0],y1:y[1],line:{color:c,width:w}}};const n=pt(v,.68),lb=pt(fm,1.1),z=pt(0,1.08),e=pt(100,1.1);
+   return{data:[{x:bg.x,y:bg.y,fill:'toself',fillcolor:PALE,mode:'lines',line:{width:0},hoverinfo:'skip'},{x:fg.x,y:fg.y,fill:'toself',fillcolor:v<0?rgba(col,.35):col,mode:'lines',line:{width:0},hoverinfo:'skip'},{x:[0,n[0]],y:[0,n[1]],mode:'lines',line:{color:INK,width:6},hoverinfo:'skip'},{x:[0],y:[0],mode:'markers',marker:{opacity:1,size:26,color:INK},hoverinfo:'skip'}],
+    layout:lay(500,400,{xaxis:ax({visible:false,range:[-1.62,1.62]}),yaxis:ax({visible:false,range:[-.95,1.64]}),shapes:[tick(0,.72,1.02,INK,2),tick(fm,.7,1.05,INK,6*p.f)],annotations:[note(0,-.36,`<b>${sg(v/100)}</b>`,{font:{size:62,color:col}}),mono(0,-.68,`<b>${name}</b>`,{z:20}),mono(z[0],z[1],'random',{z:13,c:GREY,xanchor:'right',yanchor:'bottom'}),mono(lb[0],lb[1],`<b>fame ${sg(fm/100)}</b>`,{z:14,op:p.f,xanchor:lb[0]<-.3?'right':lb[0]>.3?'left':'center',yanchor:lb[0]<-.3?'middle':'bottom'}),mono(e[0],e[1]-.14,'best',{z:13,c:GREY,xshift:4})]})}});
+  const ga=gauge('#ga','p','popularity',BLUE,'Audience'),gb=gauge('#gb','q','quality',VIO,'Acclaim');
+  const wh=chart(r.querySelector('#w'),{a:10,f:0},p=>{const k=Math.round(p.a),I=[...Array(10).keys()];const seg=i=>{const a0=Math.PI/2-(i+.04)*Math.PI/5,a1=Math.PI/2-(i+.96)*Math.PI/5,o=[];for(let q=0;q<=14;q++){const t=lerp(a0,a1,q/14);o.push([Math.cos(t),Math.sin(t)])}for(let q=14;q>=0;q--){const t=lerp(a0,a1,q/14);o.push([.56*Math.cos(t),.56*Math.sin(t)])}return o};
+   return{data:I.map(i=>{const s=seg(i);const mixv=clamp(p.a-i+.5>1?1:p.a-i+.5);return{x:s.map(q=>q[0]),y:s.map(q=>q[1]),fill:'toself',fillcolor:blend(VIO,BLUE,clamp(p.a-i)),mode:'lines',line:{width:0},hoverinfo:'skip'}}),
+    layout:lay(472,400,{xaxis:ax({visible:false,range:[-1.28,1.28]}),yaxis:ax({visible:false,range:[-1.08,1.08]}),annotations:[note(0,.08,`<b>${k} + ${10-k}</b>`,{font:{size:58,color:p.f>.6?GRN:INK}}),mono(0,-.22,'from A + from B',{z:15,c:GREY})]})}});
+  return(s,init)=>{const t=s===0?{a:0,f:0}:{a:7,f:1},ms=s===0?(init?6500:900):1800,e=s===0?lin:ease;[ga,gb,wh].forEach(q=>q.to(t,ms,e))}}});
 
-/* 13 HOW SURE */
-const RB=[...R.robust].reverse();
-S.push({sky:['#CBD3EA','#F2E0D8'],steps:2,n:'NEETI. How sure can Maya be? We changed the setup four ways, dropping the two online festivals, adding every section, and making the rating adjustment weaker or stronger; each model stays clearly ahead of director fame on its own goal every time. The rating adjustment does not touch votes, so A has no dots there. CLICK. What this evidence cannot tell her. Votes are not streaming views; marketing after a sale inflates votes; we never see prices; earlier films’ votes are today’s, not January’s; six years is a short record, so we count years won; and much of A versus B is simply fiction versus documentary.',
- html:()=>head('The pattern holds under every check we tried, but votes are not views.')+box(96,196,940,590,'p')+`<div class="abs" style="left:96px;top:800px;font-size:22px"><span class="key a"></span>Model A<span style="margin-left:32px"><span class="key b"></span>Model B</span><span style="margin-left:32px"><span class="key d"></span>Director fame on the same goal</span></div>
- <div class="abs" data-s="1" style="left:1100px;top:206px;width:404px"><h2 style="margin-bottom:8px">What it can’t tell her</h2>${[['Votes aren’t views','IMDb votes stand in for streams'],['Marketing shapes outcomes','we predict, we don’t show cause'],['Price is unseen','the best list may cost the most'],['Votes are today’s','not January’s: a small leak'],['Six years is short','so we count years won'],['Acclaim is mostly documentary','much of A against B is genre']].map(([a,b])=>`<div style="border-top:1px solid var(--line);padding:11px 0"><div style="font-weight:600">${a}</div><div class="soft small">${b}</div></div>`).join('')}</div>`,
- mount:r=>{const c=chart(r.querySelector('#p'),{t:0},p=>{const data=[];[['A','base',AMB,'x'],['B','baseq',IND,'x2']].forEach(([k,b,col,xa])=>{const rows=RB.map((d,i)=>({d,i})).filter(q=>q.d[k]!==null),T=q=>ease(clamp(p.t*2-(4-q.i)*.22)),v=rows.map(q=>lerp(q.d[b],q.d[k],T(q))*100);
-    data.push({x:rows.flatMap((q,i)=>[q.d[b]*100,v[i],null]),y:rows.flatMap(q=>[q.i,q.i,null]),mode:'lines',line:{color:rgba(col,.4),width:7},xaxis:xa,hoverinfo:'skip'},
-     {x:rows.map(q=>q.d[b]*100),y:rows.map(q=>q.i),mode:'markers+text',marker:{opacity:1,size:20,color:SNOW,line:{color:SLATE,width:3}},xaxis:xa,text:rows.map(q=>sg(q.d[b])+'  '),textposition:'middle left',textfont:{size:20,color:SOFT},cliponaxis:false,hoverinfo:'skip'},
-     {x:v,y:rows.map(q=>q.i),mode:'markers+text',marker:{opacity:1,size:26,color:col,line:{color:SNOW,width:2}},text:rows.map(q=>'  '+sg(q.d[k])),textposition:'middle right',textfont:{size:22,color:rows.map(q=>rgba(INK,T(q)*4-3))},cliponaxis:false,xaxis:xa,hovertemplate:'%{text}<extra></extra>'})});
-   return{data,layout:lay(940,590,{margin:{l:0,r:0,t:50,b:0},xaxis:ax({visible:false,range:[28,90],domain:[.0,.44]}),xaxis2:ax({visible:false,range:[-50,72],domain:[.5,1],anchor:'y'}),yaxis:ax({visible:false,range:[-.5,4.75]}),
-     annotations:[note(0,1,'Audience',{xref:'paper',yref:'paper',xanchor:'left',yanchor:'bottom',font:{size:22,color:SOFT}}),note(.5,1,'Acclaim',{xref:'paper',yref:'paper',xanchor:'left',yanchor:'bottom',font:{size:22,color:SOFT}}),...RB.map((d,i)=>note(0,i+.42,d.name,{xref:'paper',xanchor:'left',font:{size:23,color:INK}}))]})}});
-  return(s,init)=>{if(init)c.to({t:1},2600,t=>t)}}});
+/* 9 HOW SURE: the stress test */
+S.push({title:'How sure can she be?',steps:2,n:'NEETI. How sure can Maya be? We pushed the setup five ways and watched whether the dots cross. On audience: the main result, only the in-person years, and all sections. The rating adjustment does not touch votes, so audience has three checks. On acclaim: the same three, plus a weaker and a stronger rating adjustment. The model stays clearly ahead of director fame on its own goal every time. CLICK. What this evidence cannot tell her. Votes are not streaming views; marketing after a sale inflates votes; we never see prices; earlier films’ votes are today’s, not January’s; six years is a short record, so we count years won; and much of A versus B is simply fiction versus documentary.',
+ html:()=>{const L=[['Votes aren’t views','IMDb votes stand in for streams'],['Marketing shapes outcomes','we predict what happened, not what a bid causes'],['Price is unseen','the best list may cost the most'],['Votes are today’s','not January’s; a small leak'],['Six years is short','so we count years won'],['Acclaim ≈ documentary','much of A vs B is fiction vs doc']];
+ return chrome('How sure','How sure can she be?','The pattern holds under every check we tried, but votes are not views.',`<div class="row" style="margin-top:16px;gap:56px"><div style="width:850px"><div class="mono c-green lab">The stress test</div><div class="mono" id="ck" style="font-size:24px;font-weight:700;margin-top:6px;height:34px"></div>${plot('pa',850,258)}${plot('pb',850,258,'margin-top:8px')}</div><div data-s="1" style="flex:1"><div class="mono c-red lab" style="margin-bottom:8px">What it can’t tell her</div>${L.map(([h,t],i)=>`<div class="thin" style="display:flex;gap:16px;padding:11px 0"><span class="mono c-red" style="font-size:17px;font-weight:700">0${i+1}</span><div><div style="font-weight:800;font-size:24px">${h}</div><div style="font-size:20px;color:#333">${t}</div></div></div>`).join('')}</div></div>`)},
+ mount:r=>{const rb=R.robust,ra=rb.filter(d=>d.A!==null),ck=r.querySelector('#ck');const a=race(r.querySelector('#pa'),850,258,[{n:'Audience: director fame',c:INK,vals:ra.map(d=>d.base)},{n:'Audience: model A',c:BLUE,vals:ra.map(d=>d.A)}],ra.map(d=>d.name),null,{mean:[ra[0].base,ra[0].A],range:1});
+  const b=race(r.querySelector('#pb'),850,258,[{n:'Acclaim: director fame',c:INK,vals:rb.map(d=>d.baseq)},{n:'Acclaim: model B',c:VIO,vals:rb.map(d=>d.B)}],rb.map(d=>d.name),k=>{ck.textContent=k>=5.05?'Every check: the model stays ahead':rb[Math.min(4,Math.floor(k))].name},{mean:[rb[0].baseq,rb[0].B],range:1});
+  return(s,init)=>{if(init&&s===0){a.to({k:4},5600,lin);b.to({k:6},8400,lin)}else{a.set({k:4});b.set({k:6})}}}});
 
-/* 14 CLOSE */
-S.push({sky:['#B4BFDF','#F0DCD9'],steps:3,n:'NEETI. What we would tell Maya, in three sentences, one per click. Then what is still untackled: prices, real streaming numbers, and the effect of marketing. Then questions.',
- html:()=>{const m=R.mean;return box(0,0,1600,900,'p')+`<div class="abs" style="inset:0;background:linear-gradient(rgba(207,214,235,.93) 55%,rgba(207,214,235,0) 92%);pointer-events:none"></div><h1>What we would tell Maya</h1><div class="abs" style="left:96px;top:176px;width:1408px">${[['Read the cast, not the director’s name.',`For audience, the model scores ${sg(m.popularity.A_ridge)} against director fame’s ${sg(m.popularity.baseline)}, ahead every year. A cast-fame rule alone gets ${sg(R.extra.cast_fame.p)}.`,AMB],['For acclaim, buy documentaries.',`A one-line rule (${sg(m.quality.rule_doc_quality)}) does as well as a model (${sg(m.quality.B_ridge)}).`,IND],['Set the mix before the festival.','No ten wins both. 7 from A and 3 from B is a sensible split.',INK]].map(([a,b,c],i)=>`<div data-s="${i}" style="border-left:10px solid ${c};padding-left:28px;margin-bottom:34px"><div style="font:400 50px/1.15 Marcellus,Georgia,serif">${a}</div><div style="font-size:26px;margin-top:4px">${b}</div></div>`).join('')}<div data-s="2" style="font-size:24px;margin-top:8px">Still untackled: what each film costs, real streaming numbers, and how much marketing made the winners.</div></div>`},
- mount:r=>{range3d(r.querySelector('#p'),1600,900,{a:-1.2,r:1.85,z:.5,c:.28},{a:-1.75,r:2.0,z:.62,c:.28},false);return()=>{}}});
+/* 10 CLOSE */
+S.push({title:'What we would tell Maya',steps:3,cls:'dark',n:'NEETI. What we would tell Maya, in three sentences, one per click. Then what is still untackled: prices, real streaming numbers, and the effect of marketing. Then questions.',
+ html:()=>{const m=R.mean,it=[['Read the cast, not the director’s name.',`For audience: model ${sg(m.popularity.A_ridge)} vs director fame ${sg(m.popularity.baseline)}, ahead every year. A cast-fame rule alone gets ${sg(R.extra.cast_fame.p)}.`,'blue',`${sg(m.popularity.A_ridge)}`],['For acclaim, buy documentaries.',`A one-line rule (${sg(m.quality.rule_doc_quality)}) does as well as a model (${sg(m.quality.B_ridge)}).`,'violet',sg(m.quality.rule_doc_quality)],['Set the mix before the festival.','No ten wins both; 7 from A and 3 from B is a sensible split.','green','7 + 3']];
+ return `<div class="top mono"><span><b>Ten bids in Park City</b> · Sundance 2014–2022</span><span>What we would tell Maya</span><span>${String(CUR).padStart(2,'0')} / ${S.length}</span></div><div class="rule"></div><div class="main"><div class="kicker mono" style="color:var(--pink)">What we would tell Maya</div>${it.map(([h,t,c,n],i)=>`<div data-s="${i}" style="border-top:2px solid #fff;padding:20px 0 24px;display:flex;gap:36px;align-items:center"><div class="bg-${c}" style="width:230px;height:118px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:58px;letter-spacing:-2px;flex:none">${n}</div><div><div style="font-weight:800;font-size:50px;letter-spacing:-1.5px;line-height:1.05">${h}</div><div style="font-size:23px;margin-top:6px;color:#ddd">${t}</div></div></div>`).join('')}<div class="grow"></div><div data-s="2" style="display:flex;justify-content:space-between;align-items:flex-end"><div class="mono" style="font-size:18px;max-width:900px;color:#ccc">Still untackled: what each film costs, real streaming numbers, and how much marketing made the winners.</div><span class="btn" style="background:var(--pink);color:#000;font-size:26px;padding:14px 26px">Questions?</span></div></div>`},
+ mount:()=>()=>{}});
 
-/* ------------------------------------------------ navigation */
-const stage=document.getElementById('stage'),notes=document.getElementById('notes'),skies=document.getElementById('skies');
-let i=-1,s=0,api=null,root=null;
-function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
-function build(k){const el=document.createElement('div');el.className='slide';el.innerHTML=S[k].html()+(k&&k<S.length-1?`<div class="page">${k+1}</div>`:'');return el}
+/* ------------------------------------------------ window, navigation, slideshow */
+const $=id=>document.getElementById(id),stage=$('stage'),notes=$('notes'),side=$('side');
+let i=-1,s=0,api=null,root=null,pw=null,t0=null;
+function build(k){const el=document.createElement('div');el.className='slide '+(S[k].cls||'');CUR=k+1;el.innerHTML=S[k].html();return el}
+function fit(){const P=document.body.classList.contains('present'),x=P?0:224,y=P?0:56,w=innerWidth-x,h=innerHeight-y-(P?0:132),pad=P?0:22,k=Math.min((w-2*pad)/1600,(h-2*pad)/900);stage.style.left=x+(w-1600*k)/2+'px';stage.style.top=y+(h-900*k)/2+'px';stage.style.transform=`scale(${k})`}
 function purge(el){el.querySelectorAll('.plot').forEach(p=>{try{Plotly.purge(p)}catch{}});el.remove()}
 function go(ni,ns,fresh){
  ni=Math.max(0,Math.min(S.length-1,ni));ns=Math.max(0,Math.min(S[ni].steps-1,ns));
- if(ni!==i||fresh){live.forEach(h=>h.stop());live=[];[...stage.children].forEach(o=>{if(o.classList.contains('out')||STILL)purge(o);else{o.classList.add('out');setTimeout(()=>purge(o),360)}});
-  i=ni;s=ns;root=build(i);reveal(root,s);stage.appendChild(root);const sk=document.createElement('div');sk.className='sky';sk.style.background=`linear-gradient(${S[i].sky.join(',')})`;skies.appendChild(sk);setTimeout(()=>{while(skies.firstChild!==sk&&sk.isConnected)skies.firstChild.remove()},1100);
-  api=S[i].mount(root);api(s,true)}
+ if(ni!==i||fresh){live.forEach(h=>h.stop());live=[];[...stage.children].forEach(o=>{if(o.classList.contains('out')||STILL)purge(o);else{o.classList.add('out');setTimeout(()=>purge(o),320)}});
+  i=ni;s=ns;root=build(i);reveal(root,s);stage.appendChild(root);api=S[i].mount(root);api(s,true)}
  else{s=ns;reveal(root,s);api(s,false)}
- notes.textContent=S[i].n;history.replaceState(null,'',location.pathname+location.search+'#'+(i+1)+(s?'.'+s:''))}
+ notes.textContent=S[i].n;[...side.children].forEach((t,k)=>t.classList.toggle('on',k===i));side.children[i]&&!document.body.classList.contains('present')&&side.children[i].scrollIntoView({block:'nearest'});
+ history.replaceState(null,'',location.pathname+location.search+'#'+(i+1)+(s?'.'+s:''));syncP()}
 const next=()=>s<S[i].steps-1?go(i,s+1):i<S.length-1&&go(i+1,0),prev=()=>s>0?go(i,s-1):i>0&&go(i-1,S[i-1].steps-1);
-document.fonts.ready.then(()=>Promise.all([document.fonts.load('56px Marcellus'),document.fonts.load('600 26px Hanken')])).then(()=>{
- if(PRINT){document.body.classList.add('print');S.forEach((q,k)=>{const el=build(k);el.style.background=`linear-gradient(${q.sky[0]},${q.sky[1]})`;stage.appendChild(el);reveal(el,q.steps-1);q.mount(el)(q.steps-1,true)});return}
+function present(from){document.body.classList.add('present');t0=Date.now();fit();go(from,0,true);document.documentElement.requestFullscreen?.().then(fit).catch(()=>{})}
+function stopShow(){document.body.classList.remove('present','idle');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});fit()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))stopShow();fit()});
+function keys(e){const k=e.key,P=document.body.classList.contains('present');
+ if(k==='F5'){e.preventDefault();present(e.shiftKey?i:0)}else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){if(e.target.tagName==='BUTTON'&&(k==='Enter'||k===' '))return;e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}else if(k==='r'||k==='R'){if(!e.ctrlKey&&!e.metaKey)go(i,s,true)}else if(k==='f'||k==='F')present(i);else if(k==='Home')go(0,0);else if(k==='End')go(S.length-1,0);else if(k==='Escape'&&P)stopShow()}
+function presenter(){pw=window.open('','tenbids_presenter','width=920,height=640');if(!pw)return;pw.document.write(`<title>Presenter view</title><style>body{font:22px/1.5 Arial,sans-serif;margin:0;padding:24px 30px;background:#111;color:#fff}h1{font-size:28px;margin:0}#m{color:#F27BE7;font-size:20px}#n{margin-top:18px;white-space:pre-wrap}#x{color:#aaa;margin-top:22px;font-size:19px}</style><div id="m"></div><h1 id="h"></h1><div id="n"></div><div id="x"></div>`);pw.document.close();pw.addEventListener('keydown',keys);syncP()}
+function syncP(){if(!pw||pw.closed)return;const d=pw.document,q=id=>d.getElementById(id);q('h').textContent=S[i].title;q('n').textContent=S[i].n;q('x').textContent=i<S.length-1?'Next: '+S[i+1].title:'Last slide';tick()}
+function tick(){if(!pw||pw.closed)return;const q=t0?Math.floor((Date.now()-t0)/1000):0;pw.document.getElementById('m').textContent=`Slide ${i+1} of ${S.length}, click ${s+1} of ${S[i].steps}   ${Math.floor(q/60)}:${String(q%60).padStart(2,'0')}`}
+setInterval(tick,1000);
+async function thumbs(){for(let k=0;k<S.length;k++){await new Promise(r=>setTimeout(r,60));const q=STILL;STILL=true;const b=side.children[k],el=build(k);b.appendChild(el);reveal(el,S[k].steps-1);const L=live;live=[];S[k].mount(el)(S[k].steps-1,true);live=L;STILL=q}CUR=i+1}
+document.fonts.ready.then(()=>Promise.all(['800 54px Archivo','400 20px Archivo','700 17px Mono','400 17px Mono'].map(f=>document.fonts.load(f)))).then(()=>{
+ if(PRINT){document.body.classList.add('print');S.forEach((q,k)=>{const el=build(k);stage.appendChild(el);reveal(el,q.steps-1);q.mount(el)(q.steps-1,true)});return}
  if(STILL)document.body.classList.add('still');
- fit();addEventListener('resize',fit);
- addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}else if(k==='f'||k==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if(k==='n'||k==='N')notes.hidden=!notes.hidden;else if(k==='r'||k==='R')go(i,s,true);else if(k==='Home')go(0,0);else if(k==='End')go(S.length-1,0)});
- let dx=0,dy=0;addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY},true);addEventListener('pointerup',e=>{if(e.button===0&&!notes.contains(e.target)&&Math.hypot(e.clientX-dx,e.clientY-dy)<6)next()},true);
- const[a,b]=location.hash.slice(1).split('.').map(Number);go((a||1)-1,b||0)});
+ S.forEach((q,k)=>{const b=document.createElement('button');b.className='thumb';b.title=q.title;b.innerHTML=`<em>${k+1}</em>`;b.onclick=()=>{go(k,0);b.blur()};side.appendChild(b)});
+ fit();addEventListener('resize',fit);addEventListener('keydown',keys);
+ $('bs').onclick=e=>{e.target.blur();present(0)};$('bh').onclick=e=>{e.target.blur();present(i)};$('bp').onclick=e=>{e.target.blur();presenter()};
+ let dx=0,dy=0,inS=false,idle;addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY;inS=stage.contains(e.target)||(document.body.classList.contains('present')&&e.target===document.body)||e.target===document.documentElement},true);
+ addEventListener('pointerup',e=>{if(inS&&e.button===0&&Math.hypot(e.clientX-dx,e.clientY-dy)<6)next();inS=false},true);
+ addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.contains('present')&&document.body.classList.add('idle'),2000)});
+ const[a,b]=location.hash.slice(1).split('.').map(Number);go((a||1)-1,b||0);if(!Q.has('nothumbs'))setTimeout(thumbs,300)});
 </script></body></html>
